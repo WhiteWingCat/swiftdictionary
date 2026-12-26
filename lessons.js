@@ -60,7 +60,19 @@
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
-  if(dynamic&&dynamic[key]!==undefined)return dynamic[key];
+  if(dynamic&&dynamic[key]!==undefined){
+    if(course==="ja"&&key==="examples"&&Array.isArray(x.examples)&&Array.isArray(dynamic.examples)){
+      return x.examples.map((example,index)=>{
+        if(!example||typeof example!=="object"||typeof example.phrase!=="string")return dynamic.examples[index]??example;
+        const translated=dynamic.examples[index];
+        const translation=typeof translated==="string"?translated:
+          typeof translated?.translation==="string"?translated.translation:
+          typeof translated?.phrase==="string"?translated.phrase:"";
+        return {...example,translation};
+      });
+    }
+    return dynamic[key];
+  }
   const ja=translationLanguage==="ja"?lessonJaRecord(x):null;
   if(ja&&ja[key]!==undefined)return ja[key];
   const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
@@ -130,6 +142,13 @@ function lessonTypedText(q,field){const translations=q?.[field+"Translations"];c
 const progressFor=id=>ls.progress.find(p=>p.learning_language===course&&p.lesson_id===id&&p.difficulty===ls.difficulty);
 function lessonRenderText(value){
       if(Array.isArray(value))return value.map(lessonRenderText).join("");
+      if(course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"){
+        const reading=value.reading||"";
+        const translation=value.translation||"";
+        return '<span class="lesson-bilingual-block"><span class="lesson-japanese-line">'+escapeHTML(value.phrase)+'</span>'+
+          (reading?'<span class="lesson-japanese-reading-line">'+escapeHTML(reading)+'</span>':"")+
+          (translation?'<span class="lesson-selected-translation">'+escapeHTML(translation)+'</span>':"")+'</span>';
+      }
       if(isMalayCourse()&&value&&typeof value==="object"&&typeof value.ms==="string"){
         const support=translationLanguage==="zh"?value.zh:translationLanguage==="en"?value.en:"";
         return '<span class="lesson-bilingual-block"><span class="lesson-primary-line">'+escapeHTML(value.ms)+'</span>'+(support?'<span class="lesson-selected-translation">'+escapeHTML(support)+'</span>':"")+'</span>';
@@ -184,19 +203,43 @@ function lessonTopicKey(x){
       }
       const topic=el("lessonTopicFilter");
       const currentLessons=lessons();
-      const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
+      const jlptWrap=el("lessonJlptFilterWrap"),jlpt=el("lessonJlptFilter");
+      if(jlptWrap&&jlpt){
+        jlptWrap.hidden=course!=="ja";
+        if(course==="ja"){
+          const jlptOrder=["N5","N4","N3","N2","N1"];
+          const availableLevels=jlptOrder.filter(level=>currentLessons.some(item=>item.jlpt?.level===level));
+          if(!availableLevels.includes(ls.jlptLevel))ls.jlptLevel="all";
+          jlpt.innerHTML='<option value="all">All levels</option>'+availableLevels.map(level=>'<option value="'+level+'">'+level+'</option>').join("");
+          jlpt.value=ls.jlptLevel||"all";
+          if(!jlpt.dataset.swiftBound){
+            jlpt.addEventListener("change",()=>{
+              ls.jlptLevel=jlpt.value||"all";
+              ls.topic="all";
+              renderLessons();
+            });
+            jlpt.dataset.swiftBound="true";
+          }
+        }else{
+          ls.jlptLevel="all";
+        }
+      }
+      const scopedLessons=course==="ja"&&ls.jlptLevel&&ls.jlptLevel!=="all"
+        ?currentLessons.filter(item=>item.jlpt?.level===ls.jlptLevel)
+        :currentLessons;
+      const topics=[...new Set(scopedLessons.map(lessonTopicKey).filter(Boolean))];
       topic.innerHTML='<option value="all">All topics</option>'+topics.map(value=>{
-        const item=currentLessons.find(x=>lessonTopicKey(x)===value);
+        const item=scopedLessons.find(x=>lessonTopicKey(x)===value);
         const label=isChineseCourse()?(translationLanguage==="ms"?(lessonMsRecord(item)?.topic||item?.topicDisplay?.en||value):(item?.topicDisplay?.en||item?.topicDisplay?.zh||value)):isMalayCourse()?(item?.topic?.ms||value):value;
         return '<option value="'+escapeHTML(value)+'">'+escapeHTML(label)+'</option>';
       }).join("");
       if(ls.topic!=="all"&&!topics.includes(ls.topic))ls.topic="all";
       topic.value=ls.topic;
-      const done=currentLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
-      el("lessonDifficultySummary").textContent=currentLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
-      el("lessonProgressSummary").textContent=currentUser?done+" of "+currentLessons.length+" completed":"Sign in to save progress";
+      const done=scopedLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
+      el("lessonDifficultySummary").textContent=scopedLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
+      el("lessonProgressSummary").textContent=currentUser?done+" of "+scopedLessons.length+" completed":"Sign in to save progress";
       el("lessonCards").innerHTML="";
-      currentLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
+      scopedLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
         const p=progressFor(x.id);
         const status=p?.status==="completed"?"Completed":p?"In progress":"Not started";
         const cls=p?.status==="completed"?"completed":p?"in-progress":"not-started";

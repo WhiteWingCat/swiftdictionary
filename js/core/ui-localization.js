@@ -1,6 +1,6 @@
 /* SwiftDictionary U3.10 — translation-language driven interface localization.
- * Japanese remains unavailable while its translation profile is inactive. This module
- * only localizes explicitly keyed UI copy; learning content remains feature-owned.
+ * Japanese is a translation target for existing courses, not an activated learning course.
+ * This module localizes explicitly keyed UI copy; learning content remains feature-owned.
  */
 (() => {
   "use strict";

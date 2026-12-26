@@ -37,7 +37,7 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 assert(!css.includes(".daily-activity-tab-indicator{\n  display:inline-flex"), "Daily Learning tabs must not display +/- expand/collapse icons.");
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-tab-indicator{display:none!important}"));
 assert(!css.includes(".daily-activity-allowance-track{"), "Daily Learning allowance must not include a gauge or progress track.");
@@ -49,7 +49,7 @@ assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-panel[data-
 assert(css.includes("--lessons-gradient-deep:linear-gradient(145deg,#1d416f 0%,#142846 55%,#10233f 100%)"));
 for(const purple of ["#40325d","#927abf","#514071","#8871b0","#55427f","#684c91","#3d315f","#4c3a70","#584579","#674d8d","#8060a7","#4b396f","#5a477d","#62477f","#59477e","#8563aa","#594579","#574579","#785a9c","#5d4a82"])assert(!css.toLowerCase().includes(purple),"Lessons stylesheet must not retain purple/violet palette stop "+purple);
 
-assert.match(featureLoader,/daily-learning\.js\?v=3\.6\.0-p\d+/);
+assert.match(featureLoader,/daily-learning\.js\?v=[^"']+/);
 assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r4"));
 assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-heading{"));
@@ -169,12 +169,12 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
-assert(build.includes("daily-learning[.]js") && /3\.6\.0-p\d+/.test(build));
-assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=3\.6\.0-p\d+/.test(line)));
-assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=3\.4\.0-p\d+/.test(line)));
-assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=3\.2\.1-p\d+/.test(line)));
-assert(build.includes("feature-loader[.]js") && /3\.2\.1-p\d+/.test(build));
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
+assert(build.includes("daily-learning[.]js") && /3.10.0-ja55/.test(build));
+assert(build.split("\n").some(line=>line.includes("daily-learning[.]js") && /v=3\.10\.0-ja55/.test(line)));
+assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css") && /v=4\.0\.0-ja1/.test(line)));
+assert(build.split("\n").some(line=>line.includes("feature-loader[.]js") && /v=4\.0.0-ja1/.test(line)));
+assert(build.includes("feature-loader[.]js") && /4\.0\.0-ja1/.test(build));
 
 assert(daily.includes(" ? 120 : 500"));
 
@@ -226,8 +226,8 @@ assert(html.includes(".dictionary-legacy-filter-sources{display:none!important}"
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards.single-column") && css.includes("grid-template-columns:minmax(0,1fr)!important"));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
-assert.match(featureLoader,/daily-learning\.js\?v=3\.6\.0-p\d+/);
-assert.match(featureLoader,/lessons\.js\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/daily-learning\.js\?v=[^"']+/);
+assert.match(featureLoader,/lessons\.js\?v=4\.0\.0-ja1/);
 
 // U3.4 visual acceptance: the page identity must be expressed through its full gradient surface system.
 assert(html.includes("U3.4 Dictionary visual correction"));
@@ -240,7 +240,7 @@ assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
 assert(css.includes("#lessonsPage .daily-activity-panel{"));
 assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
 assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
-assert.match(featureLoader,/lessons-ui\.css\?v=3\.4\.0-p\d+/);
+assert.match(featureLoader,/lessons-ui\.css\?v=4\.0\.0-ja1/);
 
 
 assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));

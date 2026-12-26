@@ -8,20 +8,20 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
-FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p58'
-GAMES_SCRIPT='games.js?v=3.3.0-p69'
-QUIZ_SCRIPT='quiz.js?v=3.4.0-p8'
+FLASHCARDS_SCRIPT='flashcards.js?v=3.10.0-ja55'
+GAMES_SCRIPT='games.js?v=3.10.0-ja55'
+QUIZ_SCRIPT='quiz.js?v=3.10.0-ja55'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
-LESSONS_SCRIPT='lessons.js?v=3.4.0-p4'
+LESSONS_SCRIPT='lessons.js?v=4.0.0-ja1'
 LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r4'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
-LESSONS_STYLE='lessons-ui.css?v=3.4.0-p26'
-LESSONS_STYLE_BUILD='lessons-ui.css?v=3.4.0-p27'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p88"></script>'
-CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=3.7.0-p1"></script>'
+LESSONS_STYLE='lessons-ui.css?v=4.0.0-ja1'
+LESSONS_STYLE_BUILD='lessons-ui.css?v=4.0.0-ja1'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=4.0.0-ja1"></script>'
+CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=4.0.0-ja1"></script>'
 RELEASE_NOTES_SCRIPT='release-notes.js?v=3.10.0-r1'
-DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.6.0-p21'
+DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.10.0-ja55'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
@@ -48,7 +48,7 @@ check_file "js/core/feature-loader.js"
 check_contains "index.html" "$FEATURE_LOADER_TAG"
 check_contains "index.html" "$CONTENT_LOADER_TAG"
 check_contains "index.html" "$RELEASE_NOTES_SCRIPT"
-check_contains "build.sh" "p21"
+check_contains "build.sh" "3.10.0-ja55"
 check_absent "build.sh" "daily-learning.js?v=3.6.0-p20"
 check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
 check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"

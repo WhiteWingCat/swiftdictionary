@@ -7,27 +7,27 @@
 
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p26"]),
-      scripts: Object.freeze(["daily-learning.js?v=3.6.0-p21"]),
+      styles: Object.freeze(["lessons-ui.css?v=4.0.0-ja1"]),
+      scripts: Object.freeze(["daily-learning.js?v=3.10.0-ja55"]),
       contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p26"]),
+      styles: Object.freeze(["lessons-ui.css?v=4.0.0-ja1"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
         "permanent-lesson-confirmation.js?v=2.8.0-r4",
-        "lessons.js?v=3.4.0-p4",
+        "lessons.js?v=4.0.0-ja1",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
       styles: Object.freeze(["quiz-ui.css?v=3.4.0-p5"]),
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p8"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.10.0-ja55"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.1-p58", "games.js?v=3.3.0-p69"]),
+      scripts: Object.freeze(["flashcards.js?v=3.10.0-ja55", "games.js?v=3.10.0-ja55"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
@@ -35,7 +35,7 @@
     }),
     dashboard: Object.freeze({
       styles: Object.freeze(["dashboard-ui.css?v=3.4.0-p9"]),
-      scripts: Object.freeze(["dashboard.js?v=3.4.0-p8"])
+      scripts: Object.freeze(["dashboard.js?v=3.10.0-ja55"])
     }),
     strokeOrder: Object.freeze({
       scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"])

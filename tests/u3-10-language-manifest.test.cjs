@@ -12,11 +12,14 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.equal(ja.preparationOnly,true);
  assert.equal(ja.launchMilestone,"U4.0");
  assert.equal(ja.contentContract,"content/languages/ja/README.md");
- assert.equal(ja.contentValidator,"scripts/japanese/validate-japanese-content.mjs");
+ assert.equal(ja.contentValidator,"scripts/japanese/validate-japanese-source-content.mjs");
+ assert.equal(ja.legacyTranslationFixtureValidator,"scripts/japanese/validate-japanese-content.mjs");
  assert.match(ja.linguisticFoundations.furiganaAlignment,/concatenate/);
  assert.match(ja.linguisticFoundations.translationProvenance,/per target language/);
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].headwordProvenance,"translationProvenance.ja");
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].senseProvenance,"senses[].translationProvenance.ja");
+ assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].status,"available-for-existing-course");
+ assert.match(ja.translationPairRequirements["ja-to-en-zh-ms"].storage,/separate revision-aware Translation Bus output records/);
  assert.equal(ja.capabilities.learningCourse,false);
  assert.equal(ja.capabilities.translationTarget,true);
  assert.equal(ja.capabilities.translationTargetForExistingCourses,true);
@@ -26,8 +29,14 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  for(const pair of ja.translationPairs){
   assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":"planned");
  }
- for(const feature of Object.values(ja.packages)){
-  assert.equal(feature.status,"not-started");
+ assert.equal(ja.packages.dictionary.status,"pilot-not-for-runtime");
+ assert.deepEqual(ja.packages.dictionary.files,["content/languages/ja/dictionary/source-content.json"]);
+ assert.equal(ja.packages.dictionary.knownHeadwordCount,1794);
+ assert.equal(ja.packages.dictionary.characterRecordCount,77);
+ assert.equal(ja.packages.dictionary.targetHeadwordCount,1000);
+ for(const [name,feature] of Object.entries(ja.packages)){
+  if(name==="dictionary") continue;
+  assert.equal(feature.status,"in-progress-not-runtime");
   assert.deepEqual(feature.files,[]);
  }
 });

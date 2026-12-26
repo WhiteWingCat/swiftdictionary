@@ -9,15 +9,15 @@
   "preparationOnly": true,
   "preparationMilestone": "U3.10",
   "launchMilestone": "U4.0",
-  "contentVersion": "u3.10-preparation-0.1.0",
+  "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-53",
   "capabilities": {
     "dictionary": false,
     "lessons": false,
     "dailyLearning": false,
     "quiz": false,
     "flashcards": false,
-    "gridMode": "word",
-    "pronunciation": "kana-reading",
+    "gridMode": "character-centred-kanji",
+    "pronunciation": "romaji-below-japanese-text-default-on",
     "morphology": "japanese-inflection",
     "tokenisation": "intl-segmenter-mixed-script",
     "translationTargetForExistingCourses": true,
@@ -26,14 +26,105 @@
   },
   "packages": {
     "dictionary": {
-      "status": "not-started",
-      "files": [],
-      "knownHeadwordCount": 0
+      "status": "pilot-not-for-runtime",
+      "files": [
+        "content/languages/ja/dictionary/source-content.json"
+      ],
+      "contentVersion": "u4.0-ja-source-batch-04-family-01-quality-batch-53",
+      "knownHeadwordCount": 1794,
+      "characterRecordCount": 82,
+      "targetHeadwordCount": 1000,
+      "sourceModel": "separate kanji-character records and lexical-word records",
+      "relationshipModel": "curated characterComponents and Related Words edges",
+      "translationOwnership": "Japanese source records are translation-independent; en/zh/ms outputs are separate Translation Bus reviewer records",
+      "filters": {
+        "status": "prepared-not-runtime",
+        "implementation": "japanese-category-filters.js",
+        "topics": [
+          "daily-life",
+          "food",
+          "home",
+          "objects",
+          "people",
+          "time",
+          "places",
+          "nature",
+          "health",
+          "education",
+          "communication",
+          "work",
+          "culture",
+          "technology",
+          "travel",
+          "finance",
+          "sports",
+          "grammar",
+          "qualities",
+          "verbs",
+          "onomatopoeia",
+          "interjections"
+        ],
+        "partOfSpeech": [
+          "noun",
+          "verb",
+          "i-adjective",
+          "na-adjective",
+          "adverb",
+          "conjunction",
+          "interjection"
+        ],
+        "jlptBands": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ],
+        "writingSystems": [
+          "kanji",
+          "kana",
+          "katakana"
+        ],
+        "sourceFields": [
+          "categories",
+          "partOfSpeech",
+          "jlpt.band",
+          "writtenForm"
+        ]
+      },
+      "wordFamilies": {
+        "status": "curated-source-data",
+        "count": 9,
+        "memberHeadwords": 34,
+        "relationshipTypes": [
+          "shared-kanji"
+        ],
+        "sourceField": "wordFamilyIds",
+        "groupField": "wordFamilies",
+        "notes": "Curated links only; never infer family membership from substring matching."
+      }
     },
     "lessons": {
-      "status": "not-started",
-      "files": [],
-      "permanentLessonCount": 0
+      "status": "in-progress-not-runtime",
+      "files": [
+        "content/languages/ja/lessons/source-content.json"
+      ],
+      "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
+      "curriculum": "JLPT-aligned everyday Japanese; N5–N1 bands are estimated curriculum placements, not official exhaustive lists",
+      "lessonCounts": {
+        "N5": 15,
+        "N4": 15,
+        "N3": 16,
+        "N2": 20,
+        "N1": 10
+      },
+      "totalLessons": 76,
+      "releaseStatus": "in-progress",
+      "runtimeEnabled": false,
+      "translationOwnership": "Japanese lesson source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
+      "editorialStatus": "Original model-assisted instructional drafts; deterministic source and answer-key validation applies; independent human linguistic review remains post-release follow-up",
+      "runtimeAsset": "data/japanese-lessons-u4.0.js",
+      "runtimeAdapter": "scripts/japanese/export-japanese-lessons.mjs"
     },
     "dailyLearning": {
       "status": "not-started",
@@ -105,23 +196,24 @@
     ],
     "morphology": "explicit dictionary-form and inflection records to be designed",
     "furiganaAlignment": "optional aligned segments; surfaces concatenate to the headword and readings concatenate to the full kana reading",
-    "translationProvenance": "required per target language (en, zh, ms); each translation has independent source, licence and attribution metadata"
+    "translationProvenance": "separate per target language Translation Bus records keyed by Japanese source identity and revision; never embedded into immutable Japanese source records"
   },
-  "provenancePolicy": "No Japanese corpus imported. Each source entry and each en/zh/ms translation requires separate provenance. Evaluate source rights, attribution, share-alike and field-level restrictions before U4.0 content authoring.",
+  "provenancePolicy": "Each Japanese source entry has independent source provenance. en/zh/ms translations are separate Translation Bus reviewer records with independent provenance, licence and review status. Do not embed target-language outputs in the immutable Japanese source package.",
   "notes": [
-    "Japanese remains inactive as a learning course; its translation-target role is enabled for the three existing courses.",
-    "No Japanese content files, vocabulary, lessons, questions or flashcards are included.",
+    "Japanese remains inactive as a learning course; its translation-target role is available for existing English, Chinese and Malay courses.",
+    "The Japanese source package contains 1,794 lexical headwords (76 pilot/batch-01/02 entries, 574 batch-03 entries and 1,144 batch-04 entries) plus 82 character records; it remains in-progress and non-runtime.",
     "JLPT N5-N1 are internal estimated curriculum bands, not official vocabulary or kanji lists.",
-    "Japanese is inactive as a learning course but available as a translation target for existing English, Chinese and Malay courses in U3.10.",
-    "Reverse Japanese-source translation pairs remain planned for U4.0; no Japanese learning package is included in U3.10."
+    "Japanese-source ja-to-en/zh/ms outputs remain planned for the U4.0 Translation Bus integration and are separate from the existing en/zh/ms-to-ja target overlays.",
+    "Japanese Dictionary filter metadata covers topics, parts of speech, estimated JLPT bands and writing systems. The filter UI implementation remains dormant until the Japanese source Dictionary is activated; existing-course Japanese translation overlays are unaffected.",
+    "The Japanese source package now includes nine curated shared-kanji word families linking 34 existing headwords; these relationships supplement rather than inflate the lexical headword count.",
+    "Japanese Lessons authoring contains 76 source lessons (15 estimated N5, 15 estimated N4, 16 estimated N3, 20 estimated N2 and 10 estimated N1) with 228 practice questions; the package remains in-progress and is not runtime-enabled."
   ],
   "contentContract": "content/languages/ja/README.md",
-  "contentValidator": "scripts/japanese/validate-japanese-content.mjs",
+  "contentValidator": "scripts/japanese/validate-japanese-source-content.mjs",
   "translationPairRequirements": {
     "ja-to-en-zh-ms": {
-      "headword": "headwordTranslations.{targetLanguageCode}",
-      "sense": "senses[].translations.{targetLanguageCode}",
-      "provenance": "translationProvenance.{targetLanguageCode}",
+      "storage": "separate revision-aware Translation Bus output records keyed by sourceRecordId, sourceRevision and targetLanguageCode",
+      "provenance": "independent provenance and reviewer status on each target translation record",
       "status": "planned"
     },
     "en-zh-ms-to-ja": {
@@ -129,7 +221,23 @@
       "headwordProvenance": "translationProvenance.ja",
       "sense": "senses[].translations.ja",
       "senseProvenance": "senses[].translationProvenance.ja",
-      "status": "planned"
+      "status": "available-for-existing-course"
     }
-  }
+  },
+  "dictionaryDesign": {
+    "gridModel": "character-centred-kanji",
+    "gridDisplay": "canonical Japanese character or written form",
+    "pronunciation": "romaji directly below Japanese text when enabled",
+    "pronunciationDefaultEnabled": true,
+    "supplementaryForms": [
+      "hiragana",
+      "katakana",
+      "furigana"
+    ],
+    "supplementaryFormsLocation": "expanded-word-panel",
+    "compoundLearning": "Related Words explains how characters combine into complete lexical vocabulary",
+    "mobileGrid": "reuse existing responsive Dictionary breakpoints and compact tile dimensions"
+  },
+  "implementationMilestone": "U4.0",
+  "legacyTranslationFixtureValidator": "scripts/japanese/validate-japanese-content.mjs"
 }

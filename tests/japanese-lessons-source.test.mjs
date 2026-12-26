@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {validateJapaneseLessons} from "../scripts/japanese/validate-japanese-lessons.mjs";
+import {buildJapaneseLessonsCatalogue,renderJapaneseLessonsAsset} from "../scripts/japanese/export-japanese-lessons.mjs";
+
+const pkg=JSON.parse(fs.readFileSync("content/languages/ja/lessons/source-content.json","utf8"));
+const manifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","utf8"));
+test("Japanese lesson package has valid source-only records",()=>{
+ const result=validateJapaneseLessons(pkg,{minLessons:10});
+ assert.equal(result.valid,true,JSON.stringify(result.errors,null,2));
+ assert.equal(result.lessonsChecked,76);
+ assert.equal(result.bandCounts.N5,15);
+ assert.equal(result.bandCounts.N4,15);
+ assert.equal(result.bandCounts.N3,16);
+ assert.equal(result.bandCounts.N2,20);
+ assert.equal(result.bandCounts.N1,10);
+});
+test("validator rejects an invalid practice answer index",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].practices[0].answerIndex=99;
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("answerIndex")));
+});
+test("validator rejects embedded reviewer translations",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].translation={en:"translation"};
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("must remain outside")));
+});
+test("validator rejects a non-kana reading",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].examples[0].reading="ohayou";
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("must be kana")));
+});
+
+test("Japanese lesson manifest counts and activation state match source package",()=>{
+ const bands=["N5","N4","N3","N2","N1"];
+ const counts=Object.fromEntries(bands.map(b=>[b,pkg.lessons.filter(l=>l.jlpt.level===b).length]));
+ assert.deepEqual(manifest.packages.lessons.lessonCounts,counts);
+ assert.equal(manifest.packages.lessons.totalLessons,pkg.lessons.length);
+ assert.equal(manifest.packages.lessons.contentVersion,pkg.contentVersion);
+ assert.equal(manifest.packages.lessons.runtimeEnabled,false);
+});
+
+test("runtime exporter maps JLPT bands to existing Lessons tabs",()=>{
+ const groups=buildJapaneseLessonsCatalogue(pkg);
+ assert.equal(groups.beginner.length,30);
+ assert.equal(groups.intermediate.length,16);
+ assert.equal(groups.advanced.length,30);
+ assert.equal(groups.beginner.filter(x=>x.jlpt.level==="N5").length,15);
+ assert.equal(groups.beginner.filter(x=>x.jlpt.level==="N4").length,15);
+ assert.equal(groups.intermediate.filter(x=>x.jlpt.level==="N3").length,16);
+ assert.equal(groups.advanced.filter(x=>x.jlpt.level==="N2").length,20);
+ assert.equal(groups.advanced.filter(x=>x.jlpt.level==="N1").length,10);
+});
+test("runtime exporter preserves Japanese readings and adapts practice answer fields",()=>{
+ const groups=buildJapaneseLessonsCatalogue(pkg);
+ const lesson=groups.beginner.find(x=>x.id==="ja.lesson.n5.greetings");
+ assert.ok(lesson);
+ assert.equal(lesson.examples[0].phrase,"おはようございます。");
+ assert.equal(lesson.examples[0].reading,"おはようございます。");
+ assert.equal(typeof lesson.examples[0].pronunciation,"string");
+ assert.equal(typeof lesson.practices[0].q,"string");
+ assert.ok(Array.isArray(lesson.practices[0].options));
+ assert.equal(Number.isInteger(lesson.practices[0].answer),true);
+ assert.equal(lesson.revision,1);
+ assert.equal(lesson.sourceMetadata.languageCode,"ja");
+});
+test("generated Japanese Lessons runtime asset matches the canonical source package",()=>{
+ const actual=fs.readFileSync("data/japanese-lessons-u4.0.js","utf8");
+ assert.equal(actual,renderJapaneseLessonsAsset(pkg),"Regenerate the runtime asset after changing Japanese lesson source content.");
+});
+
+test("Japanese runtime asset is wired without activating the course",()=>{
+ const loader=fs.readFileSync("js/core/content-loader.js","utf8");
+ const runtime=fs.readFileSync("lessons.js","utf8");
+ const registry=fs.readFileSync("js/core/language-registry.js","utf8");
+ const html=fs.readFileSync("index.html","utf8");
+ assert.ok(html.includes('id="lessonJlptFilter"'));
+ assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
+ assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
+ const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+ assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja1"));
+ assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
+ assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
+ assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja1"));
+ assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
+ assert.equal(manifest.packages.lessons.runtimeAsset,"data/japanese-lessons-u4.0.js");
+ assert.equal(manifest.packages.lessons.runtimeEnabled,false);
+ assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_LESSONS'));
+ assert.ok(runtime.includes('course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"'));
+ assert.ok(runtime.includes('return x.examples.map((example,index)=>'));
+ assert.ok(registry.includes('learningCourse:false, translationTarget:true'));
+ assert.ok(registry.includes('lessons:false, dailyLearning:false, quiz:false, flashcards:false'));
+});

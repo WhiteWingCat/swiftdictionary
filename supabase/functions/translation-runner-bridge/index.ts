@@ -4,25 +4,31 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
 const REPOSITORY_OWNER_ID = "39023800";
 const REPOSITORY_ID = "1427733644";
-const FEATURE_REF = "refs/heads/u3.11-multilingual-translation-bus";
+const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion", "refs/heads/u4.0-translation-throughput-recovery"];
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
 
-function configuredAllowedRef(): string {
+function configuredAllowedRefs(): string[] {
   try {
     const configured = Deno.env.get("TRANSLATION_ALLOWED_REF")?.trim();
-    if (configured && /^refs\/heads\/[A-Za-z0-9._/-]+$/.test(configured)) return configured;
+    if (configured) {
+      const refs = configured.split(",").map(ref => ref.trim()).filter(Boolean);
+      if (refs.length && refs.every(ref => /^refs\/heads\/[A-Za-z0-9._/-]+$/.test(ref))) return refs;
+    }
   } catch {
     // Local tests without environment permission retain the Staging-only default.
   }
-  return FEATURE_REF;
+  return FEATURE_REFS;
 }
 const ACTOR = "WhiteWingCat";
+const AUTOMATION_ACTOR = "github-actions[bot]";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const QA_VERSION = "u3.11-local-hymt3-qwen3-8b-independent-batched-fluency-31-deterministic-headword-guard";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-41-japanese-explicit-target-script-repair";
 const PROVIDER_PROFILE =
   "translator=tencent/Hy-MT3-1.8B-GGUF@0296962:Hy-MT3-1.8B-Q4_K_M.gguf:sha256=bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942" +
-  "|semantic_reviewer=Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974:q4_k_m" +
+  "|semantic_reviewer=Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:sha256=7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5" +
+  "|review_mode=single-pass-semantic-fluency" +
+  "|review_batch=compact-translatable-fields-adaptive-split-single-pass" +
   "|similarity=sentence-transformers/LaBSE@836121a0533e5664b21c7aacc5d22951f2b8b25b" +
   "|runtime=github-actions-cpu";
 
@@ -46,7 +52,7 @@ function isUuid(value: unknown): value is string {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-export async function authenticate(request: Request, keySet: typeof jwks = jwks, allowedRef: string = configuredAllowedRef()): Promise<void> {
+export async function authenticate(request: Request, keySet: typeof jwks = jwks, allowedRef: string | string[] = configuredAllowedRefs()): Promise<void> {
   const authorization = request.headers.get("authorization") ?? "";
   if (!authorization.startsWith("Bearer ")) throw new Error("Missing GitHub OIDC bearer token.");
   const token = authorization.slice("Bearer ".length).trim();
@@ -55,11 +61,11 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks,
     payload.repository !== REPOSITORY ||
     payload.repository_owner_id !== REPOSITORY_OWNER_ID ||
     payload.repository_id !== REPOSITORY_ID ||
-    typeof payload.ref !== "string" || payload.ref !== allowedRef ||
+    typeof payload.ref !== "string" || !(Array.isArray(allowedRef) ? allowedRef.includes(payload.ref) : payload.ref === allowedRef) ||
     payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
-    payload.actor !== ACTOR ||
-    !(["workflow_dispatch", "push", "schedule"].includes(String(payload.event_name)))
+    !(["workflow_dispatch", "push", "schedule"].includes(String(payload.event_name))) ||
+    !(payload.actor === ACTOR || (payload.actor === AUTOMATION_ACTOR && payload.event_name === "workflow_dispatch"))
   ) {
     throw new Error("GitHub workflow identity is not authorized for this translation worker.");
   }
@@ -117,7 +123,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       typeof data.local_worker_enabled !== "boolean" ||
       typeof data.source_enqueue_enabled !== "boolean" ||
       !Number.isInteger(data.daily_budget) ||
-      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 1000
+      Number(data.daily_budget) < 0 || Number(data.daily_budget) > 9000
     ) {
       return json({ ok: false, error: "Translation worker controls are unavailable or invalid; processing is disabled." }, 503);
     }
@@ -225,7 +231,7 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       return json({ ok: false, error: "Enqueue batches must contain 1 to 20 source records." }, 400);
     }
     const allowedTypes = new Set(["dictionary_entry", "lesson", "daily_learning_item", "flashcard_item"]);
-    let enqueued = 0;
+    const normalizedJobs: Record<string, unknown>[] = [];
     for (const item of body.jobs) {
       if (!isRecord(item) || !allowedTypes.has(String(item.content_type))) {
         return json({ ok: false, error: "Unsupported source content envelope." }, 400);
@@ -239,19 +245,21 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
       ) {
         return json({ ok: false, error: "Invalid or oversized source record." }, 400);
       }
-      const { data, error } = await supabase.rpc("u311_enqueue_translation_jobs", {
-        p_content_type: item.content_type,
-        p_source_id: item.source_id,
-        p_source_revision: item.source_revision,
-        p_source_language: item.source_language,
-        p_source_payload: item.payload,
-        p_schema_version: typeof item.schema_version === "string" ? item.schema_version.slice(0, 64) : "1",
-        p_prompt_version: typeof item.prompt_version === "string" ? item.prompt_version.slice(0, 64) : "u3.11-1",
+      normalizedJobs.push({
+        content_type: item.content_type,
+        source_id: item.source_id,
+        source_revision: item.source_revision,
+        source_language: item.source_language,
+        payload: item.payload,
+        schema_version: typeof item.schema_version === "string" ? item.schema_version.slice(0, 64) : "1",
+        prompt_version: typeof item.prompt_version === "string" ? item.prompt_version.slice(0, 64) : "u3.11-1",
       });
-      if (error) return json({ ok: false, error: "Source enqueue RPC rejected a record." }, 502);
-      enqueued += Number(data) || 0;
     }
-    return json({ ok: true, validated: body.jobs.length, enqueued });
+    const { data, error } = await supabase.rpc("u311_enqueue_translation_jobs_batch", {
+      p_jobs: normalizedJobs,
+    });
+    if (error) return json({ ok: false, error: "Batched source enqueue RPC rejected the request." }, 502);
+    return json({ ok: true, validated: normalizedJobs.length, enqueued: Number(data) || 0 });
   }
 
   if (!enabled || !Number.isInteger(dailyBudget) || dailyBudget <= 0) {
@@ -259,12 +267,22 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   }
 
   if (body.action === "claim") {
+    if (body.qa_version !== QA_VERSION) {
+      return json({ ok: false, error: "Worker QA profile mismatch; refresh the local worker before claiming jobs." }, 409);
+    }
     if (!isUuid(body.worker_id)) return json({ ok: false, error: "Invalid worker identity." }, 400);
     const batchSize = Number(body.batch_size);
     if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 10) {
       return json({ ok: false, error: "Batch size must be between 1 and 10." }, 400);
     }
-    const { data, error } = await supabase.rpc("u311_claim_translation_jobs", {
+    const contentType = body.content_type;
+    if (contentType !== undefined && contentType !== "dictionary_entry") {
+      return json({ ok: false, error: "This recovery worker is restricted to Dictionary entries." }, 400);
+    }
+    const claimRpc = contentType === "dictionary_entry"
+      ? "u311_claim_dictionary_translation_jobs"
+      : "u311_claim_translation_jobs";
+    const { data, error } = await supabase.rpc(claimRpc, {
       p_worker_id: body.worker_id,
       p_batch_size: batchSize,
       p_daily_budget: Math.min(dailyBudget, 10000),
@@ -274,6 +292,9 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   }
 
   if (body.action === "reuse") {
+    if (body.qa_version !== QA_VERSION) {
+      return json({ ok: false, error: "Worker QA profile mismatch; approval reuse is blocked." }, 409);
+    }
     if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
       return json({ ok: false, error: "Invalid reuse identity." }, 400);
     }
@@ -288,6 +309,9 @@ export async function handleRequest(request: Request, dependencies: BridgeDepend
   }
 
   if (body.action === "publish") {
+    if (body.qa_version !== QA_VERSION) {
+      return json({ ok: false, error: "Worker QA profile mismatch; publication is blocked." }, 409);
+    }
     if (!isUuid(body.worker_id) || !/^[1-9][0-9]{0,17}$/.test(String(body.job_id))) {
       return json({ ok: false, error: "Invalid publication identity." }, 400);
     }

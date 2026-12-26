@@ -20,6 +20,7 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - u4.0-japanese-expansion
     paths:
       - '.github/workflows/u3-11-translation-infrastructure.yml'
       - '.github/workflows/u3-11-translation-worker.yml'
@@ -79,6 +80,8 @@ jobs:
       - run: node scripts/translation/test-source-withdrawals.mjs
       - run: node --check scripts/translation/scan-course-sources.mjs
       - run: node scripts/translation/scan-course-sources.mjs --target ko --source en --dry-run
+      - run: node scripts/translation/scan-course-sources.mjs --target en --source ja --dry-run
+      - run: node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto --dry-run
       - run: node scripts/translation/test-enqueue-via-oidc.mjs
       - run: node --check scripts/translation/export-dictionary-sources.mjs
       - run: node --check scripts/translation/export-lesson-sources.mjs
@@ -93,6 +96,7 @@ jobs:
       - run: node --check scripts/translation/detect-changed-dictionary-sources.mjs
       - run: node --check scripts/translation/test-dictionary-exporter.mjs
       - run: node scripts/translation/test-dictionary-exporter.mjs
+      - run: python -m unittest scripts/translation/test_local_worker.py scripts/translation/test_queue_orchestration.py
       - run: node scripts/translation/test-lesson-exporter.mjs
       - run: node scripts/translation/test-daily-learning-exporter.mjs
       - run: node scripts/translation/test-flashcard-exporter.mjs
@@ -108,6 +112,18 @@ jobs:
       - run: test ! -s /tmp/u311-zh-lessons-changed.jsonl
       - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ms --base HEAD^ --head HEAD --out /tmp/u311-ms-lessons-changed.jsonl
       - run: test ! -s /tmp/u311-ms-lessons-changed.jsonl
+      - run: node scripts/translation/detect-changed-lesson-sources.mjs --language ja --base HEAD^ --head HEAD --out /tmp/u311-ja-lessons-changed.jsonl
+      - name: Verify Japanese Lessons are included in the translation source diff
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const rows = fs.readFileSync("/tmp/u311-ja-lessons-changed.jsonl", "utf8").split(/\r?\n/).filter(Boolean);
+            const manifest = JSON.parse(fs.readFileSync("content/languages/ja/manifest.json", "utf8"));
+            const expected = manifest.packages.lessons.totalLessons;
+            if (rows.length !== expected) {
+              throw new Error("Expected " + expected + " Japanese Lessons source rows, found " + rows.length);
+            }
+          '
       - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language en --base HEAD^ --head HEAD --out /tmp/u311-en-daily-changed.jsonl
       - run: test ! -s /tmp/u311-en-daily-changed.jsonl
       - run: node scripts/translation/detect-changed-daily-learning-sources.mjs --language zh --base HEAD^ --head HEAD --out /tmp/u311-zh-daily-changed.jsonl
@@ -142,6 +158,13 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218160000_u311_translation_worker_settings.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261219032717_u311_translation_approval_reuse.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261219060000_u311_translation_worker_budget_capacity.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221100000_u311_translation_batch_enqueue.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221120000_u311_translation_daily_budget_scale.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221170000_u311_translation_worker_lease_window.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261226034144_u311_translation_source_revision_guard.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261226041959_u311_dictionary_only_claim_rpc.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261226042957_u311_japanese_dictionary_claim_scope.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_worker_settings.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_approval_reuse.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_translation_bus_integration.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/tests/u311_dictionary_only_claim_rpc.sql

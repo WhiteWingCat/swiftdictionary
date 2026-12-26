@@ -63,11 +63,13 @@
       legacySource:entry
     };
   }
-  function translationTargetCodes() {
+  function translationTargetCodes(selectedTargetLanguageCode = null) {
     const registered = registry()?.list?.({ includeInactive:true });
-    return Array.isArray(registered) && registered.length
+    const codes = Array.isArray(registered) && registered.length
       ? registered.map(language => language.code)
       : ["en","zh","ms"];
+    const selected = registry()?.normaliseCode(selectedTargetLanguageCode);
+    return selected ? codes.filter(code => code === selected) : codes;
   }
   function targetTranslationProvenance(value, targetLanguageCode, allowSingleRecord = true) {
     if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -76,12 +78,12 @@
     }
     return value || null;
   }
-  function registerDictionaryTranslations(entries, sourceLanguageCode) {
+  function registerDictionaryTranslations(entries, sourceLanguageCode, selectedTargetLanguageCode = null) {
     const registry = window.SWIFT_TRANSLATION_REGISTRY;
     if (!registry) return [];
     const plans = [];
     for (const entry of entries) {
-      for (const targetLanguageCode of translationTargetCodes()) {
+      for (const targetLanguageCode of translationTargetCodes(selectedTargetLanguageCode)) {
         if (targetLanguageCode === sourceLanguageCode) continue;
         const translatedHeadword = entry.headwordTranslations?.[targetLanguageCode];
         if (translatedHeadword) {
@@ -167,7 +169,7 @@
       ? (() => {
           const entries = (Array.isArray(content.dictionary?.entries) ? content.dictionary.entries : [])
             .map(entry => adaptLegacyDictionaryEntry(entry,code,contentVersion)).filter(Boolean);
-          return Object.freeze({ entries, translations:registerDictionaryTranslations(entries,code) });
+          return Object.freeze({ entries, translations:registerDictionaryTranslations(entries,code,input.translationLanguageCode || null) });
         })()
       : previous.dictionary;
 

@@ -1,0 +1,24 @@
+{
+  "request": "u4.0-japanese-lessons-translation-inventory-20261221-r8",
+  "sourceLanguage": "ja",
+  "targetLanguages": [
+    "en",
+    "zh",
+    "ms"
+  ],
+  "scope": [
+    "japanese-dictionary-source-deduplication",
+    "jlpt-levels",
+    "lesson-instructions",
+    "grammar-explanations",
+    "example-sentences",
+    "usage-notes",
+    "practice-questions",
+    "answer-explanations"
+  ],
+  "requestedAt": "2026-12-21T07:41:00Z",
+  "purpose": "One-time Japanese source-course inventory to register all 76 U4.0 Lessons for English, Chinese and Malay translation. The course scanner also rechecks existing Japanese Dictionary sources; already queued or published records are deduplicated by source identity and revision. Translation publication requires Translation Bus QA and reviewer approval.",
+  "staticSourcesAlreadyEnqueued": false,
+  "requestRevision": 8,
+  "expectedLessonRecords": 76
+}

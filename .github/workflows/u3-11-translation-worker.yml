@@ -3,9 +3,12 @@ on:
   push:
     branches:
       - u3.11-multilingual-translation-bus
+      - u4.0-japanese-expansion
+      - u4.0-translation-throughput-recovery
       - main
     paths:
       - 'data/**'
+      - 'content/languages/**'
       - 'js/languages/**'
       - 'js/core/content-loader.js'
       - 'lessons.js'
@@ -21,10 +24,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum jobs to process in this run (claimed in batches of ten; Supabase daily budget remains the hard cap)
+        description: Requested maximum jobs per worker slot (hard-capped at 200; claimed in batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
-        default: 1000
+        default: 200
       scan_course_inventory:
         description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
         required: true
@@ -35,6 +38,7 @@ on:
         required: true
         type: choice
         options:
+          - en
           - ja
           - zh
           - ms
@@ -45,6 +49,7 @@ on:
         type: choice
         options:
           - en
+          - ja
           - zh
           - ms
         default: en
@@ -57,7 +62,9 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  group: u3-11-local-translation-worker
+  # U4.0 uses its own staging worker slot; database row locks and the shared
+  # daily budget safely coordinate bounded parallel workers. Main stays separate.
+  group: ${{ (github.ref == 'refs/heads/u4.0-japanese-expansion' || github.ref == 'refs/heads/u4.0-translation-throughput-recovery') && 'u3-11-local-translation-worker-u4-v2' || 'u3-11-local-translation-worker-main' }}
   cancel-in-progress: false
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
@@ -65,8 +72,14 @@ jobs:
   # Synthetic source fixtures are enqueued directly through the service-role RPC; keep source_enqueue_enabled=false for these runs. Production settings default to disabled.
   # Large U4.0 Japanese dictionary batches must use the same bounded queue and daily-budget safeguards.
   translate:
+    name: Local translation worker ${{ matrix.worker_slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        worker_slot: ${{ fromJSON((github.ref == 'refs/heads/u4.0-japanese-expansion' || github.ref == 'refs/heads/u4.0-translation-throughput-recovery') && '[1,2,3]' || '[1]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 350
     env:
       TRANSLATION_BRIDGE_URL: ${{ github.ref == 'refs/heads/main' && vars.TRANSLATION_PRODUCTION_BRIDGE_URL || 'https://ivatvkfrtifgfheeaelj.supabase.co/functions/v1/translation-runner-bridge' }}
     steps:
@@ -80,7 +93,7 @@ jobs:
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
         env:
           TRANSLATION_ALLOWED_REF: ${{ github.ref }}
-        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net scripts/translation/test-github-oidc-live.ts
+        run: deno run --allow-env=ACTIONS_ID_TOKEN_REQUEST_URL,ACTIONS_ID_TOKEN_REQUEST_TOKEN,TRANSLATION_ALLOWED_REF --allow-net --allow-read=scripts/translation/local-worker.py scripts/translation/test-github-oidc-live.ts
       - name: Read private environment worker activation controls
         id: worker_settings
         if: github.ref != 'refs/heads/main' || vars.TRANSLATION_PRODUCTION_BRIDGE_URL != ''
@@ -93,9 +106,9 @@ jobs:
           exit 1
 
       - name: Require the first source when configuring course-first rollout
-        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en'
+        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && inputs.scan_configure_rollout && inputs.scan_source_language != 'en' && inputs.scan_source_language != 'ja'
         run: |
-          echo "::error::The first course-first inventory must start with English sources. Run later source-language scans with scan_configure_rollout=false."
+          echo "::error::Configure the first scan with the first source course in the chosen rollout order."
           exit 1
 
       - name: Require explicit source-enqueue activation for full course inventory
@@ -104,8 +117,14 @@ jobs:
           echo "::error::A full course inventory was requested, but private source_enqueue_enabled is false. Enable it explicitly for the selected environment before retrying."
           exit 1
 
+      - name: Reject broad inventory scans during U4.0 Dictionary-only recovery
+        if: github.ref == 'refs/heads/u4.0-japanese-expansion' && github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory
+        run: |
+          echo "::error::U4.0 recovery is restricted to Japanese Dictionary translation. Lessons and other content types are paused."
+          exit 1
+
       - name: Scan and enqueue full course inventory
-        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
         env:
           SCAN_TARGET_LANGUAGE: ${{ inputs.scan_target_language }}
           SCAN_SOURCE_LANGUAGE: ${{ inputs.scan_source_language }}
@@ -114,8 +133,9 @@ jobs:
           if [ "$SCAN_CONFIGURE_ROLLOUT" = "true" ]; then
             case "$SCAN_TARGET_LANGUAGE" in
               ja) SOURCE_ORDER="en,zh,ms" ;;
-              zh) SOURCE_ORDER="en,ms" ;;
-              ms) SOURCE_ORDER="en,zh" ;;
+              en) SOURCE_ORDER="ja,zh,ms" ;;
+              zh) SOURCE_ORDER="ja,en,ms" ;;
+              ms) SOURCE_ORDER="ja,en,zh" ;;
               *) echo "::error::Unsupported target language for course-first rollout."; exit 1 ;;
             esac
             node scripts/translation/scan-course-sources.mjs --target "$SCAN_TARGET_LANGUAGE" --source "$SCAN_SOURCE_LANGUAGE" --configure-order "$SOURCE_ORDER"
@@ -124,7 +144,7 @@ jobs:
           fi
 
       - name: Detect and enqueue changed source records
-        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -135,15 +155,29 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
             BASE="$(git rev-parse "$HEAD_SHA^")"
           fi
+          if [ "$GITHUB_REF" = "refs/heads/u4.0-japanese-expansion" ]; then
+            node scripts/translation/detect-changed-dictionary-sources.mjs --language ja --base "$BASE" --head "$HEAD_SHA" --out /tmp/u311-source-diffs/dict-ja.jsonl --removed-out /tmp/u311-source-diffs/dict-removed-ja.jsonl
+            if [ -s /tmp/u311-source-diffs/dict-removed-ja.jsonl ]; then
+              node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/dict-removed-ja.jsonl
+            fi
+            if [ -s /tmp/u311-source-diffs/dict-ja.jsonl ]; then
+              node scripts/translation/enqueue-via-oidc.mjs /tmp/u311-source-diffs/dict-ja.jsonl
+            else
+              echo "No changed Japanese Dictionary sources detected; Lessons and other content types are excluded."
+            fi
+            exit 0
+          fi
           for lang in en zh ms; do
             node scripts/translation/detect-changed-dictionary-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/dict-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/dict-removed-$lang.jsonl"
             node scripts/translation/detect-changed-lesson-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/lesson-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/lesson-removed-$lang.jsonl"
             node scripts/translation/detect-changed-daily-learning-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/daily-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/daily-removed-$lang.jsonl"
           done
+          node scripts/translation/detect-changed-dictionary-sources.mjs --language ja --base "$BASE" --head "$HEAD_SHA" --out /tmp/u311-source-diffs/dict-ja.jsonl --removed-out /tmp/u311-source-diffs/dict-removed-ja.jsonl
+          node scripts/translation/detect-changed-lesson-sources.mjs --language ja --base "$BASE" --head "$HEAD_SHA" --out /tmp/u311-source-diffs/lesson-ja.jsonl --removed-out /tmp/u311-source-diffs/lesson-removed-ja.jsonl
           for lang in en zh; do
             node scripts/translation/detect-changed-flashcard-sources.mjs --language "$lang" --base "$BASE" --head "$HEAD_SHA" --out "/tmp/u311-source-diffs/flashcards-$lang.jsonl" --removed-out "/tmp/u311-source-diffs/flashcards-removed-$lang.jsonl"
           done
-          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
+          cat /tmp/u311-source-diffs/dict-en.jsonl /tmp/u311-source-diffs/dict-zh.jsonl /tmp/u311-source-diffs/dict-ms.jsonl /tmp/u311-source-diffs/dict-ja.jsonl /tmp/u311-source-diffs/lesson-en.jsonl /tmp/u311-source-diffs/lesson-zh.jsonl /tmp/u311-source-diffs/lesson-ms.jsonl /tmp/u311-source-diffs/lesson-ja.jsonl /tmp/u311-source-diffs/daily-en.jsonl /tmp/u311-source-diffs/daily-zh.jsonl /tmp/u311-source-diffs/daily-ms.jsonl /tmp/u311-source-diffs/flashcards-en.jsonl /tmp/u311-source-diffs/flashcards-zh.jsonl > /tmp/u311-source-diffs/all.jsonl
           cat /tmp/u311-source-diffs/*-removed-*.jsonl > /tmp/u311-source-diffs/removed.jsonl
           if [ -s /tmp/u311-source-diffs/removed.jsonl ]; then
             node scripts/translation/withdraw-via-oidc.mjs /tmp/u311-source-diffs/removed.jsonl
@@ -153,6 +187,70 @@ jobs:
           else
             echo "No new or revised translation sources detected."
           fi
+      - name: Require explicit source-enqueue activation for a requested Japanese inventory
+        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled != 'true'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          BASE="$BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-parse "$HEAD_SHA^")"; fi
+          CHANGED_FILES="$(git diff --name-only "$BASE" "$HEAD_SHA")"
+          if printf '%s\\n' "$CHANGED_FILES" | grep -Fxq "content/languages/ja/dictionary/translation-inventory-request.json" ||
+             printf '%s\\n' "$CHANGED_FILES" | grep -Fxq "content/languages/ja/lessons/translation-inventory-request.json"; then
+            echo "::error::Japanese inventory requested while private source_enqueue_enabled is false."
+            exit 1
+          fi
+
+      - name: Enqueue complete Japanese Dictionary inventory for all supported U4.0 targets
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          BASE="$BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-parse "$HEAD_SHA^")"; fi
+          if git diff --name-only "$BASE" "$HEAD_SHA" | grep -Fxq "content/languages/ja/dictionary/translation-inventory-request.json"; then
+            if grep -q '"staticSourcesAlreadyEnqueued": true' content/languages/ja/dictionary/translation-inventory-request.json; then
+              node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto --skip-static-enqueue
+            else
+              node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto
+            fi
+          else
+            echo "No full Japanese inventory request in this push."
+          fi
+
+      - name: Enqueue complete Japanese Lessons inventory for all supported U4.0 targets
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          BASE="$BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-parse "$HEAD_SHA^")"; fi
+          if git diff --name-only "$BASE" "$HEAD_SHA" | grep -Fxq "content/languages/ja/lessons/translation-inventory-request.json"; then
+            if grep -q '"staticSourcesAlreadyEnqueued": true' content/languages/ja/lessons/translation-inventory-request.json; then
+              node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto --skip-static-enqueue
+            else
+              node scripts/translation/scan-course-sources.mjs --targets en,zh,ms --source ja --configure-order auto
+            fi
+          else
+            echo "No full Japanese Lessons inventory request in this push."
+          fi
+
+      - name: Validate bounded worker run limit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REQUESTED_LIMIT: ${{ inputs.limit }}
+        run: |
+          if ! [[ "$REQUESTED_LIMIT" =~ ^[0-9]+$ ]] || (( REQUESTED_LIMIT < 1 || REQUESTED_LIMIT > 1000 )); then
+            echo "::error::Per-run limit must be between 1 and 1000. The daily Staging budget is configured separately."
+            exit 1
+          fi
+
       - uses: actions/setup-python@v5
         if: steps.worker_settings.outputs.worker_enabled == 'true'
         with:
@@ -163,8 +261,9 @@ jobs:
         if: steps.worker_settings.outputs.worker_enabled == 'true'
         with:
           path: ~/.cache/huggingface/hub
-          key: u3-11-models-${{ hashFiles('scripts/translation/local-worker.py') }}
+          key: u3-11-models-${{ runner.os }}-hy-mt3-0296962-labse-836121a-qwen3-bc640142
           restore-keys: |
+            u3-11-models-${{ runner.os }}-
             u3-11-models-
       - name: Install CPU-only local inference dependencies
         if: steps.worker_settings.outputs.worker_enabled == 'true'
@@ -180,8 +279,11 @@ jobs:
           TOKENIZERS_PARALLELISM: 'false'
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            LIMIT="${{ inputs.limit }}"
+            REQUESTED_LIMIT="${{ inputs.limit }}"
           else
-            LIMIT=1000
+            REQUESTED_LIMIT=1000
           fi
+          LIMIT=200
+          if (( REQUESTED_LIMIT < LIMIT )); then LIMIT="$REQUESTED_LIMIT"; fi
+          echo "Processing at most $LIMIT jobs in this worker slot (hard cap 200)."
           python scripts/translation/local-worker.py --run-queue --limit "$LIMIT"

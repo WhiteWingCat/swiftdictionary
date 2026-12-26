@@ -1,4 +1,6 @@
 import importlib.util
+import copy
+import json
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -15,8 +17,68 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Malay 'tingkap' and Japanese '窓'",source)
         self.assertIn('"review_batches":4',source)
 
+    def test_japanese_dictionary_detail_fields_are_translated_but_ids_and_readings_are_immutable(self):
+        source={
+            "headword":"学ぶ","reading":"まなぶ","romaji":"manabu","record_kind":"lexical_word",
+            "part_of_speech":"verb","conjugation_class":"godan-verb","definition":"学習すること。",
+            "jlpt_rationale":"初級でよく使う基本語。",
+            "forms":[{"surface":"学びます","reading":"まなびます","romaji":"manabimasu","form_type":"polite","usage_note":"丁寧な表現。"}],
+            "word_families":[{"id":"ja.family.gaku","relation_type":"shared-kanji","label":"学習に関係する語","note":"学を使う語。","member_word_ids":["ja.word.manabu"]}],
+            "readings":[{"id":"ja.reading.gaku","kana":"がく","romaji":"gaku","type":"on","note":"熟語で使う読み。"}],
+            "senses":[{"id":"ja.sense.manabu.1","part":"verb","definition":"知識を身につける。","examples":["毎日学ぶ。"],"usage_note":"学習の文脈で使う。"}],
+            "character_components":["ja.kanji.gaku"],"related_word_ids":["ja.word.gakkou"]
+        }
+        paths=worker.paths_for(source,"dictionary_entry")
+        labels={".".join(map(str,path)) for path in paths}
+        self.assertIn("jlpt_rationale",labels)
+        self.assertIn("conjugation_class",labels)
+        self.assertIn("forms.0.usage_note",labels)
+        self.assertIn("word_families.0.label",labels)
+        self.assertIn("word_families.0.note",labels)
+        self.assertIn("readings.0.note",labels)
+        self.assertIn("senses.0.usage_note",labels)
+        for immutable_path in [("reading",),("romaji",),("forms",0,"surface"),("forms",0,"reading"),("forms",0,"romaji"),("word_families",0,"member_word_ids"),("readings",0,"kana"),("character_components",)]:
+            self.assertFalse(any(path[:len(immutable_path)]==immutable_path for path in paths),str(immutable_path))
+
+    def test_japanese_adjective_pos_labels_map_to_each_target(self):
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","en"),"i-adjective / na-adjective")
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","zh"),"い形容词 / な形容词")
+        self.assertEqual(worker.map_pos_base("i-adjective / na-adjective","ja","ms"),"kata adjektif-i / kata adjektif-na")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","en"),"kanji-character")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","zh"),"汉字词条")
+        self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
+
+    def test_queue_defaults_to_dictionary_only_and_requests_dictionary_rpc_scope(self):
+        class FakeBridge:
+            def __init__(self): self.requests=[]
+            def call(self,request):
+                self.requests.append(request)
+                return {"jobs":[]}
+        bridge=FakeBridge()
+        worker.run_queue(1,bridge)
+        self.assertEqual(len(bridge.requests),1)
+        self.assertEqual(bridge.requests[0]["content_type"],"dictionary_entry")
+        self.assertEqual(bridge.requests[0]["action"],"claim")
+
+    def test_queue_fails_closed_when_claimed_lock_owner_differs_from_worker(self):
+        class FakeBridge:
+            def call(self,request):
+                return {"jobs":[{"id":1,"locked_by":"00000000-0000-4000-8000-000000000099"}]}
+        with self.assertRaisesRegex(RuntimeError,"lock owner does not match"):
+            worker.run_queue(1,FakeBridge())
+
+    def test_queue_all_mode_omits_dictionary_scope_for_legacy_generic_claim(self):
+        class FakeBridge:
+            def __init__(self): self.requests=[]
+            def call(self,request):
+                self.requests.append(request)
+                return {"jobs":[]}
+        bridge=FakeBridge()
+        worker.run_queue(1,bridge,content_type="all")
+        self.assertNotIn("content_type",bridge.requests[0])
+
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-31-deterministic-headword-guard"))
+        self.assertTrue(worker.QA_VERSION.endswith("-41-japanese-explicit-target-script-repair"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -32,6 +94,42 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertFalse(checked[0]["approved"])
         self.assertFalse(checked[1]["approved"])
         self.assertTrue(checked[2]["approved"])
+
+
+    def test_japanese_polysemous_momo_headword_guard_uses_definition_context(self):
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        wrong_targets=[
+            ("en","legs"),
+            ("zh","腰果"),
+            ("ms","dada"),
+            ("ms","mangga"),
+        ]
+        for language,headword in wrong_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNotNone(worker.known_headword_contradiction(record),(language,headword))
+        correct_targets=[("en","peach"),("zh","桃子"),("ms","pic")]
+        for language,headword in correct_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNone(worker.known_headword_contradiction(record),(language,headword))
+
+    def test_batch_reviewer_overrides_false_approval_for_known_japanese_momo_mismatch(self):
+        class FakeModel:
+            def create_chat_completion(self,**kwargs):
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]},{"index":1,"approved":true,"issues":[]},{"index":2,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        records=[]
+        for language,headword in [("en","legs"),("zh","腰果"),("ms","dada")]:
+            records.append({"source":source,"target":{"headword":headword,"part_of_speech":"noun","definition":"localized definition"},
+                            "source_language":"ja","target_language":language,"content_type":"dictionary_entry"})
+        verdicts=reviewer.review_batch(records)
+        self.assertTrue(all(not verdict["approved"] for verdict in verdicts))
+        self.assertTrue(all("Incorrect headword" in verdict["issues"][0] for verdict in verdicts))
 
     def test_headword_guard_leaves_unknown_vocabulary_to_semantic_reviewer(self):
         record={"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
@@ -97,8 +195,10 @@ class TranslationWorkerContracts(unittest.TestCase):
                     self.claims+=1
                     if self.claims==1:
                         return {"jobs":[
-                            {"id":11,"source_id":"entry-1","target_language":"ja"},
-                            {"id":12,"source_id":"entry-2","target_language":"ja"},
+                            {"id":11,"source_id":"entry-1","target_language":"ja","source_language":"ja",
+                             "content_type":"dictionary_entry","locked_by":payload["worker_id"]},
+                            {"id":12,"source_id":"entry-2","target_language":"ja","source_language":"ja",
+                             "content_type":"dictionary_entry","locked_by":payload["worker_id"]},
                         ]}
                     return {"jobs":[]}
                 if payload["action"]=="reuse":
@@ -144,6 +244,32 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Bahagian pada bilik atau bangunan yang boleh dibuka dan ditutup",prompt)
         self.assertIn("Himpunan halaman bertulis atau bercetak yang dijilid dalam kulit buku",prompt)
         self.assertIn("membenarkan orang masuk atau keluar",prompt)
+
+    def test_japanese_dictionary_detail_translation_preserves_only_quoted_kanji(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"Words related to learning and school."}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate(["「学」は、学ぶことや学校での学習に関係する語に使われます。"],"ja","en")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("preserve only the exact single Kanji character",prompt)
+        self.assertIn("Never leave Japanese kana or full Japanese clauses untranslated",prompt)
+
+    def test_japanese_to_chinese_prompt_requires_chinese_prose_not_japanese_kana(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":"与学习有关的词语。"}}]}
+        translator=object.__new__(worker.Translator)
+        translator.model=FakeModel()
+        translator.translate(["学ぶことに関係する語です。"],"ja","zh")
+        prompt=translator.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Translate Japanese kana and Japanese sentence structure",prompt)
+        self.assertIn("Do not leave Japanese kana or Japanese prose",prompt)
 
     def test_dictionary_payload_batch_uses_contextual_headword_batch_api(self):
         class FakeTranslator:
@@ -195,6 +321,50 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kata nama","ms","ms"),"kata nama")
         self.assertEqual(worker.map_pos_base("名詞","ja","en"),"noun")
         self.assertEqual(worker.map_pos_base("noun","en","zh"),"名词")
+
+    def test_batch_structural_failure_retries_one_record_before_rejecting(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["An item used to protect someone from rain." for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={
+            "headword":"かさ","part_of_speech":"名詞",
+            "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"
+        }
+        batch_result=(
+            {"headword":"umbrella","part_of_speech":"noun",
+             "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"},
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"],
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"]
+        )
+        translated,similarity,elapsed=worker.fallback_single_record_translation(
+            source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+        )
+        self.assertEqual(translated[0]["definition"],"An item used to protect someone from rain.")
+        self.assertEqual(translated[0]["headword"],"umbrella")
+        self.assertGreater(similarity,worker.MIN_SIMILARITY)
+        self.assertGreaterEqual(elapsed,0)
+        self.assertTrue(worker.structural_errors(
+            source,batch_result[0],"ja","en","dictionary_entry"
+        ))
+
+    def test_single_record_fallback_remains_fail_closed_on_untranslated_japanese(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["雨の日に使う道具です。" for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={"headword":"かさ","part_of_speech":"名詞",
+                "definition":"雨の日に使う道具です。"}
+        with self.assertRaisesRegex(ValueError,"failed structural QA"):
+            worker.fallback_single_record_translation(
+                source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+            )
 
     def test_batch_reviewer_restores_index_order_and_checks_each_translation(self):
         class FakeModel:
@@ -249,13 +419,70 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Japanese fluency calibration",prompt)
 
 
+    def test_batch_reviewer_uses_source_context_for_japanese_kana_homophones(self):
+        class FakeModel:
+            def __init__(self):
+                self.calls=[]
+            def create_chat_completion(self, **kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":json.dumps({"reviews":[{"index":0,"approved":True,"issues":[]}]})}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[{
+            "source_language":"ja","target_language":"en","content_type":"dictionary_entry",
+            "source":{"headword":"ねんざ","part_of_speech":"noun","definition":"関節や靱帯などをひねって傷めること。","examples":["足首をねんざしました。"]},
+            "target":{"headword":"sprain","part_of_speech":"noun","definition":"An injury caused by twisting a joint or ligament.","examples":["I sprained my ankle."]}
+        }]
+        self.assertEqual(reviewer.review_batch(records),[{"approved":True,"issues":[]}])
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese kana-only headwords may be homophones",prompt)
+        self.assertIn("paired source definition, senses and examples",prompt)
+        self.assertIn("does not distinguish a homophone",prompt)
+        self.assertIn("do not guess a different kanji meaning",prompt)
+
+    def test_batch_reviewer_splits_by_actual_tokenizer_context(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def tokenize(self,text): return [0]*(len(text)//2)
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                content=kwargs["messages"][1]["content"].split("RECORDS:\n",1)[1]
+                rows=json.loads(content)
+                reviews=[{"index":row["index"],"approved":True,"issues":[]} for row in rows]
+                return {"choices":[{"message":{"content":json.dumps({"reviews":reviews})}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[]
+        for index in range(10):
+            records.append({
+                "source":{"headword":"学校","definition":"日本語の説明文です。"*45},
+                "target":{"headword":"school","definition":"A place for learning. "*45},
+                "source_language":"ja","target_language":("en","zh","ms")[index%3],
+                "content_type":"dictionary_entry",
+            })
+        result=reviewer.review_batch(records)
+        self.assertEqual(len(result),10)
+        self.assertTrue(all(item=={"approved":True,"issues":[]} for item in result))
+        call_sizes=[
+            len(json.loads(call["messages"][1]["content"].split("RECORDS:\n",1)[1]))
+            for call in reviewer.model.calls
+        ]
+        self.assertGreater(len(call_sizes),1)
+        self.assertEqual(sum(call_sizes),10)
+        self.assertLess(max(call_sizes),10)
+
     def test_headword_rejection_recognizes_material_reviewer_wording(self):
         self.assertTrue(worker.has_headword_rejection(["wrong headword"]))
         self.assertTrue(worker.has_headword_rejection(["headword: incorrect translation"]))
         self.assertTrue(worker.has_headword_rejection(["headword mismatch with source"]))
+        self.assertTrue(worker.has_headword_rejection(["Headword tidak tepat: 'gunung' merujuk kepada 'mountain' dalam bahasa Melayu."]))
+        self.assertTrue(worker.has_headword_rejection(["見出し語が間違っています"]))
+        self.assertTrue(worker.has_headword_rejection(["词头不正确"]))
         self.assertTrue(worker.has_headword_rejection([
             "headword: incorrect translation","definition: incorrect translation"
         ]))
+        self.assertTrue(worker.is_headword_only_rejection(["Headword tidak tepat: 'gunung' merujuk kepada 'mountain' juga."]))
+        self.assertTrue(worker.is_headword_only_rejection(["見出し語が間違っています"]))
         self.assertFalse(worker.has_headword_rejection(["definition: incorrect translation"]))
         self.assertFalse(worker.has_headword_rejection(["headword: alternative phrasing"]))
         self.assertFalse(worker.has_headword_rejection([]))
@@ -454,11 +681,56 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(translator.context,("travel","noun",source["definition"],"en","ja"))
         self.assertEqual(worker.structural_errors(source,translated,"en","ja","dictionary_entry"),[])
 
+    def test_structural_qa_allows_referenced_kanji_in_japanese_word_family_translation(self):
+        source={
+            "headword":"学ぶ",
+            "word_families":[{
+                "label":"「学」を使う学習関連語",
+                "note":"「学」は学習に関係する語です。",
+                "relationships":[{"note":"「学」は学習に関係する語です。"}]
+            }]
+        }
+        translated={
+            "headword":"study",
+            "word_families":[{
+                "label":"Words using 学",
+                "note":"The character 学 appears in words related to study.",
+                "relationships":[{"note":"The character 学 appears in words related to study."}]
+            }]
+        }
+        self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
+        self.assertEqual(worker.structural_errors(source,translated,"ja","ms","dictionary_entry"),[])
+
+    def test_structural_qa_still_rejects_untranslated_japanese_around_preserved_kanji(self):
+        source={
+            "headword":"学ぶ",
+            "word_families":[{
+                "label":"「学」を使う学習関連語",
+                "note":"「学」は学習に関係する語です。"
+            }]
+        }
+        translated={
+            "headword":"study",
+            "word_families":[{
+                "label":"Words using 学",
+                "note":"The character 学 appears in words related to study 学習"
+            }]
+        }
+        errors=worker.structural_errors(source,translated,"ja","en","dictionary_entry")
+        self.assertTrue(any("word_families.0.note does not use the expected Latin-script target" in error for error in errors))
+
     def test_structural_qa_rejects_untranslated_cjk_headword(self):
         source={"headword":"travel","part_of_speech":"noun","definition":"The activity of going from one place to another."}
         translated={"headword":"\ntravel","part_of_speech":"名詞","definition":"ある場所から別の場所へ移動する活動。"}
         errors=worker.structural_errors(source,translated,"en","ja","dictionary_entry")
         self.assertTrue(any("headword is not localized" in error for error in errors))
+
+    def test_structural_qa_allows_shared_han_headword_between_japanese_and_chinese(self):
+        source={"headword":"山","part_of_speech":"noun","definition":"周囲より高く盛り上がった地形。"}
+        translated={"headword":"山","part_of_speech":"名词","definition":"周围土地上隆起的自然地形。"}
+        errors=worker.structural_errors(source,translated,"ja","zh","dictionary_entry")
+        self.assertFalse(any("headword remains untranslated" in error for error in errors))
+        self.assertFalse(any("headword is not localized" in error for error in errors))
 
     def test_structural_qa_checks_each_field_not_only_aggregate_script(self):
         source={"headword":"door","part_of_speech":"noun","definition":"A movable part of a building that opens and closes."}
@@ -532,6 +804,31 @@ class TranslationWorkerContracts(unittest.TestCase):
         target={"headword":"air"}
         with self.assertRaisesRegex(ValueError,"wrong headword"):
             worker.review_with_headword_backtranslation(source,target,"en","ms","dictionary_entry",FakeTranslator(),FakeReviewer())
+
+    def test_known_batch_headword_rejection_skips_redundant_first_review(self):
+        class FakeTranslator:
+            def __init__(self): self.calls=[]
+            def translate_headword(self,headword,part_of_speech,definition,source,target):
+                self.calls.append((headword,part_of_speech,definition,source,target))
+                return "water"
+        class FakeReviewer:
+            def __init__(self): self.calls=[]
+            def review(self,*args,**kwargs):
+                self.calls.append(kwargs.get("headword_backtranslation"))
+                if kwargs.get("headword_backtranslation")!="water":
+                    raise AssertionError("Known batch rejection should go straight to contextual review")
+                return True
+        source={"headword":"water","part_of_speech":"noun","definition":"A clear liquid."}
+        target={"headword":"air","part_of_speech":"kata nama","definition":"Cecair jernih."}
+        issues=["Headword tidak tepat: 'air' merujuk kepada 'air' (udara), bukan air minuman."]
+        translator=FakeTranslator(); reviewer=FakeReviewer()
+        result=worker.review_with_headword_backtranslation(
+            source,target,"en","ms","dictionary_entry",translator,reviewer,
+            known_rejection_issues=issues
+        )
+        self.assertTrue(result["used"])
+        self.assertEqual(reviewer.calls,["water"])
+        self.assertEqual(len(translator.calls),1)
 
     def test_semantic_review_includes_fluency_in_the_same_inference(self):
         class FakeModel:
@@ -643,7 +940,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn('"review_batches":4',smoke_source)
         self.assertIn('review_groups=tuple((language,) for language in ("en","zh","ms","ja"))',smoke_source)
         self.assertIn("fluency_review_ms",smoke_source)
-        self.assertIn("fluency_verdicts=reviewer.review_fluency_batch(review_records)",smoke_source)
+        self.assertIn("reviewer.review_fluency_batch([",smoke_source)
 
 
     def test_hymt3_translator_rejects_empty_model_output(self):
@@ -663,6 +960,121 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.TRANSLATOR_REV,"0296962")
         self.assertEqual(worker.TRANSLATOR_FILE,"Hy-MT3-1.8B-Q4_K_M.gguf")
         self.assertEqual(len(worker.TRANSLATOR_SHA256),64)
+
+    def test_target_script_repair_retries_only_untranslated_japanese_prose_fields(self):
+        source={
+            "headword":"火曜日",
+            "part_of_speech":"noun",
+            "definition":"月曜日の次で、水曜日の前の日。",
+            "jlpt_rationale":"日常生活の初級的な会話や文章で使われる語。",
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":"「火」を含む曜日・火山関連の語",
+                "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        translated={
+            "headword":"Tuesday",
+            "part_of_speech":"noun",
+            "definition":"The day after Monday and before Wednesday.",
+            "jlpt_rationale":source["jlpt_rationale"],
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":source["word_families"][0]["label"],
+                "note":source["word_families"][0]["note"],
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":source["word_families"][0]["note"],
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        class FakeTranslator:
+            def __init__(self): self.inputs=[]
+            def translate(self,texts,source_language,target_language):
+                self.inputs.append((list(texts),source_language,target_language))
+                return ["Words containing the character 火" if "「火」" in value and "火山" not in value else ("The character 火 represents fire in a volcano and appears in a Japanese weekday name." if "火山" in value else "A word used in basic everyday conversation and writing.") for value in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source_language,target_language):
+                return "Tuesday"
+        translator=FakeTranslator()
+        paths=worker.untranslated_script_paths(source,translated,"ja","en","dictionary_entry")
+        self.assertEqual(set(paths),{
+            ("jlpt_rationale",),("word_families",0,"label"),
+            ("word_families",0,"note"),("word_families",0,"relationships",0,"note")
+        })
+        repaired=worker.repair_untranslated_script_fields(source,translated,"ja","en","dictionary_entry",translator)
+        self.assertEqual(set(repaired),set(paths))
+        self.assertEqual(len(translator.inputs),1)
+        self.assertEqual(len(translator.inputs[0][0]),4)
+        self.assertEqual(translated["headword"],"Tuesday")
+        self.assertEqual(translated["word_families"][0]["id"],"ja.family.hi")
+        self.assertEqual(translated["word_families"][0]["character_id"],"ja.kanji.ka")
+        self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
+
+    def test_target_script_repair_uses_explicit_single_field_retry_for_japanese_kanji_notes(self):
+        source={
+            "headword":"小",
+            "part_of_speech":"",
+            "definition":"大きさや程度が小さいことを表す漢字。",
+            "jlpt_rationale":"日常生活の基本的な語彙や表現でよく使われる漢字。",
+            "readings":[
+                {"id":"ja.reading.shou.on","kana":"しょう","romaji":"shō","note":"この語で使われる代表的な読み方。","type":"on"},
+                {"id":"ja.reading.shou.kun","kana":"ちい","romaji":"chii","note":"「小さい」で使われる、この語の文脈に沿った読み。","type":"kun"}
+            ]
+        }
+        class ExplicitRepair:
+            def __init__(self): self.calls=[]
+            def translate_script_repair(self,texts,source_language,target_language):
+                self.calls.append((list(texts),source_language,target_language))
+                if target_language=="zh":
+                    return ["这个词中使用的常见读音。","与“小”相关的语境读音。"]
+                return ["The common reading used for this character.","The contextual reading used in the word meaning small."]
+            def translate(self,*args):
+                raise AssertionError("The explicit script-repair path should be used.")
+        for target in ("en","zh"):
+            translated=__import__("copy").deepcopy(source)
+            translated["headword"]="small" if target=="en" else "小"
+            translated["definition"]="A Kanji representing small size or degree." if target=="en" else "表示大小或程度较小的汉字。"
+            translated["jlpt_rationale"]="A Kanji used in basic everyday vocabulary." if target=="en" else "在日常生活基础词汇中使用的汉字。"
+            translator=ExplicitRepair()
+            paths=worker.repair_untranslated_script_fields(source,translated,"ja",target,"dictionary_entry",translator)
+            self.assertIn(("readings",0,"note"),paths)
+            self.assertIn(("readings",1,"note"),paths)
+            self.assertEqual(len(translator.calls),1)
+            self.assertEqual(translator.calls[0][1:],("ja",target))
+            self.assertEqual(worker.untranslated_script_paths(source,translated,"ja",target,"dictionary_entry"),[])
+
+    def test_target_script_repair_does_not_touch_already_localized_or_immutable_fields(self):
+        source={"headword":"火山","part_of_speech":"名詞","definition":"地下のマグマや火山ガスなどが地表に出る活動をする山。",
+                "word_families":[{"id":"ja.family.hi","label":"「火」を含む語","note":"「火」は火山や火曜日などの語に使われます。",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
+        translated={"headword":"volcano","part_of_speech":"kata nama","definition":"Gunung yang terbentuk melalui aktiviti magma dan gas gunung berapi.",
+                "word_families":[{"id":"ja.family.hi","label":"Perkataan yang mengandungi aksara 火","note":"Aksara 火 melambangkan api dalam beberapa perkataan Jepun.",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
+        class NeverCalled:
+            def translate(self,*args): raise AssertionError("No field should need repair")
+        before=__import__("copy").deepcopy(translated)
+        self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"ja","ms","dictionary_entry",NeverCalled()),[])
+        self.assertEqual(translated,before)
+
+    def test_reviewer_model_is_pinned_to_qwen3_4b(self):
+        self.assertEqual(worker.REVIEWER,"Qwen/Qwen3-4B-GGUF")
+        self.assertEqual(worker.REVIEWER_REV,"bc640142c66e1fdd12af0bd68f40445458f3869b")
+        self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
+        self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
+        self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-41-japanese-explicit-target-script-repair",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
@@ -817,6 +1229,30 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.MAX_BYTES, 65536)
         self.assertEqual(worker.MAX_TOKENS, 512)
         self.assertEqual(worker.MIN_SIMILARITY, 0.42)
+
+    def test_batch_reviewer_uses_compact_translatable_fields_and_equivalence_calibration(self):
+        class FakeModel:
+            def __init__(self): self.calls=[]
+            def create_chat_completion(self,**kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"山","reading":"やま","romaji":"yama","id":"ja.word.yama","part_of_speech":"noun",
+                "definition":"自然にできた高い地形。","word_families":[{"id":"ja.family.yama","label":"山に関係する語","note":"山を使う語。","member_word_ids":["ja.word.yama"]}]}
+        target={"headword":"gunung","reading":"やま","romaji":"yama","id":"ja.word.yama","part_of_speech":"kata nama",
+                "definition":"Bentuk muka bumi yang tinggi dan terbentuk secara semula jadi.",
+                "word_families":[{"id":"ja.family.yama","label":"Perkataan berkaitan gunung","note":"Perkataan yang menggunakan aksara 山.","member_word_ids":["ja.word.yama"]}]}
+        result=reviewer.review_batch([{"source":source,"target":target,"source_language":"ja","target_language":"ms","content_type":"dictionary_entry"}])
+        self.assertTrue(result[0]["approved"])
+        prompt=reviewer.model.calls[0]["messages"][1]["content"]
+        self.assertIn('"path": "headword"',prompt)
+        self.assertIn('"path": "word_families.0.note"',prompt)
+        self.assertNotIn("ja.word.yama",prompt)
+        self.assertNotIn('"romaji"',prompt)
+        guidance=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese '山' translated as Malay 'gunung' is correct",guidance)
+        self.assertIn("never invent a semantic distinction",guidance)
 
 if __name__ == "__main__":
     unittest.main()
