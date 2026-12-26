@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
 const REPOSITORY_OWNER_ID = "39023800";
 const REPOSITORY_ID = "1427733644";
-const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion"];
+const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion", "refs/heads/u4.0-translation-throughput-recovery"];
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
 
 function configuredAllowedRefs(): string[] {
