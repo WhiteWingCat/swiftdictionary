@@ -370,3 +370,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Corrected one duplicated N5 example and two duplicated N2/N1 practice questions with lesson-specific contexts; incremented the three affected lesson revisions.
 - Added a regression test requiring all 228 example phrases and all 228 practice questions to be unique across the 76 lessons.
 - Updated the Lessons package content version to `u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11`. Japanese Lessons remain source-only, in-progress and not runtime-enabled.
+
+### Staging Translation Bus recovery — 2026-12-26
+- Synchronized the Japanese Dictionary and Lessons source packages with the verified U4.0 inventory: 1,794 lexical words, 82 Kanji character records and 76 Lessons.
+- Staging source-revision reconciliation completed for English, Chinese and Malay. The worker bridge and local CPU worker now share QA profile 40, combining kana-homophone context checks with target-script field repair.
+- Staging queue processing is resumed with a hard cap of 200 jobs per worker slot per run and the existing shared daily attempt budget. This is operational metadata only; no runtime publication is implied by the source inventory scan.
