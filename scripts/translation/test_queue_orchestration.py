@@ -31,6 +31,8 @@ class FakeBridge:
         action = payload["action"]
         if action == "claim":
             jobs = self.claim_batches.pop(0) if self.claim_batches else []
+            # The real bridge returns the lock owner set by the claim RPC.
+            jobs = [{**job, "locked_by": payload["worker_id"]} for job in jobs]
             return {"ok": True, "jobs": jobs}
         if action == "reuse":
             return {"ok": True, "reused": False}
