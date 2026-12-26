@@ -78,7 +78,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertNotIn("content_type",bridge.requests[0])
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-40-japanese-kana-homophone-context-target-script-field-repair"))
+        self.assertTrue(worker.QA_VERSION.endswith("-41-japanese-explicit-target-script-repair"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -1022,6 +1022,37 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(translated["word_families"][0]["character_id"],"ja.kanji.ka")
         self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
 
+    def test_target_script_repair_uses_explicit_single_field_retry_for_japanese_kanji_notes(self):
+        source={
+            "headword":"小",
+            "part_of_speech":"",
+            "definition":"大きさや程度が小さいことを表す漢字。",
+            "jlpt_rationale":"日常生活の基本的な語彙や表現でよく使われる漢字。",
+            "readings":[
+                {"id":"ja.reading.shou.on","kana":"しょう","romaji":"shō","note":"この語で使われる代表的な読み方。","type":"on"},
+                {"id":"ja.reading.shou.kun","kana":"ちい","romaji":"chii","note":"「小さい」で使われる、この語の文脈に沿った読み。","type":"kun"}
+            ]
+        }
+        class ExplicitRepair:
+            def __init__(self): self.calls=[]
+            def translate_script_repair(self,texts,source_language,target_language):
+                self.calls.append((list(texts),source_language,target_language))
+                if target_language=="zh":
+                    return ["这个词中使用的常见读音。","与“小”相关的语境读音。"]
+                return ["The common reading used for this character.","The contextual reading used in the word meaning small."]
+            def translate(self,*args):
+                raise AssertionError("The explicit script-repair path should be used.")
+        for target in ("en","zh"):
+            translated=__import__("copy").deepcopy(source)
+            translated["definition"]="A Kanji representing small size or degree." if target=="en" else "表示大小或程度较小的汉字。"
+            translator=ExplicitRepair()
+            paths=worker.repair_untranslated_script_fields(source,translated,"ja",target,"dictionary_entry",translator)
+            self.assertIn(("readings",0,"note"),paths)
+            self.assertIn(("readings",1,"note"),paths)
+            self.assertEqual(len(translator.calls),1)
+            self.assertEqual(translator.calls[0][1:],("ja",target))
+            self.assertEqual(worker.untranslated_script_paths(source,translated,"ja",target,"dictionary_entry"),[])
+
     def test_target_script_repair_does_not_touch_already_localized_or_immutable_fields(self):
         source={"headword":"火山","part_of_speech":"名詞","definition":"地下のマグマや火山ガスなどが地表に出る活動をする山。",
                 "word_families":[{"id":"ja.family.hi","label":"「火」を含む語","note":"「火」は火山や火曜日などの語に使われます。",
@@ -1041,7 +1072,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-41-japanese-explicit-target-script-repair",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
