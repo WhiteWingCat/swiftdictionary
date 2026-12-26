@@ -19,13 +19,21 @@ try{
  assert.deepEqual(rows.map(row=>row.sourceId),ids);
  for(const row of rows){
   const original=source.words.find(word=>word.id===row.sourceId);
+  const character=source.characters.find(record=>record.id===row.sourceId);
   assert.equal(row.contentType,"dictionary_entry");
   assert.equal(row.sourceLanguage,"ja");
-  assert.equal(row.sourceRevision,String(original.revision));
-  assert.equal(row.payload.headword,original.writtenForm);
-  assert.equal(row.payload.part_of_speech,original.partOfSpeech.join(", "));
-  assert.equal(row.payload.senses.length,original.senses.length);
-  assert.ok(row.payload.senses.every(sense=>sense.definition&&sense.examples.length));
+  assert.equal(row.sourceRevision,String((original||character).revision));
+  if(original){
+   assert.equal(row.payload.headword,original.writtenForm);
+   assert.equal(row.payload.part_of_speech,original.partOfSpeech.join(", "));
+   assert.equal(row.payload.senses.length,original.senses.length);
+   assert.ok(row.payload.senses.every(sense=>sense.definition&&sense.examples.length));
+  }else{
+   assert.equal(row.payload.headword,character.character);
+   assert.equal(row.payload.part_of_speech,"kanji-character");
+   assert.equal(row.payload.senses.length,character.meaningsJa.length);
+   assert.ok(row.payload.senses.every(sense=>sense.definition&&sense.examples.length===0));
+  }
   assert.equal(JSON.stringify(row.payload).includes("translations"),false);
  }
  const dry=spawnSync(process.execPath,["scripts/translation/enqueue-content.mjs",outPath,"--dry-run"],{cwd:root,encoding:"utf8"});
