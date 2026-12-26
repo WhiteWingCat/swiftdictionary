@@ -94,3 +94,50 @@ No operational action above the approval gate has been performed.
 - Added regression coverage for immutable metadata-only changes and translatable reading-note changes. The isolated workflow now runs that regression test.
 - Exact workflow run `51559568616` passed on head `e991f55f857aa795126153dae01de59240915d95`: Japanese source-diff detector reported 1,794 base records, 1,794 head records, 0 changed, 0 removed; regression tests passed. The workflow remains artifact-only and cannot enqueue or publish.
 - The Japanese custom exporter still exports lexical words only. The five missing Kanji character jobs remain an identified inventory gap; do not claim they were fixed by this diff-utility change.
+
+## Approved Staging recovery execution — 2026-12-26
+
+The owner explicitly approved Staging-only database migration, stale-job reconciliation, bridge deployment and bounded queue recovery. No Production database, main branch or Cloudflare Pages production deployment is in scope.
+
+### Database migration and transactional verification
+
+- Applied Staging migration `20261226034144_u311_translation_source_revision_guard` to project `ivatvkfrtifgfheeaelj`.
+- Updated `private.enqueue_translation_jobs`: serialize source refresh against claims, advance the per-target source registry, supersede older queued/failed/processing jobs on revision/hash change, preserve published history, and enqueue the current revision.
+- Updated `private.claim_translation_jobs`: only claim jobs whose source revision and hash exactly match the current source registry.
+- Updated `private.publish_translation_job` and `private.reuse_translation_job`: reject and supersede work whose source revision/hash no longer matches the registry.
+- Executed a rollback-only SQL regression test using synthetic source IDs: revision 1 queued/failed/processing jobs were superseded by revision 2, revision 2 jobs were inserted, and a mismatched stale job was not claimable. The test transaction rolled back; verified zero synthetic test rows remained.
+- Staging database linter reported no new migration-related findings. Existing warnings remain for unrelated exposed SECURITY DEFINER functions and leaked-password protection.
+
+### Worker profile synchronization
+
+- Combined QA-37 Japanese kana-homophone context safeguards with QA-39 target-script field repair as QA profile 40: `u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair`.
+- Added QA-37 single-record translation fallback after batch structural failures, retaining structural and similarity checks; added homophone-aware reviewer instructions and regression tests.
+- Local worker contract workflow `51892956501` passed: compile, translation safety contracts, queue orchestration and benchmark harness contracts.
+- Deployed Staging `translation-runner-bridge` version **16**, QA profile 40, with the automation actor restricted to explicit `workflow_dispatch` and the recovery branch included in the Staging ref allowlist.
+- Real GitHub-issued OIDC identity and bridge status checks passed in worker workflow `51893217695`; worker was held disabled during inventory reconciliation.
+- Copied the synchronized QA-40 worker, tests, bridge source/tests and bounded worker workflow to staging feature branch `u4.0-japanese-expansion` (commit `73e8c41f2fe2ad41590ca297579bae1fe2ad93bf`). The follow-up worker run passed OIDC and skipped model processing while the Staging worker setting remained disabled.
+
+### Source inventory reconciliation
+
+- Expanded the Japanese Dictionary source exporter and regression tests to include all 1,794 lexical words and 82 Kanji character records (1,876 dictionary records). Full export and dry-run passed in workflow `51893015578`; source-diff regression reported 1,876 base/head records, zero changed/removed.
+- Triggered the approved Staging full-course scan in worker workflow `51893217695`. It validated 1,952 source envelopes (1,876 Dictionary + 76 Lessons), enqueued 5,175 missing/current jobs across English, Chinese and Malay, and marked each target/source course scan complete.
+- Registry now contains exactly 1,876 Japanese Dictionary and 76 Japanese Lesson source IDs per target language.
+- The five previously missing Kanji IDs are now registered for all three targets: `ja.kanji.u6b21`, `ja.kanji.u56de`, `ja.kanji.u770c`, `ja.kanji.u5e81`, `ja.kanji.u820e`.
+- Current-revision job snapshot after reconciliation:
+
+| Target | Published | Queued | Failed | Processing |
+|---|---:|---:|---:|---:|
+| English | 73 | 1,875 | 4 | 0 |
+| Chinese | 70 | 1,875 | 7 | 0 |
+| Malay | 75 | 1,875 | 2 | 0 |
+| **Total** | **218** | **5,625** | **13** | **0** |
+
+- Stale nonterminal jobs: **2,538 superseded** (1,249 queued + 1,259 failed + 30 processing). Historical stale published jobs: **2,622 retained**. No stale queued/failed/processing jobs remain eligible against the current source registry.
+- Current-revision published coverage is **218/5,856 = 3.72%**. The previous raw 48.62% count included 2,622 published rows from obsolete source revisions and must not be reported as current coverage.
+- Staging settings during the scan: `local_worker_enabled=false`, `source_enqueue_enabled=true`, `daily_budget=9000`. Model processing remains paused until QA-40 is synchronized on the scheduled feature branch and the bounded run cap is in place.
+
+### Bounded throughput controls and remaining work
+
+- Worker workflow now limits each of three CPU worker slots to at most **200 jobs per run** (600 per workflow run) rather than attempting 1,000 per slot and risking the 350-minute job timeout. The shared Staging daily budget remains 9,000 attempts.
+- Staging target branch worker workflow is being checked after the QA-40 and 200-job cap synchronization. Only after that check passes will `local_worker_enabled` be re-enabled and a bounded queue-processing run started.
+- No main merge, Production write, Cloudflare Pages production deployment or paid translation activation occurred.
