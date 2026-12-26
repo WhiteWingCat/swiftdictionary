@@ -31,8 +31,8 @@ try{
  assert.equal(run.status,0,run.stderr||run.stdout);
  const summary=JSON.parse(run.stdout.trim());
  assert.equal(summary.sourceLanguage,"ja");
- assert.equal(summary.baseEntries,1794);
- assert.equal(summary.headEntries,1794);
+ assert.equal(summary.baseEntries,1876);
+ assert.equal(summary.headEntries,1876);
  assert.equal(summary.changedEntries,0);
  assert.equal(summary.removedEntries,0);
  assert.equal(fs.readFileSync(out,"utf8"),"");
