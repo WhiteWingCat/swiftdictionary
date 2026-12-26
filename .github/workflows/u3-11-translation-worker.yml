@@ -144,7 +144,7 @@ jobs:
           fi
 
       - name: Detect and enqueue changed source records
-        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -204,7 +204,7 @@ jobs:
           fi
 
       - name: Enqueue complete Japanese Dictionary inventory for all supported U4.0 targets
-        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -223,7 +223,7 @@ jobs:
           fi
 
       - name: Enqueue complete Japanese Lessons inventory for all supported U4.0 targets
-        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true' && github.ref != 'refs/heads/u4.0-japanese-expansion'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
