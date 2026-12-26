@@ -17,7 +17,7 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -758,7 +758,7 @@ class LocalSemanticReviewer:
             "These are distinct meanings: if a source headword means 'door', a target headword meaning 'window' is materially wrong even when the definition text describes a door. "
             "A correct target-language equivalent must NOT be rejected merely because it expresses the same meaning as the source; preserving the same meaning is the purpose of translation. "
             "For example, Japanese '山' translated as Malay 'gunung' is correct when the definition describes a mountain. Do not call this a duplicate or repeated meaning. "
-            "Do not invent fine-grained distinctions that are not supported by the supplied source context. Different natural synonyms, cognates and regionally valid equivalents may be correct. "
+            "Do not invent fine-grained distinctions that are not supported by the supplied source context. Japanese kana-only headwords may be homophones with different kanji and meanings; use the paired source definition, senses and examples to identify the intended meaning. If the supplied source context is generic or does not distinguish a homophone, do not guess a different kanji meaning or reject a translation based on an unsupported interpretation; approve a target that is compatible with the supplied context, and reject only a clear contradiction. Different natural synonyms, cognates and regionally valid equivalents may be correct. "
             "Reject a headword only when you can identify a concrete target word with a materially different meaning or part of speech. "
             "If a suspected defect cannot be substantiated from the paired source and target fields, do not report it. "
             "For Chinese, require Simplified Chinese. For Japanese, require natural modern Japanese. "+" ".join(
@@ -880,7 +880,7 @@ class LocalSemanticReviewer:
             " Evaluate each field separately and cross-check headwords against definitions. A mismatch in any important field means rejection. "
             "Return a JSON object with exactly two keys: approved (boolean) and issues (array of strings). Never return an empty object {}. "
             "Set approved=true and issues=[] when there is no objective material defect. Set approved=false only for a concrete defect and list only those blocking defects. "
-            "Do not reject a correct target-language equivalent merely because it expresses the same concept as the source; Japanese '山' to Malay 'gunung' is a valid mountain translation. "
+            "Do not reject a correct target-language equivalent merely because it expresses the same concept as the source; Japanese '山' to Malay 'gunung' is a valid mountain translation. Japanese kana-only headwords may represent different kanji homophones; use the paired source definition and examples to disambiguate, and do not reject a compatible target based on a guessed homophone when the source context is generic. "
             "Reject only a concrete, material mismatch supported by the paired source and target fields. If you cannot substantiate a suspected defect, do not invent one. "
             "For a rejected headword, return e.g. {\"approved\":false,\"issues\":[\"wrong headword\"]}. Reject only when a concrete material mismatch is identifiable; do not speculate about optional nuance. /no_think"
         )
@@ -1287,6 +1287,25 @@ def review_with_headword_backtranslation(source,target,source_language,target_la
     )
     return {"used":True,"backtranslation_ms":round(elapsed,3),"backtranslation":backtranslation}
 
+def fallback_single_record_translation(source_payload,content_type,source_language,target_language,translator,gate):
+    """Retry one failed batched translation independently before rejecting the job."""
+    started=time.perf_counter()
+    translated,source_fields,target_fields=translate_payload(
+        source_payload,content_type,source_language,target_language,translator
+    )
+    errors=structural_errors(
+        source_payload,translated,source_language,target_language,content_type
+    )
+    if errors:
+        raise ValueError("Single-record fallback failed structural QA: "+"; ".join(errors[:6]))
+    similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+    if similarity<MIN_SIMILARITY:
+        raise ValueError(
+            f"Single-record fallback failed LaBSE similarity screening: {similarity:.3f} < {MIN_SIMILARITY:.2f}."
+        )
+    return (translated,source_fields,target_fields),similarity,(time.perf_counter()-started)*1000
+
+
 # Hy-MT3 smoke and queue publication share this fail-closed generated-payload QA path.
 def prepare_generated_dictionary_translation(source,source_language,target_language,translator,gate):
     """Generate a Dictionary translation and run deterministic pre-publication gates."""
@@ -1463,17 +1482,33 @@ def run_queue(limit,bridge,model_factory=None):
                 errors=structural_errors(item["source_payload"],translated,group_source,group_target,group_kind)
                 qa_metrics["structural_qa_ms"]=round((time.perf_counter()-stage)*1000,3)
                 if errors:
-                    pre_review[job_id]={**qa_metrics,"failed_stage":"structural_qa",
-                        "error":"Structural QA: "+"; ".join(errors[:6])}
-                    continue
-                stage=time.perf_counter()
-                similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
-                qa_metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
+                    batch_error="Structural QA: "+"; ".join(errors[:6])
+                    fallback_started=time.perf_counter()
+                    try:
+                        fallback_result,similarity,fallback_ms=fallback_single_record_translation(
+                            item["source_payload"],group_kind,group_source,group_target,translator,gate
+                        )
+                        translated,source_fields,target_fields=fallback_result
+                        pretranslated[job_id]=(fallback_result,round(per_job_elapsed+fallback_ms,3),1)
+                        qa_metrics["translation_fallback"]="single_record_after_batch_structural_failure"
+                        qa_metrics["structural_qa_ms"]=round(
+                            qa_metrics["structural_qa_ms"]+
+                            (time.perf_counter()-fallback_started)*1000,3
+                        )
+                        qa_metrics["similarity_screen_ms"]=round(fallback_ms,3)
+                    except Exception as fallback_error:
+                        pre_review[job_id]={**qa_metrics,"failed_stage":"structural_qa",
+                            "error":batch_error+"; "+str(fallback_error)[:400]}
+                        continue
+                else:
+                    stage=time.perf_counter()
+                    similarity=gate.score(" ".join(source_fields)," ".join(target_fields))
+                    qa_metrics["similarity_screen_ms"]=round((time.perf_counter()-stage)*1000,3)
+                    if similarity<MIN_SIMILARITY:
+                        pre_review[job_id]={**qa_metrics,"failed_stage":"similarity_screen",
+                            "error":f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}."}
+                        continue
                 qa_metrics["similarity"]=round(similarity,4)
-                if similarity<MIN_SIMILARITY:
-                    pre_review[job_id]={**qa_metrics,"failed_stage":"similarity_screen",
-                        "error":f"LaBSE similarity {similarity:.3f} is below {MIN_SIMILARITY:.2f}."}
-                    continue
                 group_candidates.append({
                     "job":item,"translated":translated,"similarity":similarity,
                     "qa_metrics":qa_metrics,"source_language":group_source,
@@ -1651,7 +1686,7 @@ def run_queue(limit,bridge,model_factory=None):
                     metrics["translation_batch_size"]=1
                 cached_review=pre_review.get(job_id)
                 if cached_review is not None:
-                    for key in ("structural_qa_ms","similarity_screen_ms","semantic_review_ms",
+                    for key in ("structural_qa_ms","similarity_screen_ms","translation_fallback","semantic_review_ms",
                                 "fluency_review_ms","semantic_fluency_review_ms","fluency_review_mode",
                                 "similarity","headword_backtranslation_used","headword_backtranslation_ms",
                                 "semantic_review_batch_size","fluency_review_batch_size"):
