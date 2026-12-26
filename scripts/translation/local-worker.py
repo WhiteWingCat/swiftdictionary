@@ -17,7 +17,7 @@ REVIEWER = "Qwen/Qwen3-4B-GGUF"
 REVIEWER_REV = "bc640142c66e1fdd12af0bd68f40445458f3869b"
 REVIEWER_FILES = ["Qwen3-4B-Q4_K_M.gguf"]
 REVIEWER_SHA256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
-QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair"
+QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-41-japanese-explicit-target-script-repair"
 PROFILE = f"translator={TRANSLATOR}@{TRANSLATOR_REV}:{TRANSLATOR_FILE}:sha256={TRANSLATOR_SHA256}|semantic_reviewer={REVIEWER}@{REVIEWER_REV}:{REVIEWER_FILES[0]}:sha256={REVIEWER_SHA256}|review_mode=single-pass-semantic-fluency|review_batch=compact-translatable-fields-adaptive-split-single-pass|similarity={EMBEDDER}@{EMBEDDER_REV}|runtime=github-actions-cpu"
 LANGS = {"en", "zh", "ms", "ja"}
 LANGUAGE_NAMES = {"en":"English","zh":"Simplified Chinese","ms":"Malaysian Standard Malay","ja":"Japanese"}
@@ -353,7 +353,8 @@ def repair_untranslated_script_fields(source, translated, source_lang, target_la
     text_paths=[path for path in paths if path != ("headword",)]
     if text_paths:
         source_values=[get_path(source,path) for path in text_paths]
-        repaired=translator.translate(source_values,source_lang,target_lang)
+        repair_method=getattr(translator,"translate_script_repair",None)
+        repaired=repair_method(source_values,source_lang,target_lang) if callable(repair_method) else translator.translate(source_values,source_lang,target_lang)
         if not isinstance(repaired,list) or len(repaired)!=len(text_paths):
             raise ValueError("Target-script repair returned the wrong field count")
         for path,value in zip(text_paths,repaired):
@@ -368,6 +369,9 @@ def repair_untranslated_script_fields(source, translated, source_lang, target_la
         if not isinstance(value,str) or not value.strip():
             raise ValueError("Contextual headword repair returned an empty field")
         set_path(translated,("headword",),value.strip())
+    remaining=untranslated_script_paths(source,translated,source_lang,target_lang,content_type)
+    if remaining:
+        raise ValueError("Target-script repair left untranslated fields: "+", ".join(".".join(map(str,path)) for path in remaining))
     return paths
 
 
@@ -573,6 +577,36 @@ class Translator:
                     )
                     translated.append(self._generate(single_prompt,1024))
             output.extend(translated)
+        return output
+
+    def translate_script_repair(self,texts,source,target):
+        """Use a distinct, single-field prompt when the first pass leaves Japanese script untranslated."""
+        if source != "ja" or target not in {"en","zh","ms"}:
+            return self.translate(texts,source,target)
+        target_name=MODEL_LANGUAGE_NAMES[target]
+        output=[]
+        for value in texts:
+            if target in {"en","ms"}:
+                script_rule=(
+                    "Write the entire explanation in natural Latin-script "+target_name+". "
+                    "Do not leave Japanese kana, Japanese words, or Japanese sentence fragments. "
+                    "Preserve a Japanese Kanji only when it is one exact standalone character explicitly quoted as a shared-character reference; "
+                    "translate every quoted word and all surrounding explanation."
+                )
+            else:
+                script_rule=(
+                    "Write the entire explanation in natural Simplified Chinese. "
+                    "Do not leave Hiragana, Katakana, Japanese words, or Japanese sentence fragments. "
+                    "Use natural Chinese vocabulary and sentence structure."
+                )
+            prompt=(
+                "STRICT TARGET-SCRIPT REPAIR. The previous translation was rejected because it retained Japanese source text. "
+                "Translate this Japanese dictionary field into "+target_name+". "+script_rule+" "
+                "Preserve the complete meaning, including any context about a Kanji reading or word relationship. "
+                "Do not transliterate the Japanese sentence. Do not explain your answer. "
+                "Output only the corrected translation.\n\nJAPANESE SOURCE FIELD:\n"+value
+            )
+            output.append(self._generate(prompt,512))
         return output
 
     @staticmethod
