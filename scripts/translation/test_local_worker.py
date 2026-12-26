@@ -195,8 +195,10 @@ class TranslationWorkerContracts(unittest.TestCase):
                     self.claims+=1
                     if self.claims==1:
                         return {"jobs":[
-                            {"id":11,"source_id":"entry-1","target_language":"ja"},
-                            {"id":12,"source_id":"entry-2","target_language":"ja"},
+                            {"id":11,"source_id":"entry-1","target_language":"ja","source_language":"ja",
+                             "content_type":"dictionary_entry","locked_by":payload["worker_id"]},
+                            {"id":12,"source_id":"entry-2","target_language":"ja","source_language":"ja",
+                             "content_type":"dictionary_entry","locked_by":payload["worker_id"]},
                         ]}
                     return {"jobs":[]}
                 if payload["action"]=="reuse":
