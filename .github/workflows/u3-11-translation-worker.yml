@@ -24,10 +24,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Requested maximum jobs per worker slot (hard-capped at 200; claimed in batches of ten; Supabase daily budget remains the hard cap)
+        description: Requested maximum jobs per worker slot (hard-capped at 1000; claimed in context-safe batches of ten; Supabase daily budget remains the hard cap)
         required: true
         type: number
-        default: 200
+        default: 1000
       scan_course_inventory:
         description: Run a one-time full static and database-backed course inventory (requires source enqueue enabled)
         required: true
@@ -265,7 +265,7 @@ jobs:
           else
             REQUESTED_LIMIT=1000
           fi
-          LIMIT=200
+          LIMIT=1000
           if (( REQUESTED_LIMIT < LIMIT )); then LIMIT="$REQUESTED_LIMIT"; fi
-          echo "Processing at most $LIMIT jobs in this worker slot (hard cap 200)."
+          echo "Processing at most $LIMIT jobs in this worker slot (hard cap 1000; context-safe claim batches of ten)."
           python scripts/translation/local-worker.py --run-queue --content-type dictionary_entry --limit "$LIMIT"
