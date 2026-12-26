@@ -49,7 +49,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair"))
+        self.assertTrue(worker.QA_VERSION.endswith("-40-japanese-kana-homophone-context-target-script-field-repair"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -291,6 +291,50 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("名詞","ja","en"),"noun")
         self.assertEqual(worker.map_pos_base("noun","en","zh"),"名词")
 
+    def test_batch_structural_failure_retries_one_record_before_rejecting(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["An item used to protect someone from rain." for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={
+            "headword":"かさ","part_of_speech":"名詞",
+            "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"
+        }
+        batch_result=(
+            {"headword":"umbrella","part_of_speech":"noun",
+             "definition":"雨の日に使い、雨を防ぐために頭上に広げる道具です。"},
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"],
+            ["雨の日に使い、雨を防ぐために頭上に広げる道具です。"]
+        )
+        translated,similarity,elapsed=worker.fallback_single_record_translation(
+            source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+        )
+        self.assertEqual(translated[0]["definition"],"An item used to protect someone from rain.")
+        self.assertEqual(translated[0]["headword"],"umbrella")
+        self.assertGreater(similarity,worker.MIN_SIMILARITY)
+        self.assertGreaterEqual(elapsed,0)
+        self.assertTrue(worker.structural_errors(
+            source,batch_result[0],"ja","en","dictionary_entry"
+        ))
+
+    def test_single_record_fallback_remains_fail_closed_on_untranslated_japanese(self):
+        class FakeTranslator:
+            def translate(self,texts,source,target):
+                return ["雨の日に使う道具です。" for _ in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["umbrella" for _ in items]
+        class FakeGate:
+            def score(self,source,target): return 0.95
+        source={"headword":"かさ","part_of_speech":"名詞",
+                "definition":"雨の日に使う道具です。"}
+        with self.assertRaisesRegex(ValueError,"failed structural QA"):
+            worker.fallback_single_record_translation(
+                source,"dictionary_entry","ja","en",FakeTranslator(),FakeGate()
+            )
+
     def test_batch_reviewer_restores_index_order_and_checks_each_translation(self):
         class FakeModel:
             def __init__(self): self.calls=[]
@@ -343,6 +387,27 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("Malaysian Standard Malay fluency calibration",prompt)
         self.assertIn("Japanese fluency calibration",prompt)
 
+
+    def test_batch_reviewer_uses_source_context_for_japanese_kana_homophones(self):
+        class FakeModel:
+            def __init__(self):
+                self.calls=[]
+            def create_chat_completion(self, **kwargs):
+                self.calls.append(kwargs)
+                return {"choices":[{"message":{"content":json.dumps({"reviews":[{"index":0,"approved":True,"issues":[]}]})}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        records=[{
+            "source_language":"ja","target_language":"en","content_type":"dictionary_entry",
+            "source":{"headword":"ねんざ","part_of_speech":"noun","definition":"関節や靱帯などをひねって傷めること。","examples":["足首をねんざしました。"]},
+            "target":{"headword":"sprain","part_of_speech":"noun","definition":"An injury caused by twisting a joint or ligament.","examples":["I sprained my ankle."]}
+        }]
+        self.assertEqual(reviewer.review_batch(records),[{"approved":True,"issues":[]}])
+        prompt=reviewer.model.calls[0]["messages"][0]["content"]
+        self.assertIn("Japanese kana-only headwords may be homophones",prompt)
+        self.assertIn("paired source definition, senses and examples",prompt)
+        self.assertIn("does not distinguish a homophone",prompt)
+        self.assertIn("do not guess a different kanji meaning",prompt)
 
     def test_batch_reviewer_splits_by_actual_tokenizer_context(self):
         class FakeModel:
@@ -945,7 +1010,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-compact-context-split-fallback-39-japanese-target-script-field-repair",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:
