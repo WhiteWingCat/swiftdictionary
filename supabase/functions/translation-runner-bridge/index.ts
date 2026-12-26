@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 const REPOSITORY = "WhiteWingCat/swiftdictionary";
 const REPOSITORY_OWNER_ID = "39023800";
 const REPOSITORY_ID = "1427733644";
-const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion"];
+const FEATURE_REFS = ["refs/heads/u3.11-multilingual-translation-bus", "refs/heads/u4.0-japanese-expansion", "refs/heads/u4.0-translation-throughput-recovery"];
 const WORKFLOW_PATH = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.yml@`;
 
 function configuredAllowedRefs(): string[] {
@@ -20,9 +20,10 @@ function configuredAllowedRefs(): string[] {
   return FEATURE_REFS;
 }
 const ACTOR = "WhiteWingCat";
+const AUTOMATION_ACTOR = "github-actions[bot]";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-37-japanese-kana-homophone-context";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair";
 const PROVIDER_PROFILE =
   "translator=tencent/Hy-MT3-1.8B-GGUF@0296962:Hy-MT3-1.8B-Q4_K_M.gguf:sha256=bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942" +
   "|semantic_reviewer=Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:sha256=7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5" +
@@ -63,8 +64,8 @@ export async function authenticate(request: Request, keySet: typeof jwks = jwks,
     typeof payload.ref !== "string" || !(Array.isArray(allowedRef) ? allowedRef.includes(payload.ref) : payload.ref === allowedRef) ||
     payload.sub !== `repo:WhiteWingCat@${REPOSITORY_OWNER_ID}/swiftdictionary@${REPOSITORY_ID}:ref:${payload.ref}` ||
     payload.workflow_ref !== `${WORKFLOW_PATH}${payload.ref}` ||
-    payload.actor !== ACTOR ||
-    !(["workflow_dispatch", "push", "schedule"].includes(String(payload.event_name)))
+    !(["workflow_dispatch", "push", "schedule"].includes(String(payload.event_name))) ||
+    !(payload.actor === ACTOR || (payload.actor === AUTOMATION_ACTOR && payload.event_name === "workflow_dispatch"))
   ) {
     throw new Error("GitHub workflow identity is not authorized for this translation worker.");
   }

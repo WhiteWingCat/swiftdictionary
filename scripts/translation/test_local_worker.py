@@ -1,4 +1,5 @@
 import importlib.util
+import copy
 import json
 import unittest
 import unittest.mock
@@ -48,7 +49,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.map_pos_base("kanji-character","ja","ms"),"entri aksara kanji")
 
     def test_headword_lexicon_uses_a_new_qa_profile_version(self):
-        self.assertTrue(worker.QA_VERSION.endswith("-37-japanese-kana-homophone-context"))
+        self.assertTrue(worker.QA_VERSION.endswith("-40-japanese-kana-homophone-context-target-script-field-repair"))
 
     def test_deterministic_headword_guard_rejects_known_cross_language_contradictions(self):
         records=[
@@ -64,6 +65,42 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertFalse(checked[0]["approved"])
         self.assertFalse(checked[1]["approved"])
         self.assertTrue(checked[2]["approved"])
+
+
+    def test_japanese_polysemous_momo_headword_guard_uses_definition_context(self):
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        wrong_targets=[
+            ("en","legs"),
+            ("zh","腰果"),
+            ("ms","dada"),
+            ("ms","mangga"),
+        ]
+        for language,headword in wrong_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNotNone(worker.known_headword_contradiction(record),(language,headword))
+        correct_targets=[("en","peach"),("zh","桃子"),("ms","pic")]
+        for language,headword in correct_targets:
+            record={"content_type":"dictionary_entry","source_language":"ja","target_language":language,
+                    "source":source,"target":{"headword":headword}}
+            self.assertIsNone(worker.known_headword_contradiction(record),(language,headword))
+
+    def test_batch_reviewer_overrides_false_approval_for_known_japanese_momo_mismatch(self):
+        class FakeModel:
+            def create_chat_completion(self,**kwargs):
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]},{"index":1,"approved":true,"issues":[]},{"index":2,"approved":true,"issues":[]}]}'}}]}
+        reviewer=object.__new__(worker.LocalSemanticReviewer)
+        reviewer.model=FakeModel()
+        source={"headword":"もも","part_of_speech":"noun",
+                "definition":"ももは、やわらかい果肉と甘い香りが特徴の、夏に旬を迎える果物です。"}
+        records=[]
+        for language,headword in [("en","legs"),("zh","腰果"),("ms","dada")]:
+            records.append({"source":source,"target":{"headword":headword,"part_of_speech":"noun","definition":"localized definition"},
+                            "source_language":"ja","target_language":language,"content_type":"dictionary_entry"})
+        verdicts=reviewer.review_batch(records)
+        self.assertTrue(all(not verdict["approved"] for verdict in verdicts))
+        self.assertTrue(all("Incorrect headword" in verdict["issues"][0] for verdict in verdicts))
 
     def test_headword_guard_leaves_unknown_vocabulary_to_semantic_reviewer(self):
         record={"content_type":"dictionary_entry","source_language":"en","target_language":"ms",
@@ -893,13 +930,87 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(worker.TRANSLATOR_FILE,"Hy-MT3-1.8B-Q4_K_M.gguf")
         self.assertEqual(len(worker.TRANSLATOR_SHA256),64)
 
+    def test_target_script_repair_retries_only_untranslated_japanese_prose_fields(self):
+        source={
+            "headword":"火曜日",
+            "part_of_speech":"noun",
+            "definition":"月曜日の次で、水曜日の前の日。",
+            "jlpt_rationale":"日常生活の初級的な会話や文章で使われる語。",
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":"「火」を含む曜日・火山関連の語",
+                "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":"「火」は「火山」では火を、「火曜日」では曜日名の一部を表します。",
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        translated={
+            "headword":"Tuesday",
+            "part_of_speech":"noun",
+            "definition":"The day after Monday and before Wednesday.",
+            "jlpt_rationale":source["jlpt_rationale"],
+            "word_families":[{
+                "id":"ja.family.hi",
+                "label":source["word_families"][0]["label"],
+                "note":source["word_families"][0]["note"],
+                "character_id":"ja.kanji.ka",
+                "relation_type":"shared-kanji",
+                "relationships":[{
+                    "note":source["word_families"][0]["note"],
+                    "to_word_id":"ja.word.kayoubi",
+                    "from_word_id":"ja.word.kazan",
+                    "relation_type":"shares-kanji"
+                }]
+            }]
+        }
+        class FakeTranslator:
+            def __init__(self): self.inputs=[]
+            def translate(self,texts,source_language,target_language):
+                self.inputs.append((list(texts),source_language,target_language))
+                return ["Words containing the character 火" if "「火」" in value and "火山" not in value else ("The character 火 represents fire in a volcano and appears in a Japanese weekday name." if "火山" in value else "A word used in basic everyday conversation and writing.") for value in texts]
+            def translate_headword(self,headword,part_of_speech,definition,source_language,target_language):
+                return "Tuesday"
+        translator=FakeTranslator()
+        paths=worker.untranslated_script_paths(source,translated,"ja","en","dictionary_entry")
+        self.assertEqual(set(paths),{
+            ("jlpt_rationale",),("word_families",0,"label"),
+            ("word_families",0,"note"),("word_families",0,"relationships",0,"note")
+        })
+        repaired=worker.repair_untranslated_script_fields(source,translated,"ja","en","dictionary_entry",translator)
+        self.assertEqual(set(repaired),set(paths))
+        self.assertEqual(len(translator.inputs),1)
+        self.assertEqual(len(translator.inputs[0][0]),4)
+        self.assertEqual(translated["headword"],"Tuesday")
+        self.assertEqual(translated["word_families"][0]["id"],"ja.family.hi")
+        self.assertEqual(translated["word_families"][0]["character_id"],"ja.kanji.ka")
+        self.assertEqual(worker.structural_errors(source,translated,"ja","en","dictionary_entry"),[])
+
+    def test_target_script_repair_does_not_touch_already_localized_or_immutable_fields(self):
+        source={"headword":"火山","part_of_speech":"名詞","definition":"地下のマグマや火山ガスなどが地表に出る活動をする山。",
+                "word_families":[{"id":"ja.family.hi","label":"「火」を含む語","note":"「火」は火山や火曜日などの語に使われます。",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
+        translated={"headword":"volcano","part_of_speech":"kata nama","definition":"Gunung yang terbentuk melalui aktiviti magma dan gas gunung berapi.",
+                "word_families":[{"id":"ja.family.hi","label":"Perkataan yang mengandungi aksara 火","note":"Aksara 火 melambangkan api dalam beberapa perkataan Jepun.",
+                                  "character_id":"ja.kanji.ka","relation_type":"shared-kanji"}]}
+        class NeverCalled:
+            def translate(self,*args): raise AssertionError("No field should need repair")
+        before=__import__("copy").deepcopy(translated)
+        self.assertEqual(worker.repair_untranslated_script_fields(source,translated,"ja","ms","dictionary_entry",NeverCalled()),[])
+        self.assertEqual(translated,before)
+
     def test_reviewer_model_is_pinned_to_qwen3_4b(self):
         self.assertEqual(worker.REVIEWER,"Qwen/Qwen3-4B-GGUF")
         self.assertEqual(worker.REVIEWER_REV,"bc640142c66e1fdd12af0bd68f40445458f3869b")
         self.assertEqual(worker.REVIEWER_FILES,["Qwen3-4B-Q4_K_M.gguf"])
         self.assertEqual(worker.REVIEWER_SHA256,"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5")
         self.assertIn(worker.REVIEWER_SHA256,worker.PROFILE)
-        self.assertIn("qwen3-4b-compact-context-split-fallback-37",worker.QA_VERSION)
+        self.assertIn("qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair",worker.QA_VERSION)
 
     def test_dictionary_pos_uses_canonical_target_vocabulary(self):
         class FakeTranslator:

@@ -13,7 +13,7 @@ const WORKFLOW_REF = `${REPOSITORY}/.github/workflows/u3-11-translation-worker.y
 const ACTOR = "WhiteWingCat";
 const AUDIENCE = "https://github.com/WhiteWingCat/swiftdictionary";
 const ISSUER = "https://token.actions.githubusercontent.com";
-const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-37-japanese-kana-homophone-context";
+const QA_VERSION = "u3.11-local-hymt3-qwen3-4b-compact-context-split-fallback-40-japanese-kana-homophone-context-target-script-field-repair";
 const { publicKey, privateKey } = await generateKeyPair("RS256");
 const publicJwk = await exportJWK(publicKey);
 publicJwk.kid = "u311-test-key";
@@ -192,6 +192,30 @@ Deno.test("OIDC bridge accepts the exact manual-dispatch event", async () => {
     dependencies(supabase, { localWorkerEnabled: true, dailyBudget: 5 }),
   );
   assertEquals(response.status, 200);
+});
+
+Deno.test("OIDC bridge permits GitHub Actions bot only for explicit manual dispatch", async () => {
+  const dispatchDb = mockSupabase([]);
+  const dispatch = await handleRequest(
+    await makeRequest(
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { actor: "github-actions[bot]", event_name: "workflow_dispatch", ref: "refs/heads/u4.0-japanese-expansion" },
+    ),
+    dependencies(dispatchDb, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(dispatch.status, 200);
+  assertEquals((await dispatch.json()).ok, true);
+
+  const pushDb = mockSupabase([]);
+  const push = await handleRequest(
+    await makeRequest(
+      { action: "claim", qa_version: QA_VERSION, worker_id: "123e4567-e89b-42d3-a456-426614174000", batch_size: 1 },
+      { actor: "github-actions[bot]", event_name: "push", ref: "refs/heads/u4.0-japanese-expansion" },
+    ),
+    dependencies(pushDb, { localWorkerEnabled: true, dailyBudget: 5 }),
+  );
+  assertEquals(push.status, 401);
+  assertEquals(pushDb.calls.length, 0);
 });
 
 Deno.test("OIDC bridge rejects incorrect issuer and audience", async () => {
