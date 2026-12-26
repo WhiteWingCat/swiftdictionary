@@ -60,6 +60,13 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(bridge.requests[0]["content_type"],"dictionary_entry")
         self.assertEqual(bridge.requests[0]["action"],"claim")
 
+    def test_queue_fails_closed_when_claimed_lock_owner_differs_from_worker(self):
+        class FakeBridge:
+            def call(self,request):
+                return {"jobs":[{"id":1,"locked_by":"00000000-0000-4000-8000-000000000099"}]}
+        with self.assertRaisesRegex(RuntimeError,"lock owner does not match"):
+            worker.run_queue(1,FakeBridge())
+
     def test_queue_all_mode_omits_dictionary_scope_for_legacy_generic_claim(self):
         class FakeBridge:
             def __init__(self): self.requests=[]
