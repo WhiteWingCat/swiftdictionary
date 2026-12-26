@@ -16,15 +16,15 @@ if(!output||(!idsFile&&!allIds)||(args.includes("--all-ids")&&!allIds)){
 }
 const sourcePath=path.join(process.cwd(),"content/languages/ja/dictionary/source-content.json");
 const source=JSON.parse(fs.readFileSync(sourcePath,"utf8"));
-if(source.languageCode!=="ja"||!Array.isArray(source.words)||!Array.isArray(source.characters))throw new Error("Japanese Dictionary source catalogue is invalid.");
+if(source.languageCode!=="ja"||!Array.isArray(source.words)|| (source.characters!==undefined&&!Array.isArray(source.characters)))throw new Error("Japanese Dictionary source catalogue is invalid.");
 if(source.releaseStatus!=="in-progress")throw new Error("Japanese source catalogue is not in an exportable development state.");
 const requested=allIds?null:fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
 if(requested&&(!requested.length||new Set(requested).size!==requested.length))throw new Error("The requested ID list must be non-empty and contain no duplicates.");
 const wanted=requested?new Set(requested):null;
 const selected=[],seen=new Set();
 const records=[
- ...source.words.map(record=>({kind:"word",record})),
- ...source.characters.map(record=>({kind:"character",record}))
+ ...source.words.map(record=>({kind:typeof record?.writtenForm==="string"?"word":"character",record})),
+ ...(source.characters||[]).map(record=>({kind:"character",record}))
 ];
 for(const item of records){
  const word=item.record;
