@@ -4,6 +4,7 @@ on:
     branches:
       - u3.11-multilingual-translation-bus
       - u4.0-japanese-expansion
+      - u4.0-translation-throughput-recovery
       - main
     paths:
       - 'data/**'
@@ -63,7 +64,7 @@ permissions:
 concurrency:
   # U4.0 uses its own staging worker slot; database row locks and the shared
   # daily budget safely coordinate bounded parallel workers. Main stays separate.
-  group: ${{ github.ref == 'refs/heads/u4.0-japanese-expansion' && 'u3-11-local-translation-worker-u4-v2' || 'u3-11-local-translation-worker-main' }}
+  group: ${{ (github.ref == 'refs/heads/u4.0-japanese-expansion' || github.ref == 'refs/heads/u4.0-translation-throughput-recovery') && 'u3-11-local-translation-worker-u4-v2' || 'u3-11-local-translation-worker-main' }}
   cancel-in-progress: false
 jobs:
   # Staging benchmark runs use synthetic source IDs; the private daily budget is the hard cap. Production uses a separate bridge URL and main-ref allowlist.
@@ -76,7 +77,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        worker_slot: ${{ fromJSON(github.ref == 'refs/heads/u4.0-japanese-expansion' && '[1,2,3]' || '[1]') }}
+        worker_slot: ${{ fromJSON((github.ref == 'refs/heads/u4.0-japanese-expansion' || github.ref == 'refs/heads/u4.0-translation-throughput-recovery') && '[1,2,3]' || '[1]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
