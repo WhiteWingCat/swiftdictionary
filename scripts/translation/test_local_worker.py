@@ -289,6 +289,34 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertEqual(len(translator.headword_batches),1)
         self.assertEqual(len(translator.headword_batches[0][0]),2)
 
+    def test_dictionary_payload_batch_deduplicates_identical_prose_and_restores_order(self):
+        class FakeTranslator:
+            def __init__(self):
+                self.text_batches=[]
+            def translate(self,texts,source,target):
+                self.text_batches.append(list(texts))
+                return ["Localized: "+value for value in texts]
+            def translate_headwords_batch(self,items,source,target):
+                return ["pintu" if item["headword"]=="door" else "buku" for item in items]
+        translator=FakeTranslator()
+        shared_definition="A shared Japanese dictionary definition."
+        shared_rationale="A shared JLPT learning rationale."
+        sources=[
+            {"headword":"door","part_of_speech":"noun","definition":shared_definition,"jlpt_rationale":shared_rationale},
+            {"headword":"book","part_of_speech":"noun","definition":shared_definition,"jlpt_rationale":shared_rationale},
+        ]
+        results=[item[0] for item in worker.translate_payload_batch(
+            sources,"dictionary_entry","en","ms",translator
+        )]
+        self.assertEqual(translator.text_batches,[[shared_definition,shared_rationale]])
+        self.assertEqual([item["definition"] for item in results],[
+            "Localized: "+shared_definition,"Localized: "+shared_definition
+        ])
+        self.assertEqual([item["jlpt_rationale"] for item in results],[
+            "Localized: "+shared_rationale,"Localized: "+shared_rationale
+        ])
+        self.assertEqual([item["headword"] for item in results],["pintu","buku"])
+
     def test_headword_batch_uses_indexed_json_and_restores_order(self):
         class FakeModel:
             def __init__(self): self.calls=[]

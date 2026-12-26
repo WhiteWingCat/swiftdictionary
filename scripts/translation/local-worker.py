@@ -1142,11 +1142,23 @@ def translate_payload_batch(payloads,kind,source,target,translator):
         results.append(result)
 
     # One model invocation group spans fields from multiple records in the
-    # same claimed queue batch. Translator.translate applies bounded chunks and
-    # strict per-chunk fallback, preserving a deterministic field-to-record map.
-    translated_values=translator.translate(flat_values,source,target) if flat_values else []
-    if len(translated_values)!=len(flat_values):
-        raise ValueError("Model returned wrong batched field count")
+    # same claimed queue batch. Exact duplicate source strings need only one
+    # translation inference: field translation receives no extra per-field
+    # context, and identical text must map to the same localized string. This
+    # is especially valuable for repeated Japanese kanji-family relationship
+    # notes, which otherwise consume many identical CPU model calls.
+    unique_values=[]
+    unique_indexes={}
+    flat_value_indexes=[]
+    for value in flat_values:
+        if value not in unique_indexes:
+            unique_indexes[value]=len(unique_values)
+            unique_values.append(value)
+        flat_value_indexes.append(unique_indexes[value])
+    translated_unique=translator.translate(unique_values,source,target) if unique_values else []
+    if len(translated_unique)!=len(unique_values):
+        raise ValueError("Model returned wrong deduplicated batched field count")
+    translated_values=[translated_unique[index] for index in flat_value_indexes]
 
     for state in states:
         payload=state["payload"]
