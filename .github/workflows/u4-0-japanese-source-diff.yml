@@ -11,6 +11,7 @@ on:
       - 'scripts/translation/detect-changed-japanese-dictionary-sources.mjs'
       - 'scripts/translation/source-diff-utils.mjs'
       - 'scripts/translation/test-japanese-dictionary-diff.mjs'
+      - 'scripts/translation/test-japanese-dictionary-exporter.mjs'
 permissions:
   contents: read
 concurrency:
@@ -45,6 +46,8 @@ jobs:
             --removed-out japanese-dictionary-removed.jsonl
       - name: Run Japanese source-diff regression tests
         run: node scripts/translation/test-japanese-dictionary-diff.mjs
+      - name: Run Japanese Dictionary word and Kanji exporter tests
+        run: node scripts/translation/test-japanese-dictionary-exporter.mjs
       - name: Upload source diff only; do not enqueue
         if: always()
         uses: actions/upload-artifact@v4
