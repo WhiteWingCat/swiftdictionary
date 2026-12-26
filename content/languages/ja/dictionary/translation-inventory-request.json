@@ -1,5 +1,5 @@
 {
-  "request": "u4.0-japanese-dictionary-translation-verification-20261221",
+  "request": "u4.0-japanese-dictionary-revision-reconciliation-20261226",
   "sourceLanguage": "ja",
   "targetLanguages": [
     "en",
@@ -18,8 +18,9 @@
     "word-families",
     "contextual-readings"
   ],
-  "requestedAt": "2026-12-21T04:45:00Z",
-  "purpose": "One-time full source inventory through the Staging translation bus. Queue and QA approval are required before any translation is considered complete.",
-  "staticSourcesAlreadyEnqueued": true,
-  "verifiedSourceRecordsPerTarget": 1871
+  "requestedAt": "2026-12-26T03:55:00Z",
+  "purpose": "Reconcile all current Japanese Dictionary source revisions in Staging, supersede obsolete nonterminal jobs, and register the five previously missing Kanji character records. Existing published catalogue history must remain intact; publication still requires Translation Bus QA.",
+  "staticSourcesAlreadyEnqueued": false,
+  "verifiedSourceRecordsPerTarget": 1876,
+  "requestRevision": 2
 }
