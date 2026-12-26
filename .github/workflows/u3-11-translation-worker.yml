@@ -118,7 +118,7 @@ jobs:
           exit 1
 
       - name: Scan and enqueue full course inventory
-        if: github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'workflow_dispatch' && inputs.scan_course_inventory && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           SCAN_TARGET_LANGUAGE: ${{ inputs.scan_target_language }}
           SCAN_SOURCE_LANGUAGE: ${{ inputs.scan_source_language }}
@@ -138,7 +138,7 @@ jobs:
           fi
 
       - name: Detect and enqueue changed source records
-        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -186,7 +186,7 @@ jobs:
           fi
 
       - name: Enqueue complete Japanese Dictionary inventory for all supported U4.0 targets
-        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -205,7 +205,7 @@ jobs:
           fi
 
       - name: Enqueue complete Japanese Lessons inventory for all supported U4.0 targets
-        if: github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
+        if: matrix.worker_slot == 1 && github.event_name == 'push' && steps.worker_settings.outputs.source_enqueue_enabled == 'true'
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
