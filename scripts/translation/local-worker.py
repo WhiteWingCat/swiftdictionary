@@ -1379,6 +1379,8 @@ def run_queue(limit,bridge,model_factory=None,content_type="dictionary_entry"):
     if content_type not in {"dictionary_entry","all"}:
         raise ValueError("Queue content type must be dictionary_entry or all.")
     worker_id=str(uuid.uuid4())
+    print(json.dumps({"event":"worker_started","worker_id":worker_id,
+        "content_type":content_type,"limit":limit}),flush=True)
     totals={"claimed":0,"published":0,"reused":0,"superseded":0,"failed":0}
     models=None
     disabled=False
@@ -1397,6 +1399,12 @@ def run_queue(limit,bridge,model_factory=None,content_type="dictionary_entry"):
             break
         if not isinstance(jobs,list) or len(jobs)>batch_size:
             raise RuntimeError("Bridge returned an invalid or oversized claim batch.")
+        if any(job.get("locked_by") != worker_id for job in jobs):
+            raise RuntimeError("Claimed job lock owner does not match the active worker identity.")
+        print(json.dumps({"event":"queue_batch_claimed","worker_id":worker_id,
+            "job_ids":[job.get("id") for job in jobs],
+            "content_types":sorted({job.get("content_type") for job in jobs}),
+            "source_languages":sorted({job.get("source_language") for job in jobs})}),flush=True)
         totals["claimed"]+=len(jobs)
         pending_jobs=[]
         for job in jobs:
