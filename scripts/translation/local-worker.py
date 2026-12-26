@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """U3.11 offline translation worker. No inference API is called.
+U4.0 recovery runs claim only current-revision Japanese Dictionary jobs.
 Staging synthetic retry runs use the same UTC-day attempt budget.
 """
 from __future__ import annotations
