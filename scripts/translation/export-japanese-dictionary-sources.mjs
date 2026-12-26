@@ -16,13 +16,19 @@ if(!output||(!idsFile&&!allIds)||(args.includes("--all-ids")&&!allIds)){
 }
 const sourcePath=path.join(process.cwd(),"content/languages/ja/dictionary/source-content.json");
 const source=JSON.parse(fs.readFileSync(sourcePath,"utf8"));
-if(source.languageCode!=="ja"||!Array.isArray(source.words))throw new Error("Japanese Dictionary source catalogue is invalid.");
+if(source.languageCode!=="ja"||!Array.isArray(source.words)||!Array.isArray(source.characters))throw new Error("Japanese Dictionary source catalogue is invalid.");
 if(source.releaseStatus!=="in-progress")throw new Error("Japanese source catalogue is not in an exportable development state.");
 const requested=allIds?null:fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
 if(requested&&(!requested.length||new Set(requested).size!==requested.length))throw new Error("The requested ID list must be non-empty and contain no duplicates.");
 const wanted=requested?new Set(requested):null;
 const selected=[],seen=new Set();
-for(const word of source.words){
+const records=[
+ ...source.words.map(record=>({kind:"word",record})),
+ ...source.characters.map(record=>({kind:"character",record}))
+];
+for(const item of records){
+ const word=item.record;
+
  if(!word||typeof word!=="object"||typeof word.id!=="string")continue;
  if(wanted&&!wanted.has(word.id))continue;
  if(seen.has(word.id))throw new Error("Duplicate Japanese source ID: "+word.id);
@@ -31,17 +37,36 @@ for(const word of source.words){
  if(typeof word.writtenForm!=="string"||!word.writtenForm.trim())throw new Error("Missing Japanese written form: "+word.id);
  if(!Array.isArray(word.partOfSpeech)||!word.partOfSpeech.length||word.partOfSpeech.some(value=>typeof value!=="string"||!value.trim()))throw new Error("Missing part-of-speech metadata: "+word.id);
  if(!Array.isArray(word.senses)||!word.senses.length)throw new Error("Missing Japanese senses: "+word.id);
- const senses=word.senses.map(sense=>{
-  if(!sense||typeof sense.id!=="string"||typeof sense.definitionJa!=="string"||!sense.definitionJa.trim())throw new Error("Invalid Japanese sense: "+word.id);
-  if(!Array.isArray(sense.examples)||!sense.examples.length||sense.examples.some(example=>typeof example?.sentence!=="string"||!example.sentence.trim()))throw new Error("Missing contextual Japanese examples: "+word.id);
-  return {id:sense.id,part:word.partOfSpeech.join(", "),definition:sense.definitionJa,examples:sense.examples.map(example=>example.sentence)};
- });
- const payload={
-  headword:word.writtenForm,
-  part_of_speech:word.partOfSpeech.join(", "),
-  definition:senses[0].definition,
-  senses
- };
+ let payload;
+ if(item.kind==="word"){
+  if(typeof word.writtenForm!=="string"||!word.writtenForm.trim())throw new Error("Missing Japanese written form: "+word.id);
+  if(!Array.isArray(word.partOfSpeech)||!word.partOfSpeech.length||word.partOfSpeech.some(value=>typeof value!=="string"||!value.trim()))throw new Error("Missing part-of-speech metadata: "+word.id);
+  if(!Array.isArray(word.senses)||!word.senses.length)throw new Error("Missing Japanese senses: "+word.id);
+  const senses=word.senses.map(sense=>{
+   if(!sense||typeof sense.id!=="string"||typeof sense.definitionJa!=="string"||!sense.definitionJa.trim())throw new Error("Invalid Japanese sense: "+word.id);
+   if(!Array.isArray(sense.examples)||!sense.examples.length||sense.examples.some(example=>typeof example?.sentence!=="string"||!example.sentence.trim()))throw new Error("Missing contextual Japanese examples: "+word.id);
+   return {id:sense.id,part:word.partOfSpeech.join(", "),definition:sense.definitionJa,examples:sense.examples.map(example=>example.sentence)};
+  });
+  payload={headword:word.writtenForm,part_of_speech:word.partOfSpeech.join(", "),definition:senses[0].definition,senses};
+ }else{
+  if(typeof word.character!=="string"||!word.character.trim())throw new Error("Missing Japanese character: "+word.id);
+  if(!Array.isArray(word.meaningsJa)||!word.meaningsJa.length||word.meaningsJa.some(value=>typeof value!=="string"||!value.trim()))throw new Error("Missing Japanese character meanings: "+word.id);
+  if(!Array.isArray(word.readings)||!word.readings.length)throw new Error("Missing Japanese character readings: "+word.id);
+  const senses=word.meaningsJa.map((definition,index)=>({
+   id:word.meaningsJa.length===1?word.id+".sense.1":word.id+".sense."+(index+1),
+   part:"kanji-character",definition,examples:[]
+  }));
+  payload={
+   headword:word.character,
+   part_of_speech:"kanji-character",
+   definition:senses[0].definition,
+   senses,
+   readings:word.readings.map(reading=>({
+    id:reading.id,kana:reading.kana,romaji:reading.romaji||"",type:reading.type,
+    context_word_id:reading.contextWordId||"",note:reading.noteJa||""
+   }))
+  };
+ }
  if(Buffer.byteLength(JSON.stringify(payload),"utf8")>64000)throw new Error("Japanese source payload exceeds the 64 KB Translation Bus limit: "+word.id);
  selected.push({
   contentType:"dictionary_entry",
