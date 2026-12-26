@@ -27,14 +27,12 @@ The runtime adapter is prepared but deliberately not activated:
 The source course is separate from the U3.10 Japanese translations used by existing courses. U4.0 source records are Japanese-only; the Translation Bus reviewer owns English, Simplified Chinese and Malaysian Standard Malay outputs. Do not add reviewer-owned target translations to Japanese source records, and do not manually rewrite rejected reviewer output without explicit owner approval.
 
 The Japanese source catalogue is `content/languages/ja/dictionary/source-content.json`:
-- 77 kanji-character records and 1,794 lexical word headwords across the initial model pilot and source batches 01–04. Batch 03 adds 574 headwords; batch 04 adds 1,144 headwords across food, home, people, time, places, nature, health, education, communication, work, culture, technology, travel, finance, sports, grammar, adjectives, verbs, interjections and onomatopoeia. This remains an in-progress authoring package, not runtime content.
-- Character records are distinct from lexical word records. Each character's contextual readings point to example words; compound entries link back through explicit character-component and Related Words edges.
-- A character's grid reading is an explicitly selected contextual reading. It is not presented as the one universal reading of that kanji.
-- Kana readings remain canonical; romaji is separate assistance text. Furigana is explicit, surface-aligned segment data and is required for kanji-bearing lexical headwords.
-- JLPT bands are estimated N5–N1 curriculum placements, never official exhaustive classifications.
-- Source text is NFC-preserved. Search-only compatibility normalization must not overwrite source strings.
-- Every character and lexical word record has a positive integer `revision`. Increment only the affected record's revision whenever its translatable source payload changes; the Japanese Dictionary exporter uses this revision to invalidate stale Translation Bus output.
-- The release target remains at least 1,000 unique lexical headwords. Character records, senses, examples and relationship edges do not count toward that target.
+- Quality remediation batch 24 adds five contextual Kanji character records (次, 回, 県, 庁, 舎), aligned furigana and character-component links for the corrected `次回` and `県庁舎` headwords. The package now contains 82 character records. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-24`.
+- Quality remediation batch 23 repairs 49 batch-04 time, duration, frequency and scheduling entries with specific definitions and natural examples; it also corrects the malformed `つぎかい` headword to standard `次回` (じかい). Readings are kana-only and affected revisions are incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-23`.
+- Quality remediation batch 22 corrects the malformed `けんちょうしょ` headword to the standard `県庁舎` (けんちょうしゃ), keeping its definition and contextual example aligned; the source revision is incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-22`.
+- Quality remediation batch 21 repairs 48 public-facility, transport, school and location entries with specific definitions and contextual examples; kana readings and romaji are aligned. Affected revisions are incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-21`.
+- Quality remediation batch 20 repairs 30 batch-04 descriptive adjectives with sense-specific definitions and contextual example sentences; kana readings and romaji are synchronized. Affected source revisions are incremented. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-20`.
+- Quality remediation batch 27 repairs 29 additional batch-03 education and workplace records with word-specific Japanese definitions, contextual examples, aligned kana readings and refreshed romaji. Each corrected definition is word-specific and each example is contextual, with aligned kana readings and romaji.
 
 The U4.0 source-only validator is `scripts/japanese/validate-japanese-source-content.mjs`. It checks character/word identity, kana and romaji fields, contextual kanji readings, furigana alignment, parts of speech, conjugation classes, estimated JLPT bands, provenance, unique headwords and reciprocal character/compound relationships. It rejects embedded translation payloads. Use `--min-headwords=1000` only for final release-candidate validation.
 
@@ -155,7 +153,7 @@ For a release-candidate package, add `--min-headwords=1000`. The older `tests/fi
 
 The source package now contains nine curated shared-kanji word families linking 34 existing lexical headwords. Each family identifies a representative word, the shared character, member headword IDs, and explicit Japanese relationship notes. The word links are also exposed through each member's `wordFamilyIds` and `relatedWordIds` so a future Japanese detail panel can present them in the same discoverable Related Words pattern used elsewhere in SwiftDictionary. Families are curated explicitly; membership is never inferred from substring matching. Family links do not count toward the unique lexical headword total.
 
-Current source content version: `u4.0-ja-source-batch-04-family-01`.
+Current source content version: `u4.0-ja-source-batch-04-family-01-quality-batch-29`.
 
 
 ## U4.0 Japanese Lessons
@@ -170,3 +168,205 @@ The Japanese Lessons source package is `content/languages/ja/lessons/source-cont
 - This first batch is authoring content only. It is not loaded into the runtime and does not activate Japanese as a learning course.
 
 Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `node --test tests/japanese-lessons-source.test.mjs`.
+
+
+## U4.0 Japanese source — Translation Bus preparation
+
+- `scripts/translation/export-japanese-dictionary-sources.mjs` exports revision-pinned Japanese lexical words and Kanji character records into the existing U3.11 JSONL envelope. Word payloads retain the established headword/part-of-speech/definition/sense contract; character payloads carry character meanings and reading metadata. Guarded full export covers all 1,794 words and 82 characters (1,876 records).
+- The exporter requires an explicit stable-ID list. Full-catalogue export is blocked unless the internal diff-mode guard is set; unknown IDs, duplicate IDs, missing senses/examples and oversized payloads fail closed.
+- `scripts/translation/detect-changed-japanese-dictionary-sources.mjs` compares revision-pinned Japanese exports across two Git refs, emits changed source envelopes and withdrawal records, and rejects translatable payload changes without a source revision bump. It is a local diff detector only; the output is not enqueued automatically.
+- `.github/workflows/u4-0-japanese-source-diff.yml` runs that detector on Japanese source/exporter changes and uploads changed/removed JSONL artifacts only. It has read-only repository permission and no OIDC, Supabase credentials, enqueue step or publication path.
+- Validate a selected export without queue writes using `node scripts/translation/export-japanese-dictionary-sources.mjs --ids-file <ids.txt> --out <sources.jsonl>` followed by `node scripts/translation/enqueue-content.mjs <sources.jsonl> --dry-run`.
+- The offline review harness `scripts/translation/smoke-japanese-source.py` uses the pinned U3.11 local translator, LaBSE similarity gate, semantic reviewer and target-language fluency reviewer on ten actual Japanese source records for English, Simplified Chinese and Malaysian Standard Malay. It records generation/review throughput and acceptance/rejection, without Supabase, queue, publication or paid inference API access.
+- The representative model run is a separate CI opt-in and must be reported from its uploaded artifact. A deterministic test with fake models validates the harness wiring but is not translation-quality evidence.
+
+
+## Japanese source-quality remediation status (2026-12-24)
+
+- Batch 28 repairs 26 batch-03 body, health and medical vocabulary records with lexical Japanese definitions and contextual example sentences; example kana readings and romaji were refreshed, and source revisions incremented.
+- Exact committed audit baseline after batch 28: 1,794 unique lexical records; 451 generic/template definitions and 506 placeholder/template examples remain (957 field-level findings). The previous exact-head baseline was 1,009 findings, so this batch removes 52.
+- The strict audit remains a release blocker until all findings are resolved. The audit's deterministic pattern tests are not a substitute for linguistic review; continue expanding detection carefully and inspect ambiguous records individually.
+
+- Batch 29 repairs 28 planning, study, reading and school/technology tool entries with word-specific definitions and contextual examples. The exact audit baseline after this batch is 425 generic definitions and 478 placeholder examples remaining (903 total findings).
+
+
+### Quality remediation batch 30
+
+- Corrected 20 batch-03 entries across society, culture, education, employment, politics, law and public life.
+- Replaced generic definitions with word-specific Japanese explanations and memorisation-only examples with contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 405 generic definitions and 458 placeholder examples (863 findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-30`.
+
+
+### Quality remediation batch 31
+
+- Corrected 20 batch-04 food and drink entries, including beverages, grains, seasonings and common condiments.
+- Replaced category-level definitions and repetitive shop-order examples with specific Japanese meanings and contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 385 generic definitions and 438 placeholder examples (823 findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-31`.
+
+
+### Quality remediation batch 32
+
+- Corrected 20 batch-04 household storage, tableware and kitchen-tool entries.
+- Replaced generic category definitions and repeated room-existence examples with word-specific meanings and practical contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 365 generic definitions and 418 placeholder examples (783 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-32`.
+
+
+### Quality remediation batch 33
+
+- Corrected 20 batch-03 public-life, government, community and social-relationship entries.
+- Replaced broad category definitions and memorisation-only examples with specific Japanese meanings and contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 345 generic definitions and 398 placeholder examples (743 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-33`.
+
+
+### Quality remediation batch 34
+
+- Corrected 20 batch-03 communication, language-services, methods and public-policy entries.
+- Replaced generic definitions and memorisation-only examples with word-specific explanations and contextual Japanese sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 325 generic definitions and 378 placeholder examples (703 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-34`.
+
+
+### Quality remediation batch 35
+
+- Corrected 20 batch-04 conjunction and discourse-marker entries covering explanation, contrast, cause, result, addition and sequence.
+- Replaced broad category definitions and repetitive sentence templates with precise usage explanations and natural contextual examples.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 305 generic definitions and 358 placeholder examples (663 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-35`.
+
+- Follow-up wording review corrected the definitions for それで and それに; the audit baseline is now 305 generic definitions and 358 placeholder examples (663 findings).
+
+
+### Quality remediation batch 36
+
+- Corrected 20 batch-03 economics, production, finance, employment and organisational-management entries.
+- Replaced broad category definitions and memorisation-only examples with specific Japanese explanations and contextual usage.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 285 generic definitions and 338 placeholder examples (623 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-36`.
+
+
+### Quality remediation batch 37
+
+- Corrected 21 batch-03 entries covering support, protection, securing resources, probability, policy promotion, avoidance, continuity, compliance, implementation and organisational foundations.
+- Replaced generic category definitions and memorisation-only examples with specific Japanese explanations and contextual sentences.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 264 generic definitions and 317 placeholder examples (581 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-37`.
+
+
+### Quality remediation batch 38
+
+- Corrected 20 batch-04 entries covering hypothetical expressions, probability and certainty, discourse comparison, cords, adhesive tape and common hand tools.
+- Replaced generic category definitions and repeated sentence templates with precise Japanese usage notes and contextual examples.
+- Refreshed kana readings and romaji and incremented source revisions.
+- Strict-audit baseline after this batch: 244 generic definitions and 298 placeholder examples (542 field-level findings). The strict gate remains enabled.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-38`.
+
+
+### Quality remediation batch 39
+
+- Corrected 18 batch-04 food entries across sea vegetables, seasonal vegetables, beans, herbs and cooking ingredients with specific Japanese definitions and natural culinary examples.
+- Refreshed kana readings, romaji and source revisions. The audit fell from 542 to 506 field-level findings (226 generic definitions and 280 placeholder examples).
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-39`.
+
+
+### Quality remediation batch 40
+
+- Corrected 20 batch-03 abstract vocabulary entries covering reasons, purposes, causes, effects, possibility, necessity, importance, complexity, accuracy, detail, concepts, fundamentals and conditions.
+- Replaced generic definitions and memorisation-only examples with meaning-specific explanations and contextual sentences; refreshed kana readings, romaji and source revisions.
+- Expected audit baseline: 206 generic definitions and 260 placeholder examples (466 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-40`.
+
+
+### Quality metadata correction batch 41
+
+- Corrected the Hepburn romanization of the contextual example for `せいかく`: the small `っ` before `ち` is represented as `t` (`itchi`), not `c` (`icchi`). The example kana and Japanese definition remain unchanged; the source revision and catalogue version were advanced.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-41`.
+
+
+### Quality metadata correction batch 42
+
+- Corrected the full romanized example for `せいかく`, preserving the vowel before the small `っ` and using `t` before `ち`: `...seikakuniitchishimashita`.
+- Added an exact source-contract assertion to prevent this romanization regression. Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-42`.
+
+
+### Quality remediation batch 43
+
+- Expanded the audit to recognise the generic abstract-word template used across batch 03. This exposed 33 additional generic definitions that the previous audit did not count.
+- Corrected the remaining 13 records using that template, covering growth, development, progress, improvement, expansion/reduction, increase/decrease, limits, problem-solving, response, judgement and decisions.
+- Replaced the generic definitions and memorisation-only examples with word-specific Japanese explanations and contextual sentences; refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 246 generic definitions and 247 placeholder examples (493 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-43`.
+
+
+### Quality remediation batch 44
+
+- Corrected 35 batch-04 adjectives and descriptive words covering emotions, physical sensations, sound, cleanliness, safety, usefulness, personal qualities and behaviour.
+- Replaced category-level definitions and the repeated “this room is…” sentence template with precise meanings and natural contextual examples.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 211 generic definitions and 212 placeholder examples (423 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-44`.
+
+
+### Quality remediation batch 45
+
+- Corrected 42 batch-04 conversational expressions, including greetings, thanks, apologies, meal expressions, farewells, requests, agreement, hesitation and surprise.
+- Replaced the generic interjection-category definition and repeated “said the word in conversation” example with usage-specific Japanese explanations and natural dialogue contexts.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 169 generic definitions and 170 placeholder examples (339 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-45`.
+
+
+### Quality remediation batch 46
+
+- Corrected 44 batch-04 mimetic and descriptive expressions covering dampness, fear, movement, pace, disorder, quantity, taste, rainfall, wind and sudden changes.
+- Replaced the generic onomatopoeia-category definition and the repeated rain sentence with specific explanations and examples that demonstrate each expression's actual usage.
+- Refreshed kana readings, Hepburn romaji and source revisions.
+- Expected expanded-audit baseline: 125 generic definitions and 126 placeholder examples (251 field-level findings), pending exact-head CI confirmation.
+- Catalogue version: `u4.0-ja-source-batch-04-family-01-quality-batch-46`.
+
+
+### Quality remediation batch 47
+- Replaced 52 repeated/template example sentences across batch 03 and batch 04 with contextual, word-specific Japanese examples. Kana readings and romaji were refreshed; each modified word revision was incremented.
+- Current deterministic CI audit baseline after batch 47: 125 generic definitions and 74 placeholder examples remain (199 findings). Strict audit remains a release blocker until corrected.
+
+
+### Quality remediation batch 48
+- Replaced 49 generic category definitions with word-specific Japanese lexical explanations across batch 03 and batch 04. The existing example sentences were retained and independently contextualised in batch 47.
+- Current deterministic CI audit baseline after batch 48: 76 generic definitions and 74 placeholder examples remain (150 field-level findings). The strict audit remains a release blocker until all remaining findings are corrected.
+
+- Batch 48 also triggers a fresh CPU-only Japanese source review sample (10 actual source records per target language) via the pinned local models; the result must be inspected before claiming reviewer accuracy or throughput.
+
+
+### Quality remediation batches 49–50
+- Repaired 25 adverb/verb entries with specific Japanese definitions and contextual examples, then corrected every corresponding kana reading and romaji field. Each source revision was incremented.
+- Current deterministic CI audit baseline after batch 50: 51 generic definitions and 49 placeholder examples remain (100 field-level findings). All remaining findings are confined to batch 04. The strict audit remains a release blocker until corrected.
+
+
+### Quality remediation batch 51
+- Replaced the remaining 51 generic definitions in batch 04 (objects and verbs) with word-specific Japanese explanations. All 1,794 headwords remain unique; no target-language translation fields were modified.
+- Current deterministic CI audit baseline after batch 51: 0 generic definitions and 49 placeholder examples remain (49 field-level findings). Remaining findings are example-sentence templates only.
+
+
+### Quality remediation batches 52–53
+- Replaced the remaining 49 generic verb examples with word-specific Japanese sentences covering transport, movement, transfers, communication, transactions, collaboration, and interpersonal actions. Kana readings and romaji were refreshed, and source revisions incremented.
+- Verified by strict GitHub Actions audit run 51538089958 on commit 15f095c5dcba54c55ed2505fd925b55e9a5fe39d: 0 generic definitions, 0 placeholder examples and 0 total findings across all 1,794 records. The duplicate-content regression also passed, confirming 1,794 unique definitions and 1,794 unique example sentences.
+
+### Additional duplicate-content check
+- A full-catalogue scan found 1,794/1,794 unique Japanese definitions and 1,794/1,794 unique example sentences. Added a regression test to prevent verbatim copy/paste duplication across headwords.
+
+
+### Japanese Lessons source-quality remediation batch 11
+- Corrected one duplicated N5 example and two duplicated N2/N1 practice questions with lesson-specific contexts; incremented the three affected lesson revisions.
+- Added a regression test requiring all 228 example phrases and all 228 practice questions to be unique across the 76 lessons.
+- Updated the Lessons package content version to `u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11`. Japanese Lessons remain source-only, in-progress and not runtime-enabled.

@@ -22,6 +22,10 @@ const oidcEnqueue = fs.readFileSync("scripts/translation/enqueue-via-oidc.mjs","
 const oidcEnqueueTest = fs.readFileSync("scripts/translation/test-enqueue-via-oidc.mjs","utf8");
 const courseScanner = fs.readFileSync("scripts/translation/scan-course-sources.mjs","utf8");
 const exporter = fs.readFileSync("scripts/translation/export-dictionary-sources.mjs","utf8");
+const japaneseDictionaryExporter = fs.readFileSync("scripts/translation/export-japanese-dictionary-sources.mjs","utf8");
+const japaneseDictionaryExporterTest = fs.readFileSync("scripts/translation/test-japanese-dictionary-exporter.mjs","utf8");
+const japaneseDictionaryDiff = fs.readFileSync("scripts/translation/detect-changed-japanese-dictionary-sources.mjs","utf8");
+const japaneseDictionaryDiffTest = fs.readFileSync("scripts/translation/test-japanese-dictionary-diff.mjs","utf8");
 const dailySourceExporter = fs.readFileSync("scripts/translation/export-daily-learning-sources.mjs","utf8");
 const flashcardSourceExporter = fs.readFileSync("scripts/translation/export-flashcard-sources.mjs","utf8");
 const exporterTest = fs.readFileSync("scripts/translation/test-dictionary-exporter.mjs","utf8");
@@ -170,6 +174,10 @@ assert.ok(courseScanner.includes("completeCourseScan") && courseScanner.includes
 assert.ok(adapter.includes("SUPABASE_SERVICE_ROLE_KEY") && adapter.includes("u311_enqueue_translation_jobs"), "enqueue adapter must use restricted server RPC");
 assert.ok(adapter.includes("--dry-run") && adapter.includes("jsonl"), "adapter must support JSONL validation and dry-run");
 assert.ok(exporter.includes("ids-file") && exporter.includes("wantedIds") && exporter.includes("SWIFT_TRANSLATION_DIFF_MODE"), "Dictionary exporter must require targeted stable IDs");
+assert.ok(japaneseDictionaryExporter.includes('sourceLanguage:"ja"') && japaneseDictionaryExporter.includes('sourceRevision:String(word.revision)') && japaneseDictionaryExporter.includes('u4.0-ja-dictionary-1'), "Japanese Dictionary export must preserve source language, source revision and U4.0 prompt version");
+assert.ok(japaneseDictionaryExporterTest.includes('enqueue-content.mjs') && japaneseDictionaryExporterTest.includes('--dry-run') && japaneseDictionaryExporterTest.includes('unknown IDs must fail closed'), "Japanese source exporter must be covered by dry-run and fail-closed contracts");
+assert.ok(japaneseDictionaryDiff.includes("compareSourceRecords") && japaneseDictionaryDiff.includes('"ja"') && japaneseDictionaryDiff.includes("export-japanese-dictionary-sources.mjs"), "Japanese source diff must compare revision-pinned exports across Git refs");
+assert.ok(japaneseDictionaryDiffTest.includes("without a revision bump") && japaneseDictionaryDiffTest.includes("same-ref no-op"), "Japanese source diff tests must enforce revision bumps and no-op scans");
 assert.ok(exporter.includes("js/core/content-loader.js") && exporter.includes("vm.Script"), "Dictionary exporter must follow runtime asset allow-list in isolated VM");
 assert.ok(exporter.includes("dictionary_entry") && exporter.includes("canonicalDefinition"), "Dictionary exporter must preserve source-language entry and sense structure");
 assert.ok(exporter.includes('"description","details"') && exporter.includes("localizedText(sense.description)") && exporter.includes("localizedText(sense.details)"), "Dictionary exporter must include entry- and sense-level descriptions/details");

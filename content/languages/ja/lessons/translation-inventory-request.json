@@ -1,5 +1,5 @@
 {
-  "request": "u4.0-japanese-lessons-translation-inventory-20261221-r8",
+  "request": "u4.0-japanese-lessons-revision-reconciliation-20261226",
   "sourceLanguage": "ja",
   "targetLanguages": [
     "en",
@@ -16,9 +16,9 @@
     "practice-questions",
     "answer-explanations"
   ],
-  "requestedAt": "2026-12-21T07:41:00Z",
-  "purpose": "One-time Japanese source-course inventory to register all 76 U4.0 Lessons for English, Chinese and Malay translation. The course scanner also rechecks existing Japanese Dictionary sources; already queued or published records are deduplicated by source identity and revision. Translation publication requires Translation Bus QA and reviewer approval.",
+  "requestedAt": "2026-12-26T03:55:00Z",
+  "purpose": "Reconcile the complete current 76-lesson Japanese source package for English, Chinese and Malay. The scanner also reconciles Dictionary sources; existing published catalogue history remains intact and new publication requires Translation Bus QA.",
   "staticSourcesAlreadyEnqueued": false,
-  "requestRevision": 8,
+  "requestRevision": 9,
   "expectedLessonRecords": 76
 }

@@ -1,0 +1,33 @@
+name: U4.0 Japanese source quality audit
+on:
+  pull_request:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - 'content/languages/ja/dictionary/source-content.json'
+      - 'scripts/japanese/audit-japanese-source-quality.mjs'
+      - 'tests/u4-0-japanese-source-quality-audit.test.mjs'
+  push:
+    branches:
+      - u4.0-translation-throughput-recovery
+    paths:
+      - 'content/languages/ja/dictionary/source-content.json'
+      - 'scripts/japanese/audit-japanese-source-quality.mjs'
+      - 'tests/u4-0-japanese-source-quality-audit.test.mjs'
+      - '.github/workflows/u4-0-japanese-source-quality-audit.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit Japanese source content
+        run: node scripts/japanese/audit-japanese-source-quality.mjs --strict
+      - name: Run source-quality audit tests
+        if: always()
+        run: node --test tests/u4-0-japanese-source-quality-audit.test.mjs
+      - name: Run Japanese Dictionary source-contract regression tests
+        if: always()
+        run: node --test tests/u4-0-japanese-source-content-validator.test.mjs

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - u4.0-japanese-expansion
+      - u4.0-translation-throughput-recovery
     paths:
       - "content/languages/ja/lessons/**"
       - "content/languages/ja/manifest.json"

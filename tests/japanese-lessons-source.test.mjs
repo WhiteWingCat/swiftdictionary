@@ -16,6 +16,15 @@ test("Japanese lesson package has valid source-only records",()=>{
  assert.equal(result.bandCounts.N2,20);
  assert.equal(result.bandCounts.N1,10);
 });
+test("Japanese lesson examples and practice questions are unique across lessons",()=>{
+ const examples=pkg.lessons.flatMap(lesson=>lesson.examples.map(example=>example.phrase));
+ const questions=pkg.lessons.flatMap(lesson=>lesson.practices.map(practice=>practice.question));
+ assert.equal(examples.length,228);
+ assert.equal(questions.length,228);
+ assert.equal(new Set(examples).size,examples.length);
+ assert.equal(new Set(questions).size,questions.length);
+});
+
 test("validator rejects an invalid practice answer index",()=>{
  const copy=structuredClone(pkg);
  copy.lessons[0].practices[0].answerIndex=99;

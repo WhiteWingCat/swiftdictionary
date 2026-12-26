@@ -77,7 +77,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -159,7 +159,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -242,7 +242,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -325,7 +325,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -407,7 +407,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -490,7 +490,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -572,7 +572,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -654,7 +654,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -737,7 +737,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -820,7 +820,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -903,7 +903,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -985,7 +985,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1068,7 +1068,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1151,7 +1151,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1234,7 +1234,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1317,7 +1317,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1400,7 +1400,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1420,10 +1420,10 @@ window.SWIFT_JAPANESE_LESSONS = {
       ],
       "examples": [
         {
-          "phrase": "週末に映画を見たいです。",
-          "reading": "しゅうまつにえいがをみたいです。",
-          "pronunciation": "shuumatsu ni eiga o mitai desu.",
-          "usageNote": "希望する活動を伝える。"
+          "phrase": "新しい本を読みたいです。",
+          "reading": "あたらしいほんをよみたいです。",
+          "pronunciation": "atarashii hon o yomitai desu.",
+          "usageNote": "読みたい本や希望する活動を伝える。"
         },
         {
           "phrase": "新しい自転車を買いたいです。",
@@ -1479,10 +1479,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N5"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1564,7 +1564,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1646,7 +1646,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1729,7 +1729,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1812,7 +1812,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1896,7 +1896,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1978,7 +1978,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2060,7 +2060,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2143,7 +2143,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2226,7 +2226,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2309,7 +2309,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2392,7 +2392,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2475,7 +2475,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2560,7 +2560,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2643,7 +2643,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2725,7 +2725,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2808,7 +2808,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2890,7 +2890,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2972,7 +2972,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3054,7 +3054,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3137,7 +3137,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3219,7 +3219,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3302,7 +3302,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3384,7 +3384,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3466,7 +3466,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3548,7 +3548,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3631,7 +3631,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3714,7 +3714,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3797,7 +3797,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3881,7 +3881,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3925,13 +3925,13 @@ window.SWIFT_JAPANESE_LESSONS = {
       ],
       "practices": [
         {
-          "q": "「する」の正しい形はどれですか。",
+          "q": "「彼の努力を見て、応援せずにはいられません。」の気持ちはどれですか。",
           "options": [
-            "しずにはいられない",
-            "せずにはいられない",
-            "さずにはいられない"
+            "応援したい気持ちを抑えられない",
+            "応援する必要がない",
+            "応援することを禁止されている"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "q": "感動して泣いてしまう気持ちを表すのはどれですか。",
@@ -3960,10 +3960,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N1"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4045,7 +4045,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4127,7 +4127,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4209,7 +4209,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4291,7 +4291,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4373,7 +4373,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4455,7 +4455,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4537,7 +4537,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4619,7 +4619,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4701,7 +4701,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4783,7 +4783,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4865,7 +4865,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4947,7 +4947,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5029,7 +5029,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5111,7 +5111,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5193,7 +5193,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5275,7 +5275,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5357,7 +5357,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5439,7 +5439,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5521,7 +5521,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5603,7 +5603,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5685,7 +5685,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5738,11 +5738,11 @@ window.SWIFT_JAPANESE_LESSONS = {
           "answer": 0
         },
         {
-          "q": "な形容詞「便利」と自然につながる形はどれですか。",
+          "q": "「彼は遅刻したばかりか、連絡もしませんでした。」で追加されている内容はどれですか。",
           "options": [
-            "便利ばかりか",
-            "便利なばかりか",
-            "便利だばかりか"
+            "遅刻したこと",
+            "連絡もしなかったこと",
+            "予定を変更したこと"
           ],
           "answer": 1
         },
@@ -5764,10 +5764,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N2"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5849,7 +5849,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5931,7 +5931,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6013,7 +6013,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6095,7 +6095,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6177,7 +6177,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6259,7 +6259,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6270,7 +6270,7 @@ window.SWIFT_JAPANESE_LESSONS = {
 };
 window.SWIFT_JAPANESE_LESSONS_META = {
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
   "lessonCount": 76,
   "jlptCounts": {
     "N5": 15,

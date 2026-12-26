@@ -8,11 +8,12 @@ const clone=()=>structuredClone(source);
 
 test("U4.0 Japanese source catalogue validates without target-language translations",()=>{
   const result=validateJapaneseSourceContent(source);
-  assert.deepEqual(result,{valid:true,charactersChecked:77,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
+  assert.deepEqual(result,{valid:true,charactersChecked:82,wordsChecked:1794,lexicalHeadwordsChecked:1794,minimumHeadwords:0,errors:[]});
   assert.equal(source.releaseStatus,"in-progress");
-  assert.equal(source.contentVersion,"u4.0-ja-source-batch-04-family-01");
+  assert.equal(source.contentVersion,"u4.0-ja-source-batch-04-family-01-quality-batch-53");
   assert.ok(source.words.some(item=>item.id==="ja.word.getsuyoubi"&&item.reading==="げつようび"));
   assert.ok(source.words.some(item=>item.id==="ja.word.kazoku"&&item.characterComponents.includes("ja.kanji.ie")));
+  assert.equal(source.words.find(item=>item.id==="ja.word.seikaku").senses[0].examples[0].romaji,"kensanokekkahakirokutoseikakuniitchishimashita");
   assert.equal(source.characters.find(item=>item.character==="学").readings.length,3);
   assert.ok(source.characters.find(item=>item.character==="学").readings.some(item=>item.kana==="がっ"&&item.contextWordId==="ja.word.gakkou"));
 });

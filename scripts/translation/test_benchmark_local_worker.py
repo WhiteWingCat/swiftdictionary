@@ -42,7 +42,7 @@ class BenchmarkContractTests(unittest.TestCase):
   self.assertIn("timeout-minutes: 35",workflow)
  def test_pinned_model_cache_is_configured_for_cpu_jobs(self):
   workflow=(ROOT/".github/workflows/u3-11-local-translation-model.yml").read_text(encoding="utf-8")
-  self.assertEqual(workflow.count("uses: actions/cache@v4"),2)
+  self.assertEqual(workflow.count("uses: actions/cache@v4"),3)
   self.assertIn("path: ~/.cache/huggingface/hub",workflow)
   worker_source=(ROOT/"scripts/translation/local-worker.py").read_text(encoding="utf-8")
   self.assertIn("def download_pinned_snapshot",worker_source)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
   "releaseStatus": "in-progress",
   "curriculum": {
     "organization": "JLPT-aligned everyday Japanese",
@@ -3603,14 +3603,14 @@
           "explanation": "「ばかりか」は前の内容にさらに情報を加えます。"
         },
         {
-          "question": "な形容詞「便利」と自然につながる形はどれですか。",
+          "question": "「彼は遅刻したばかりか、連絡もしませんでした。」で追加されている内容はどれですか。",
           "options": [
-            "便利ばかりか",
-            "便利なばかりか",
-            "便利だばかりか"
+            "遅刻したこと",
+            "連絡もしなかったこと",
+            "予定を変更したこと"
           ],
           "answerIndex": 1,
-          "explanation": "な形容詞は「なばかりか」と接続します。"
+          "explanation": "「ばかりか」は前の内容に加えて、さらに別の事実を示します。"
         },
         {
           "question": "「ばかりか」の意味に近いものはどれですか。",
@@ -3623,7 +3623,7 @@
           "explanation": "追加・強調を表します。"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "category_id": "daily-life"
     },
     {
@@ -4961,14 +4961,14 @@
       ],
       "practices": [
         {
-          "question": "「する」の正しい形はどれですか。",
+          "question": "「彼の努力を見て、応援せずにはいられません。」の気持ちはどれですか。",
           "options": [
-            "しずにはいられない",
-            "せずにはいられない",
-            "さずにはいられない"
+            "応援したい気持ちを抑えられない",
+            "応援する必要がない",
+            "応援することを禁止されている"
           ],
-          "answerIndex": 1,
-          "explanation": "「する」は「せずにはいられない」です。"
+          "answerIndex": 0,
+          "explanation": "「ずにはいられない」は、感情や状況から行動を抑えられないことを表します。"
         },
         {
           "question": "感動して泣いてしまう気持ちを表すのはどれですか。",
@@ -4991,7 +4991,7 @@
           "explanation": "気持ちや状況から行動を抑えられないことを表します。"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "category_id": "daily-life"
     },
     {
@@ -5241,10 +5241,10 @@
       ],
       "examples": [
         {
-          "phrase": "週末に映画を見たいです。",
-          "reading": "しゅうまつにえいがをみたいです。",
-          "romaji": "shuumatsu ni eiga o mitai desu.",
-          "usageNote": "希望する活動を伝える。"
+          "phrase": "新しい本を読みたいです。",
+          "reading": "あたらしいほんをよみたいです。",
+          "romaji": "atarashii hon o yomitai desu.",
+          "usageNote": "読みたい本や希望する活動を伝える。"
         },
         {
           "phrase": "新しい自転車を買いたいです。",
@@ -5295,7 +5295,7 @@
           "explanation": "「たいです」は話し手がしたいことを表します。"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "category_id": "daily-life"
     },
     {
