@@ -19,6 +19,10 @@ BEGIN
     RAISE EXCEPTION 'Dictionary-only claim function does not restrict content_type';
   END IF;
 
+  IF position('j.source_language = ''ja''' IN v_definition) = 0 THEN
+    RAISE EXCEPTION 'Dictionary recovery claim function is not restricted to Japanese sources';
+  END IF;
+
   IF NOT has_function_privilege(
     'service_role',
     'public.u311_claim_dictionary_translation_jobs(text,integer,integer)',
