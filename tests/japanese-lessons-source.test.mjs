@@ -22,6 +22,17 @@ test("validator rejects an invalid practice answer index",()=>{
  copy.lessons[0].practices[0].answerIndex=99;
  assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("answerIndex")));
 });
+test("validator rejects duplicate practice choices",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].practices[0].options[1]=copy.lessons[0].practices[0].options[0];
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("duplicate choices")));
+});
+test("validator requires at least three practice choices",()=>{
+ const copy=structuredClone(pkg);
+ copy.lessons[0].practices[0].options=copy.lessons[0].practices[0].options.slice(0,2);
+ copy.lessons[0].practices[0].answerIndex=0;
+ assert.ok(validateJapaneseLessons(copy).errors.some(x=>x.includes("at least three choices")));
+});
 test("validator rejects embedded reviewer translations",()=>{
  const copy=structuredClone(pkg);
  copy.lessons[0].translation={en:"translation"};
