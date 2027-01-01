@@ -77,7 +77,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -159,7 +159,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -242,7 +242,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -325,7 +325,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -407,7 +407,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -490,7 +490,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -572,7 +572,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -654,7 +654,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -737,7 +737,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -820,7 +820,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -903,7 +903,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -985,7 +985,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1068,7 +1068,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1151,7 +1151,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1234,7 +1234,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1317,7 +1317,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1400,7 +1400,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1420,10 +1420,10 @@ window.SWIFT_JAPANESE_LESSONS = {
       ],
       "examples": [
         {
-          "phrase": "週末に映画を見たいです。",
-          "reading": "しゅうまつにえいがをみたいです。",
-          "pronunciation": "shuumatsu ni eiga o mitai desu.",
-          "usageNote": "希望する活動を伝える。"
+          "phrase": "新しい本を読みたいです。",
+          "reading": "あたらしいほんをよみたいです。",
+          "pronunciation": "atarashii hon o yomitai desu.",
+          "usageNote": "読みたい本や希望する活動を伝える。"
         },
         {
           "phrase": "新しい自転車を買いたいです。",
@@ -1479,10 +1479,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N5"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1564,7 +1564,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1646,7 +1646,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1729,7 +1729,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1812,7 +1812,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1896,7 +1896,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -1978,7 +1978,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2060,7 +2060,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2143,7 +2143,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2152,65 +2152,66 @@ window.SWIFT_JAPANESE_LESSONS = {
     },
     {
       "id": "ja.lesson.n5.plans",
-      "topic": "予定と希望",
-      "title": "したいことや予定を伝える",
-      "summary": "「たいです」と「ませんか」で希望や誘いを表します。",
-      "explanation": "自分の希望を伝えるときは、動詞のます形から「ます」を取り、「たいです」を付けます。「食べます」は「食べたいです」、「行きます」は「行きたいです」になります。相手を誘うときは「一緒に行きませんか」のように否定疑問の形を使うと、丁寧で自然な誘いになります。予定を尋ねるときは「いつ行きますか」のように疑問詞を使います。",
+      "topic": "予定と計画",
+      "title": "「つもりです」と「予定です」で計画を伝える",
+      "summary": "自分の意図と、すでに決まっている日程を区別して伝えます。",
+      "explanation": "自分の意図や決意を伝えるときは、動詞の辞書形に「つもりです」を付けます。「来年、日本へ留学するつもりです」のように使います。すでに決まっている日程や計画は「予定です」で表します。「会議は午後三時の予定です」のように、行事や予定されている行動を説明できます。相手を誘うときは「一緒に行きませんか」のように否定疑問の形を使うと、丁寧で自然な誘いになります。",
       "points": [
-        "希望：動詞のます形の語幹＋たいです。",
+        "意図・決意：動詞の辞書形＋つもりです。",
+        "決まっている日程：名詞＋の予定です、または動詞の辞書形＋予定です。",
         "誘い：「一緒に～ませんか」と言います。",
-        "予定を尋ねるときは「いつ」「どこで」などを使います。",
-        "「たいです」は主に話し手自身の希望を表します。"
+        "「つもりです」は本人の意図、「予定です」は決まっている計画や日程に焦点があります。"
       ],
       "examples": [
         {
-          "phrase": "週末に映画を見たいです。",
-          "reading": "しゅうまつにえいがをみたいです。",
-          "pronunciation": "shuumatsu ni eiga o mitai desu.",
-          "usageNote": "自分の希望を伝える。"
+          "phrase": "来年、日本へ留学するつもりです。",
+          "reading": "らいねん、にほんへりゅうがくするつもりです。",
+          "pronunciation": "rainen, Nihon e ryuugaku suru tsumori desu.",
+          "usageNote": "自分の意図や決意を伝える。"
         },
         {
-          "phrase": "一緒に昼ごはんを食べませんか。",
-          "reading": "いっしょにひるごはんをたべませんか。",
-          "pronunciation": "issho ni hirugohan o tabemasen ka.",
-          "usageNote": "相手を丁寧に誘う表現。"
+          "phrase": "会議は来週の火曜日に行う予定です。",
+          "reading": "かいぎはらいしゅうのかようびにおこなうよていです。",
+          "pronunciation": "kaigi wa raishuu no kayoubi ni okonau yotei desu.",
+          "usageNote": "決まっている日程を伝える。"
         },
         {
-          "phrase": "いつ京都へ行きますか。",
-          "reading": "いつきょうとへいきますか。",
-          "pronunciation": "itsu Kyouto e ikimasu ka.",
-          "usageNote": "予定の時期を尋ねる。"
+          "phrase": "旅行の前に、ホテルを予約するつもりです。",
+          "reading": "りょこうのまえに、ホテルをよやくするつもりです。",
+          "pronunciation": "ryokou no mae ni, hoteru o yoyaku suru tsumori desu.",
+          "usageNote": "これから行うつもりの行動を伝える。"
         }
       ],
       "mistakes": [
-        "「食べたいです」は自分の希望に使う基本形です。",
+        "「つもりです」は本人の意図や決意を表し、確定した日程を伝える「予定です」と同じではありません。",
+        "「つもりです」の前は、基本的に動詞の辞書形です。",
         "「ませんか」は否定の意味だけでなく、丁寧な誘いにも使われます。"
       ],
       "practices": [
         {
-          "q": "「行きます」の希望形はどれですか。",
+          "q": "自分の意志として「来月から運動する」と伝える形はどれですか。",
           "options": [
-            "行きたいです",
-            "行きてです",
-            "行きますたいです"
+            "来月から運動するつもりです。",
+            "来月から運動する予定でした。",
+            "来月から運動したところです。"
           ],
           "answer": 0
         },
         {
-          "q": "相手を丁寧に誘う表現はどれですか。",
+          "q": "すでに決まっている試験の日程を伝える文はどれですか。",
           "options": [
-            "一緒に行きませんか。",
-            "一緒に行きませんでした。",
-            "一緒に行ってはいけません。"
+            "試験は金曜日のつもりです。",
+            "試験は金曜日の予定です。",
+            "試験は金曜日のところです。"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
-          "q": "予定の時期を尋ねる疑問詞はどれですか。",
+          "q": "「つもりです」と「予定です」の説明として正しいものはどれですか。",
           "options": [
-            "だれ",
-            "いつ",
-            "どれ"
+            "どちらも必ず過去を表す。",
+            "つもりは意図、予定は決まっている計画に重点がある。",
+            "予定は依頼だけに使う。"
           ],
           "answer": 1
         }
@@ -2223,10 +2224,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N5"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2309,7 +2310,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2321,11 +2322,11 @@ window.SWIFT_JAPANESE_LESSONS = {
       "topic": "自己紹介",
       "title": "自分の名前や出身を伝える",
       "summary": "名前、出身、所属を「です」と基本的な助詞で紹介します。",
-      "explanation": "自己紹介では「わたしは～です」という形を使います。「は」は話題を示す助詞で、書くときは「は」、助詞として読むときは「わ」と発音します。名前の後に「です」を置くと丁寧な文になります。出身を伝えるときは「～から来ました」、所属を伝えるときは「～の学生です」のように言えます。初対面では、最後に「よろしくお願いします」を添えると自然です。",
+      "explanation": "自己紹介では「わたしは～です」という形を使います。「は」は話題を示す助詞で、書くときは「は」、助詞として読むときは「わ」と発音します。名前を伝えるときは「わたしは田中です」のように「わたしは＋名前＋です」と言います。「～出身です」は出身地を直接示し、「～から来ました」は来た場所や出発地を伝える表現です。初対面では、最後に「よろしくお願いします」を添えると自然です。",
       "points": [
-        "「わたしは名前です」は名前を伝える基本の形です。",
+        "「わたしは田中です」のように、「わたしは＋名前＋です」の形で名前を伝えます。",
         "助詞「は」は話題を示し、「わ」と読みます。",
-        "「～から来ました」は出身地や来た場所を伝えます。",
+        "「マレーシア出身です」は出身地を直接伝えます。「マレーシアから来ました」は来た場所を伝える表現です。",
         "「よろしくお願いします」は初対面のあいさつとして使います。"
       ],
       "examples": [
@@ -2336,16 +2337,16 @@ window.SWIFT_JAPANESE_LESSONS = {
           "usageNote": "名前を伝える基本の自己紹介。"
         },
         {
-          "phrase": "マレーシアから来ました。",
-          "reading": "マレーシアからきました。",
-          "pronunciation": "Mareeshia kara kimashita.",
-          "usageNote": "出身地を伝える表現。"
+          "phrase": "マレーシア出身です。",
+          "reading": "マレーシアしゅっしんです。",
+          "pronunciation": "Mareeshia shusshin desu.",
+          "usageNote": "出身地を直接伝える自然な自己紹介。"
         },
         {
-          "phrase": "大学の学生です。よろしくお願いします。",
-          "reading": "だいがくのがくせいです。よろしくおねがいします。",
-          "pronunciation": "daigaku no gakusei desu. yoroshiku onegaishimasu.",
-          "usageNote": "所属と初対面のあいさつ。"
+          "phrase": "大学生です。よろしくお願いします。",
+          "reading": "だいがくせいです。よろしくおねがいします。",
+          "pronunciation": "daigakusei desu. yoroshiku onegaishimasu.",
+          "usageNote": "所属・身分と初対面のあいさつ。"
         }
       ],
       "mistakes": [
@@ -2389,10 +2390,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N5"
       },
       "category_id": "people",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2475,7 +2476,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2489,12 +2490,13 @@ window.SWIFT_JAPANESE_LESSONS = {
       "topic": "使役",
       "title": "人に何かをしてもらう・させる",
       "summary": "使役形で、誰かに行動をさせる状況を説明します。",
-      "explanation": "使役形は、ある人が別の人に行動をさせることを表します。五段動詞は語尾をあ段に変えて「せる」、一段動詞は「させる」を付けます。「子どもに野菜を食べさせます」のように、行動する人に「に」を使うことがあります。文脈によって、許可・指示・強制の意味合いが変わります。",
+      "explanation": "使役形は、ある人が別の人に行動をさせたり、行動することを許したりする意味を表します。五段動詞は最後の音を「あ段」に変えて「せる」を付けます（読む→読ませる）。一段動詞は「る」を取って「させる」を付けます（食べる→食べさせる）。「する」は「させる」、「来る」は「来させる」です。使役文で行動する人は、他動詞では「に」、自動詞では「を」で示されることが多いですが、動詞や文脈によって形が変わります。許可・指示・強制のどの意味かは文脈で判断します。",
       "points": [
-        "読む → 読ませる。",
-        "食べる → 食べさせる。",
-        "する → させる。",
-        "来る → 来させる。"
+        "読む → 読ませる（五段動詞）。",
+        "食べる → 食べさせる（一段動詞）。",
+        "する → させる、来る → 来させる（不規則動詞）。",
+        "他動詞では「子どもに本を読ませる」のように行動する人を「に」で示すことが多いです。",
+        "自動詞では「子どもを外で遊ばせる」のように「を」を使うことが多いです。"
       ],
       "examples": [
         {
@@ -2518,7 +2520,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       ],
       "mistakes": [
         "使役形と受け身形を混同しないようにします。",
-        "使役文の助詞は動詞の種類や文型によって「に」「を」などが変わります。"
+        "使役文の助詞は、他動詞・自動詞や文型によって「に」「を」などが変わります。"
       ],
       "practices": [
         {
@@ -2557,10 +2559,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N3"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2643,7 +2645,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2725,7 +2727,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2808,7 +2810,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2890,7 +2892,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -2972,7 +2974,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3054,7 +3056,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3066,12 +3068,13 @@ window.SWIFT_JAPANESE_LESSONS = {
       "topic": "尊敬語・謙譲語",
       "title": "相手を立てて丁寧に話す",
       "summary": "尊敬語と謙譲語の基本的な役割と形を学びます。",
-      "explanation": "敬語は相手や話題の人物との関係に合わせて使います。尊敬語は相手や話題の人物の行動を高めて表します。謙譲語は自分や自分側の行動を低く表し、相手への敬意を示します。「いらっしゃる」は尊敬語、「伺う」は謙譲語です。丁寧語の「です・ます」と役割を区別しましょう。",
+      "explanation": "敬語は相手や話題の人物との関係に合わせて使います。尊敬語は相手や話題の人物の行動を高めて表します。謙譲語は自分側の行動を低めて相手への敬意を示します。特に謙譲語Iは、相手に向かう自分側の行動を低める表現です。「いらっしゃる」は尊敬語、「伺う」は訪問する・尋ねるなどの行動に使う謙譲語Iです。丁寧語の「です・ます」と役割を区別しましょう。",
       "points": [
-        "尊敬語：相手の行動を高める。",
-        "謙譲語：自分側の行動を低く表す。",
+        "尊敬語：相手や話題の人物の行動を高める。",
+        "謙譲語：自分側の行動を低めて相手への敬意を示す。",
         "行く・来る・いる → いらっしゃる（尊敬語）。",
-        "行く・聞く → 伺う（謙譲語）。"
+        "訪問する・尋ねる → 伺う（謙譲語I）。",
+        "丁寧語の「です・ます」は、尊敬語・謙譲語とは役割が異なります。"
       ],
       "examples": [
         {
@@ -3134,10 +3137,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N3"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3219,7 +3222,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3302,7 +3305,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3384,7 +3387,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3466,7 +3469,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3548,7 +3551,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3557,9 +3560,9 @@ window.SWIFT_JAPANESE_LESSONS = {
     },
     {
       "id": "ja.lesson.n3.purpose-result",
-      "topic": "結果・目的",
+      "topic": "原因・結果",
       "title": "「おかげで」「せいで」で原因と結果を表す",
-      "summary": "良い結果と悪い結果の原因を評価とともに説明します。",
+      "summary": "良い結果と悪い結果の原因を、話し手の評価とともに説明します。",
       "explanation": "「おかげで」は人や物事の助けによって良い結果になったことを表します。「せいで」は原因のために望ましくない結果になったという評価を含みます。どちらも名詞や普通形に接続します。原因そのものだけでなく、話し手が結果をどう評価しているかを伝える表現です。",
       "points": [
         "先生のおかげで、合格できました。",
@@ -3628,10 +3631,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N3"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3714,7 +3717,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3797,7 +3800,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3881,7 +3884,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -3925,13 +3928,13 @@ window.SWIFT_JAPANESE_LESSONS = {
       ],
       "practices": [
         {
-          "q": "「する」の正しい形はどれですか。",
+          "q": "「彼の努力を見て、応援せずにはいられません。」の気持ちはどれですか。",
           "options": [
-            "しずにはいられない",
-            "せずにはいられない",
-            "さずにはいられない"
+            "応援したい気持ちを抑えられない",
+            "応援する必要がない",
+            "応援することを禁止されている"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "q": "感動して泣いてしまう気持ちを表すのはどれですか。",
@@ -3960,10 +3963,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N1"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4045,7 +4048,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4127,7 +4130,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4209,7 +4212,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4219,13 +4222,14 @@ window.SWIFT_JAPANESE_LESSONS = {
     {
       "id": "ja.lesson.n1.inevitable-reaction",
       "topic": "強い反応・影響",
-      "title": "「ずにはおかない」で必ず起こる反応を表す",
-      "summary": "ある行動や出来事が、強い反応や結果を必ず引き起こすことを説明します。",
-      "explanation": "「ずにはおかない」は、ある行動や出来事が、必ず何らかの反応・結果を引き起こすことを表します。人の感情や社会的な影響などについて、強い確信を持って述べるときに使います。「する」は「せずにはおかない」となります。やや硬い表現で、書き言葉や評論などに見られます。",
+      "title": "「ずにはおかない」で強い反応や結果を表す",
+      "summary": "ある行動や出来事が、強い反応や結果を引き起こすことを述べます。",
+      "explanation": "「ずにはおかない」は、ある行動や出来事が、必ず何らかの反応や結果を引き起こすという強い見込み・確信を表します。人の感情や社会的な影響などについて、書き言葉や評論などで使われるやや硬い表現です。「する」は「せずにはおかない」となります。自分自身が行動を抑えられない「ずにはいられない」とは、主語と意味が異なります。",
       "points": [
         "この作品は見る人を感動させずにはおきません。",
         "その発言は議論を引き起こさずにはおきません。",
-        "彼の行動は周囲に影響を与えずにはおきません。"
+        "彼の行動は周囲に影響を与えずにはおきません。",
+        "「ずにはおかない」は対象が反応を引き起こす意味、「ずにはいられない」は自分の衝動を抑えられない意味です。"
       ],
       "examples": [
         {
@@ -4288,10 +4292,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N1"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4373,7 +4377,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4455,7 +4459,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4537,7 +4541,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4549,11 +4553,12 @@ window.SWIFT_JAPANESE_LESSONS = {
       "topic": "到達・結果",
       "title": "「に至る」で経過の末の結果を述べる",
       "summary": "さまざまな過程を経て、ある段階や結論に達したことを説明します。",
-      "explanation": "「に至る」は、時間や経過、検討などを経て、最終的にある状態・段階・結論に達したことを表します。「協議を重ねた結果、合意に至りました」のように使います。名詞や動詞の辞書形に接続し、改まった説明や報告でよく使われます。",
+      "explanation": "「に至る」は、時間や経過、検討などを経て、最終的にある状態・段階・結論に達したことを表します。名詞＋「に至る」、または動詞の辞書形＋「に至る」の形で使います。「協議を重ねた結果、合意に至りました」「議論が長期化するに至りました」のように、改まった説明や報告でよく使われます。",
       "points": [
         "長い協議の末、合意に至りました。",
         "調査の結果、計画の見直しに至りました。",
-        "事故に至る可能性があるため、確認が必要です。"
+        "事故に至る可能性があるため、確認が必要です。",
+        "名詞＋に至る、動詞辞書形＋に至るの形で、到達した結果や段階を示します。"
       ],
       "examples": [
         {
@@ -4569,10 +4574,10 @@ window.SWIFT_JAPANESE_LESSONS = {
           "usageNote": "交渉の結果として合意した。"
         },
         {
-          "phrase": "小さな不注意が大きな事故に至ることもあります。",
-          "reading": "ちいさなふちゅういがおおきなじこにいたることもあります。",
-          "pronunciation": "chiisana fuchuui ga ookina jiko ni itaru koto mo arimasu.",
-          "usageNote": "ある行動が重大な結果につながる可能性。"
+          "phrase": "議論が長期化するに至りました。",
+          "reading": "ぎろんがちょうきかするにいたりました。",
+          "pronunciation": "giron ga chouki-ka suru ni itarimashita.",
+          "usageNote": "ある状況に至った経過を説明する。"
         }
       ],
       "mistakes": [
@@ -4616,10 +4621,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N1"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4701,7 +4706,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4783,7 +4788,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4865,7 +4870,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -4947,7 +4952,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5029,7 +5034,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5111,7 +5116,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5193,7 +5198,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5275,7 +5280,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5357,7 +5362,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5369,11 +5374,11 @@ window.SWIFT_JAPANESE_LESSONS = {
       "topic": "手順・前提",
       "title": "「うえで」で手順や判断の前提を示す",
       "summary": "ある行動をしてから次の行動をする、または判断の前提を示します。",
-      "explanation": "「うえで」には二つのよく使う用法があります。動詞のた形＋「うえで」は、ある行動をした後で次の行動をすることを表します。名詞＋「のうえで」は、ある観点や条件を判断の前提として示します。文脈によって意味を区別します。",
+      "explanation": "「うえで」には二つのよく使う用法があります。動詞のた形＋「うえで」は、ある行動を先に行い、その後で次の行動をすることを表します。名詞＋「のうえで」は、仕事・生活などの観点や条件を判断の前提として示します。文脈によって意味を区別し、名詞の種類に合う自然な表現を選びます。",
       "points": [
         "内容を確認したうえで、署名してください。",
         "実際に使ったうえで、感想を教えてください。",
-        "安全のうえで、重要な問題があります。"
+        "仕事のうえで、報告と連絡は欠かせません。"
       ],
       "examples": [
         {
@@ -5389,15 +5394,15 @@ window.SWIFT_JAPANESE_LESSONS = {
           "usageNote": "話し合いを前提に結論を出す。"
         },
         {
-          "phrase": "費用のうえで、この計画には問題があります。",
-          "reading": "ひようのうえで、このけいかくにはもんだいがあります。",
-          "pronunciation": "hiyou no ue de, kono keikaku ni wa mondai ga arimasu.",
-          "usageNote": "費用という観点から評価する。"
+          "phrase": "仕事のうえで、報告と連絡は欠かせません。",
+          "reading": "しごとのうえで、ほうこくとれんらくはかかせません。",
+          "pronunciation": "shigoto no ue de, houkoku to renraku wa kakasemasen.",
+          "usageNote": "仕事という観点・場面で必要なことを述べる。"
         }
       ],
       "mistakes": [
         "動詞のた形＋うえでと、名詞＋のうえででは意味が異なる場合があります。",
-        "単なる時間の前後だけでなく、次の行動の前提・手順を示します。"
+        "名詞＋のうえでは観点を示します。すべての名詞と自由に組み合わせられるわけではありません。"
       ],
       "practices": [
         {
@@ -5436,10 +5441,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N2"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5521,7 +5526,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5603,7 +5608,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5685,7 +5690,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5738,11 +5743,11 @@ window.SWIFT_JAPANESE_LESSONS = {
           "answer": 0
         },
         {
-          "q": "な形容詞「便利」と自然につながる形はどれですか。",
+          "q": "「彼は遅刻したばかりか、連絡もしませんでした。」で追加されている内容はどれですか。",
           "options": [
-            "便利ばかりか",
-            "便利なばかりか",
-            "便利だばかりか"
+            "遅刻したこと",
+            "連絡もしなかったこと",
+            "予定を変更したこと"
           ],
           "answer": 1
         },
@@ -5764,10 +5769,10 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N2"
       },
       "category_id": "daily-life",
-      "revision": 1,
+      "revision": 2,
       "sourceMetadata": {
-        "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "revision": 2,
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5849,7 +5854,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -5931,7 +5936,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6013,7 +6018,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6095,7 +6100,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6177,7 +6182,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6259,7 +6264,7 @@ window.SWIFT_JAPANESE_LESSONS = {
       "revision": 1,
       "sourceMetadata": {
         "revision": 1,
-        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+        "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
         "sourceName": "SwiftDictionary U4.0 original Japanese Lessons authoring",
@@ -6270,7 +6275,7 @@ window.SWIFT_JAPANESE_LESSONS = {
 };
 window.SWIFT_JAPANESE_LESSONS_META = {
   "languageCode": "ja",
-  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10",
+  "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
   "lessonCount": 76,
   "jlptCounts": {
     "N5": 15,
