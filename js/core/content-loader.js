@@ -90,7 +90,9 @@
         "data/malay-lessons-expansion-08.js?v=3.0.0-p8"
       ]),
       ja: Object.freeze([
-        "data/japanese-lessons-u4.0.js?v=4.0.0-ja1"
+        "data/japanese-lessons-u4.0.js?v=4.0.0-ja1",
+        "data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-outbound0",
+        "data/japanese-lessons-u4.0-translations.js?v=4.0.0-ja-outbound1"
       ])
     }),
     dailyLearning: Object.freeze({
