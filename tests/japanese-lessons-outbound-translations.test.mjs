@@ -62,6 +62,8 @@ test("card translation package does not mutate the Japanese source or practice a
     }
   }
   assert.equal(details.coverage.preserved.includes("practices.answerIndex"),true);
+  assert.equal(details.coverage.lessons,20);
+  assert.equal(details.coverage.targets,3);
 });
 
 test("Japanese lesson manifest accurately records card and detail translation status",()=>{
