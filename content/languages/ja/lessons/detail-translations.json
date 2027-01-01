@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 30,
+    "lessons": 35,
     "targets": 3,
-    "translatedLessonDetails": 90,
+    "translatedLessonDetails": 105,
     "fields": [
       "topic",
       "title",
@@ -3217,6 +3217,532 @@
           {
             "q": "Ayat manakah menyatakan seseorang dipaksa melakukan kerja yang tidak diingini?",
             "explanation": "させられました menunjukkan bahawa penutur dipaksa melakukan perbuatan oleh orang lain."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.honorifics": {
+      "en": {
+        "topic": "Honorifics",
+        "title": "Use respectful and humble Japanese",
+        "summary": "Choose respectful or humble forms according to whose action you describe.",
+        "explanation": "Respectful language raises the status of the listener or the person being discussed. Humble language lowers the speaker's own action to show respect. いらっしゃる is respectful; 伺う is humble language for visiting or asking. These forms differ from the polite です・ます endings.",
+        "points": [
+          "Respectful forms elevate another person's action.",
+          "Humble forms lower the speaker's own action.",
+          "行く・来る・いる → いらっしゃる.",
+          "訪問する・尋ねる → 伺う."
+        ],
+        "examples": [
+          "The teacher has already gone home.",
+          "I will visit you tomorrow.",
+          "Is the company president here?"
+        ],
+        "mistakes": [
+          "Choose the form according to who performs the action.",
+          "Do not use respectful forms for your own actions or humble forms for the other person's actions."
+        ],
+        "practices": [
+          {
+            "q": "How do you say that you will visit your teacher?",
+            "explanation": "Use 伺います for your own visit."
+          },
+          {
+            "q": "Which form respectfully says that a teacher is coming?",
+            "explanation": "Use respectful language for the other person's action."
+          },
+          {
+            "q": "Which type of honorific elevates another person's action?",
+            "explanation": "尊敬語 elevates the person being discussed."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "敬语",
+        "title": "使用尊敬语与谦让语",
+        "summary": "根据动作执行者选择尊敬语或谦让语。",
+        "explanation": "尊敬语用于抬高对方或话题人物的动作；谦让语则降低说话者一方的动作以表达敬意。「いらっしゃる」是尊敬语，「伺う」是用于拜访或询问的谦让语。这些形式与「です・ます」礼貌形的作用不同。",
+        "points": [
+          "尊敬语抬高对方的动作。",
+          "谦让语降低说话者一方的动作。",
+          "行く・来る・いる→いらっしゃる。",
+          "訪問する・尋ねる→伺う。"
+        ],
+        "examples": [
+          "老师已经回去了。",
+          "我明天会去拜访您。",
+          "社长在吗？"
+        ],
+        "mistakes": [
+          "根据动作属于谁来选择敬语。",
+          "不要对自己的动作使用尊敬语，也不要对对方的动作使用谦让语。"
+        ],
+        "practices": [
+          {
+            "q": "自己去拜访老师时应该怎么说？",
+            "explanation": "自己拜访时使用谦让语「伺います」。"
+          },
+          {
+            "q": "用尊敬语表达老师要来，应该使用哪一个形式？",
+            "explanation": "对方的动作使用尊敬语。"
+          },
+          {
+            "q": "哪一种敬语用于抬高对方的动作？",
+            "explanation": "尊敬语用于抬高正在谈论的人的动作。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Bahasa hormat",
+        "title": "Menggunakan bentuk hormat dan merendah diri",
+        "summary": "Pilih bentuk hormat atau merendah diri berdasarkan orang yang melakukan perbuatan.",
+        "explanation": "Bahasa hormat meninggikan tindakan pendengar atau orang yang dibincangkan. Bahasa merendah diri merendahkan tindakan penutur untuk menunjukkan rasa hormat. いらっしゃる ialah bentuk hormat; 伺う ialah bentuk merendah diri untuk melawat atau bertanya. Bentuk ini berbeza daripada akhiran sopan です・ます.",
+        "points": [
+          "Bentuk hormat meninggikan tindakan orang lain.",
+          "Bentuk merendah diri merendahkan tindakan penutur.",
+          "行く・来る・いる → いらっしゃる.",
+          "訪問する・尋ねる → 伺う."
+        ],
+        "examples": [
+          "Guru sudah pulang.",
+          "Saya akan melawat anda esok.",
+          "Adakah pengarah syarikat berada di sini?"
+        ],
+        "mistakes": [
+          "Pilih bentuk berdasarkan pihak yang melakukan perbuatan.",
+          "Jangan gunakan bentuk hormat untuk perbuatan sendiri atau bentuk merendah diri untuk perbuatan orang lain."
+        ],
+        "practices": [
+          {
+            "q": "Bagaimanakah hendak menyatakan bahawa anda akan melawat guru?",
+            "explanation": "Gunakan 伺います untuk lawatan sendiri."
+          },
+          {
+            "q": "Bentuk manakah menyatakan dengan hormat bahawa guru akan datang?",
+            "explanation": "Gunakan bahasa hormat bagi tindakan orang lain."
+          },
+          {
+            "q": "Jenis bahasa hormat manakah meninggikan tindakan orang lain?",
+            "explanation": "尊敬語 meninggikan orang yang sedang dibincangkan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.indirect-quotation": {
+      "en": {
+        "topic": "Indirect quotation",
+        "title": "Report statements and questions",
+        "summary": "Use と言っていました, かどうか and question word + か to report what people say.",
+        "explanation": "Report a statement by putting its content in plain form before と言っていました. Embed a yes-or-no question with かどうか. For a question containing a question word, use the question word followed by か. 来るかどうか分かりません means “I do not know whether they will come”.",
+        "points": [
+          "Plain form + と言っていました reports speech.",
+          "Use かどうか for yes-or-no questions.",
+          "Use question word + か for embedded information questions."
+        ],
+        "examples": [
+          "Tanaka said that he would take tomorrow off.",
+          "Do you know what time the meeting starts?",
+          "I do not know whether he will come."
+        ],
+        "mistakes": [
+          "Quoted content normally uses plain form, not です・ます.",
+          "Use question word + か, not かどうか, when a question word is present."
+        ],
+        "practices": [
+          {
+            "q": "How do you report “I will go tomorrow”?",
+            "explanation": "Use the plain form 行く in the quotation."
+          },
+          {
+            "q": "How do you say you do not know whether he will come?",
+            "explanation": "Use かどうか for an embedded yes-or-no question."
+          },
+          {
+            "q": "How do you embed a question about the starting time?",
+            "explanation": "Use a question word followed by か for an embedded question."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "间接引用",
+        "title": "转述发言与疑问",
+        "summary": "使用「と言っていました」「かどうか」以及疑问词＋「か」转述内容。",
+        "explanation": "转述别人的话时，引用内容使用普通形，再加上「と言っていました」。将是非疑问句放入另一个句子时，使用「かどうか」。如果包含疑问词，则使用“疑问词＋か”。「来るかどうか分かりません」表示“不知道他会不会来”。",
+        "points": [
+          "普通形＋「と言っていました」用于转述发言。",
+          "是非疑问句使用「かどうか」。",
+          "疑问词疑问句使用“疑问词＋か”。"
+        ],
+        "examples": [
+          "田中说他明天休息。",
+          "你知道会议几点开始吗？",
+          "我不知道他会不会来。"
+        ],
+        "mistakes": [
+          "引用内容通常使用普通形，而不是「です・ます」。",
+          "包含疑问词时使用“疑问词＋か”，不是「かどうか」。"
+        ],
+        "practices": [
+          {
+            "q": "如何转述“我明天去”？",
+            "explanation": "引用内容使用普通形「行く」。"
+          },
+          {
+            "q": "如何表达不知道他会不会来？",
+            "explanation": "嵌入的是非疑问句时使用「かどうか」。"
+          },
+          {
+            "q": "如何在句子中加入关于开始时间的疑问？",
+            "explanation": "疑问词后接「か」构成嵌入疑问句。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Petikan tidak langsung",
+        "title": "Melaporkan kenyataan dan soalan",
+        "summary": "Gunakan と言っていました, かどうか dan kata tanya + か untuk melaporkan kata-kata orang.",
+        "explanation": "Untuk melaporkan kenyataan, gunakan bentuk biasa bagi kandungan petikan sebelum と言っていました. Masukkan soalan ya atau tidak dengan かどうか. Bagi soalan yang mengandungi kata tanya, gunakan kata tanya diikuti か. 来るかどうか分かりません bermaksud “Saya tidak tahu sama ada dia akan datang”.",
+        "points": [
+          "Bentuk biasa + と言っていました melaporkan percakapan.",
+          "Gunakan かどうか bagi soalan ya atau tidak.",
+          "Gunakan kata tanya + か bagi soalan tersisip."
+        ],
+        "examples": [
+          "Tanaka berkata bahawa dia akan bercuti esok.",
+          "Adakah anda tahu pukul berapa mesyuarat bermula?",
+          "Saya tidak tahu sama ada dia akan datang."
+        ],
+        "mistakes": [
+          "Kandungan petikan biasanya menggunakan bentuk biasa, bukan です・ます.",
+          "Jika terdapat kata tanya, gunakan kata tanya + か dan bukannya かどうか."
+        ],
+        "practices": [
+          {
+            "q": "Bagaimanakah hendak melaporkan “Saya akan pergi esok”?",
+            "explanation": "Gunakan bentuk biasa 行く dalam petikan."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan bahawa anda tidak tahu sama ada dia akan datang?",
+            "explanation": "Gunakan かどうか bagi soalan ya atau tidak."
+          },
+          {
+            "q": "Bagaimanakah hendak memasukkan soalan tentang waktu mula?",
+            "explanation": "Gunakan kata tanya diikuti か bagi soalan tersisip."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.purpose-result": {
+      "en": {
+        "topic": "Causes and results",
+        "title": "Explain outcomes with おかげで and せいで",
+        "summary": "Show whether a cause led to a favourable or unfavourable result.",
+        "explanation": "おかげで credits a person or situation for a good result. せいで presents a cause as responsible for an undesirable result and often sounds negative. Both can connect to nouns or plain forms. The choice communicates the speaker's evaluation as well as the cause.",
+        "points": [
+          "おかげで expresses gratitude for a good result.",
+          "せいで often introduces an undesirable result.",
+          "Both patterns connect to nouns or plain forms."
+        ],
+        "examples": [
+          "Thanks to my friend, I found a new job.",
+          "I was late because of the traffic jam.",
+          "Thanks to daily practice, I improved."
+        ],
+        "mistakes": [
+          "おかげで is usually positive, though it can be sarcastic.",
+          "せいで carries a negative evaluation of the cause."
+        ],
+        "practices": [
+          {
+            "q": "Which expression thanks someone for help?",
+            "explanation": "おかげで expresses gratitude for a favourable result."
+          },
+          {
+            "q": "Which expression explains a cancellation caused by rain?",
+            "explanation": "Use せいで for an undesirable outcome."
+          },
+          {
+            "q": "Which form suits passing an exam with a teacher's help?",
+            "explanation": "The teacher's help led to a good result, so おかげで is suitable."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "原因与结果",
+        "title": "用「おかげで」和「せいで」说明结果",
+        "summary": "表达某个原因带来了好结果还是坏结果。",
+        "explanation": "「おかげで」表示由于某人或某事的帮助而得到好结果。「せいで」则把不理想的结果归因于某件事，通常带有负面评价。两种表达都可以接名词或普通形。它们同时体现说话者对结果的评价。",
+        "points": [
+          "「おかげで」表示对好结果的感谢。",
+          "「せいで」通常引出不理想的结果。",
+          "两种句型都可以接名词或普通形。"
+        ],
+        "examples": [
+          "多亏朋友，我找到了一份新工作。",
+          "因为交通堵塞，我开会迟到了。",
+          "多亏每天练习，我进步了。"
+        ],
+        "mistakes": [
+          "「おかげで」通常表示正面结果，也可能用于讽刺。",
+          "「せいで」包含对原因的负面评价。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达用于感谢别人的帮助？",
+            "explanation": "「おかげで」表达对好结果的感谢。"
+          },
+          {
+            "q": "哪一个表达说明比赛因下雨取消？",
+            "explanation": "不理想的结果通常使用「せいで」。"
+          },
+          {
+            "q": "考试在老师帮助下通过了，应该使用哪一个形式？",
+            "explanation": "老师的帮助带来了好结果，因此使用「おかげで」。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Sebab dan hasil",
+        "title": "Menerangkan hasil dengan おかげで dan せいで",
+        "summary": "Tunjukkan sama ada sesuatu sebab membawa hasil yang baik atau tidak baik.",
+        "explanation": "おかげで mengaitkan bantuan seseorang atau keadaan dengan hasil yang baik. せいで mengaitkan sesuatu sebab dengan hasil yang tidak diingini dan sering membawa nada negatif. Kedua-duanya boleh disambungkan kepada kata nama atau bentuk biasa. Pilihan ungkapan turut menunjukkan penilaian penutur terhadap hasilnya.",
+        "points": [
+          "おかげで menyatakan rasa syukur atas hasil yang baik.",
+          "せいで sering memperkenalkan hasil yang tidak diingini.",
+          "Kedua-dua pola boleh disambungkan kepada kata nama atau bentuk biasa."
+        ],
+        "examples": [
+          "Terima kasih kepada rakan, saya mendapat pekerjaan baharu.",
+          "Saya lewat ke mesyuarat kerana kesesakan lalu lintas.",
+          "Saya bertambah baik kerana berlatih setiap hari."
+        ],
+        "mistakes": [
+          "おかげで biasanya positif, tetapi boleh juga digunakan secara sinis.",
+          "せいで membawa penilaian negatif terhadap puncanya."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menunjukkan rasa syukur atas bantuan?",
+            "explanation": "おかげで menyatakan rasa syukur atas hasil yang baik."
+          },
+          {
+            "q": "Ungkapan manakah menerangkan pembatalan yang disebabkan hujan?",
+            "explanation": "Gunakan せいで bagi hasil yang tidak diingini."
+          },
+          {
+            "q": "Bentuk manakah sesuai apabila lulus peperiksaan dengan bantuan guru?",
+            "explanation": "Bantuan guru membawa hasil yang baik, jadi おかげで sesuai."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.contrast": {
+      "en": {
+        "topic": "Contrast and unexpected results",
+        "title": "Use のに, くせに and 一方で",
+        "summary": "Describe unexpected outcomes and contrasting aspects of a situation.",
+        "explanation": "のに introduces a result contrary to expectations. くせに often expresses criticism or dissatisfaction toward someone and should be used carefully. 一方で presents two contrasting facts or aspects. Their emotional tone and suitable situations differ.",
+        "points": [
+          "のに shows a result contrary to expectations.",
+          "くせに can sound critical or accusatory.",
+          "一方で compares two different aspects."
+        ],
+        "examples": [
+          "I went to bed early, but could not get up.",
+          "He promised, yet did not come.",
+          "The job is difficult, but rewarding."
+        ],
+        "mistakes": [
+          "くせに can sound strongly critical; avoid it in formal situations.",
+          "一方で can compare aspects, not only express contradiction."
+        ],
+        "practices": [
+          {
+            "q": "Which expression introduces an unexpected result?",
+            "explanation": "のに introduces a result that goes against expectations."
+          },
+          {
+            "q": "Which expression may criticise another person?",
+            "explanation": "くせに can imply dissatisfaction or criticism."
+          },
+          {
+            "q": "Which expression compares positive and negative aspects?",
+            "explanation": "一方で contrasts two aspects of a situation."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "转折与对比",
+        "title": "用「のに」「くせに」和「一方で」表达对比",
+        "summary": "说明与预期不同的结果，或同一情况的不同方面。",
+        "explanation": "「のに」表示与预期相反的结果。「くせに」往往带有批评或不满，使用时要注意场合。「一方で」把两个不同或相反的事实并列起来。三者的情绪色彩和适用场合不同。",
+        "points": [
+          "「のに」表示与预期相反的结果。",
+          "「くせに」可能带有批评或责备。",
+          "「一方で」用于对比两个不同方面。"
+        ],
+        "examples": [
+          "我早早睡了，却还是没能起床。",
+          "他明明答应了，却没有来。",
+          "这份工作很辛苦，但也很有成就感。"
+        ],
+        "mistakes": [
+          "「くせに」批评意味较强，正式场合应避免使用。",
+          "「一方で」可以并列不同方面，不只是简单转折。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达引出意外结果？",
+            "explanation": "「のに」表示与预期相反的结果。"
+          },
+          {
+            "q": "哪一个表达可能批评别人？",
+            "explanation": "「くせに」可能包含不满或批评。"
+          },
+          {
+            "q": "哪一个表达适合对比正反两面？",
+            "explanation": "「一方で」用于对比同一情况的不同方面。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Pertentangan dan hasil tidak dijangka",
+        "title": "Menggunakan のに, くせに dan 一方で",
+        "summary": "Terangkan hasil yang tidak dijangka serta aspek yang berbeza dalam sesuatu keadaan.",
+        "explanation": "のに menunjukkan hasil yang bertentangan dengan jangkaan. くせに sering membawa kritikan atau rasa tidak puas hati terhadap seseorang, jadi gunakan dengan berhati-hati. 一方で menyenaraikan dua fakta atau aspek yang berbeza. Nada dan keadaan penggunaannya tidak sama.",
+        "points": [
+          "のに menunjukkan hasil yang bertentangan dengan jangkaan.",
+          "くせに boleh kedengaran mengkritik.",
+          "一方で membandingkan dua aspek yang berbeza."
+        ],
+        "examples": [
+          "Saya tidur awal tetapi tidak dapat bangun.",
+          "Dia berjanji tetapi tidak datang.",
+          "Kerja ini sukar tetapi memberikan kepuasan."
+        ],
+        "mistakes": [
+          "くせに boleh kedengaran sangat mengkritik; elakkan dalam keadaan formal.",
+          "一方で boleh membandingkan aspek dan bukan sekadar menyatakan percanggahan."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah memperkenalkan hasil yang tidak dijangka?",
+            "explanation": "のに menunjukkan hasil yang bertentangan dengan jangkaan."
+          },
+          {
+            "q": "Ungkapan manakah boleh mengkritik orang lain?",
+            "explanation": "くせに boleh membayangkan rasa tidak puas hati atau kritikan."
+          },
+          {
+            "q": "Ungkapan manakah membandingkan aspek positif dan negatif?",
+            "explanation": "一方で membandingkan dua aspek keadaan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.tendency": {
+      "en": {
+        "topic": "Change and habits",
+        "title": "Distinguish ようになる and ようにする",
+        "summary": "Separate a change in ability from a deliberate effort to build a habit.",
+        "explanation": "ようになる describes a change in ability or circumstances that makes an action possible. ようにする describes a deliberate effort to keep doing or avoid doing something. 漢字が読めるようになりました describes a change in ability; 毎日読むようにしています describes a conscious habit.",
+        "points": [
+          "Use ようになる for a change in ability or state.",
+          "Use ようにする for deliberate effort.",
+          "Use the potential form + ようになる to describe becoming able to do something.",
+          "Use the ない-form + ようにする to describe avoiding something."
+        ],
+        "examples": [
+          "I have become able to ride the train alone.",
+          "I make a habit of listening to the news each morning.",
+          "I try to avoid sugary drinks for my health."
+        ],
+        "mistakes": [
+          "ようになる focuses on change; ようにする focuses on effort.",
+          "Use a dictionary or ない form before ようにする as appropriate."
+        ],
+        "practices": [
+          {
+            "q": "Which form describes becoming able to swim?",
+            "explanation": "Ability changes can use the potential form + ようになる."
+          },
+          {
+            "q": "Which sentence expresses an effort to exercise daily?",
+            "explanation": "Use ようにしています for a deliberate ongoing habit."
+          },
+          {
+            "q": "Which form expresses trying not to eat sweets?",
+            "explanation": "Use the ない-form + ようにする to describe avoiding an action."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "变化与习惯",
+        "title": "区分「ようになる」和「ようにする」",
+        "summary": "区分能力发生变化与有意识地培养习惯的努力。",
+        "explanation": "「ようになる」表示能力或情况发生变化，使某个动作变得能够做到。「ようにする」表示有意识地努力持续做某事或避免做某事。「漢字が読めるようになりました」表示能力变化；「毎日読むようにしています」表示有意识地维持习惯。",
+        "points": [
+          "能力或状态发生变化时使用「ようになる」。",
+          "表达有意识的努力时使用「ようにする」。",
+          "能力变化可用可能形＋「ようになる」。",
+          "表达努力避免某事时使用ない形＋「ようにする」。"
+        ],
+        "examples": [
+          "我现在已经能独自乘坐电车了。",
+          "我养成了每天早上听新闻的习惯。",
+          "为了健康，我尽量避免喝含糖饮料。"
+        ],
+        "mistakes": [
+          "「ようになる」侧重变化，「ようにする」侧重努力。",
+          "「ようにする」前面根据意思使用辞书形或ない形。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个形式表示现在已经会游泳？",
+            "explanation": "能力变化可以用可能形＋「ようになる」表达。"
+          },
+          {
+            "q": "哪一个句子表达每天努力运动？",
+            "explanation": "持续培养有意识的习惯时使用「ようにしています」。"
+          },
+          {
+            "q": "哪一个形式表示努力不吃甜食？",
+            "explanation": "表达努力避免某事时使用ない形＋「ようにする」。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perubahan dan tabiat",
+        "title": "Membezakan ようになる dengan ようにする",
+        "summary": "Bezakan perubahan keupayaan daripada usaha yang disengajakan untuk membentuk tabiat.",
+        "explanation": "ようになる menerangkan perubahan keupayaan atau keadaan yang membolehkan sesuatu perbuatan dilakukan. ようにする menerangkan usaha sedar untuk terus melakukan atau mengelakkan sesuatu. 漢字が読めるようになりました menerangkan perubahan keupayaan; 毎日読むようにしています menerangkan tabiat yang diusahakan.",
+        "points": [
+          "Gunakan ようになる bagi perubahan keupayaan atau keadaan.",
+          "Gunakan ようにする bagi usaha yang disengajakan.",
+          "Gunakan bentuk potensial + ようになる untuk perubahan keupayaan.",
+          "Gunakan bentuk ない + ようにする untuk mengelakkan sesuatu."
+        ],
+        "examples": [
+          "Saya kini boleh menaiki kereta api seorang diri.",
+          "Saya membiasakan diri mendengar berita setiap pagi.",
+          "Saya cuba mengelakkan minuman manis demi kesihatan."
+        ],
+        "mistakes": [
+          "ようになる menumpukan perubahan; ようにする menumpukan usaha.",
+          "Gunakan bentuk kamus atau ない sebelum ようにする mengikut maksud."
+        ],
+        "practices": [
+          {
+            "q": "Bentuk manakah menerangkan keadaan sudah boleh berenang?",
+            "explanation": "Perubahan keupayaan boleh dinyatakan dengan bentuk potensial + ようになる."
+          },
+          {
+            "q": "Ayat manakah menyatakan usaha bersenam setiap hari?",
+            "explanation": "Gunakan ようにしています untuk tabiat sedar yang berterusan."
+          },
+          {
+            "q": "Bentuk manakah menyatakan usaha tidak makan makanan manis?",
+            "explanation": "Gunakan bentuk ない + ようにする untuk menerangkan usaha mengelakkan sesuatu."
           }
         ]
       }
