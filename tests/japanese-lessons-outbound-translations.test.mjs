@@ -42,8 +42,8 @@ test("card translation package does not mutate the Japanese source or practice a
   assert.equal(translations.coverage.translatedLessonCards,source.lessons.length*targets.length);
   assert.equal(details.sourceContentVersion,source.contentVersion);
   assert.deepEqual(details.targets,targets);
-  assert.equal(details.coverage.translatedLessonDetails,105);
-  assert.equal(Object.keys(details.lessons).length,35);
+  assert.equal(details.coverage.translatedLessonDetails,120);
+  assert.equal(Object.keys(details.lessons).length,40);
   for(const lesson of source.lessons.filter(item=>Object.hasOwn(details.lessons,item.id))){
     for(const target of targets){
       const translated=details.lessons[lesson.id][target];
@@ -62,16 +62,16 @@ test("card translation package does not mutate the Japanese source or practice a
     }
   }
   assert.equal(details.coverage.preserved.includes("practices.answerIndex"),true);
-  assert.equal(details.coverage.lessons,35);
+  assert.equal(details.coverage.lessons,40);
   assert.equal(details.coverage.targets,3);
 });
 
 test("Japanese lesson manifest accurately records card and detail translation status",()=>{
   const packageInfo=manifest.packages.lessons;
   assert.equal(packageInfo.translationCatalogue.translatedLessonCards,228);
-  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessons,38);
-  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessonRecords,114);
-  assert.equal(packageInfo.translationCatalogue.remainingDetailLessons,38);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessons,43);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessonRecords,129);
+  assert.equal(packageInfo.translationCatalogue.remainingDetailLessons,33);
   assert.deepEqual(packageInfo.translationCatalogue.targets,targets);
   for(const target of targets){
     const pair=manifest.translationPairs.find(item=>item.sourceLanguageCode==="ja"&&item.targetLanguageCode===target);
@@ -90,7 +90,7 @@ test("Japanese outbound runtime combines existing and new detail translations wi
   const detailed=sandbox.window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET;
   const cards=sandbox.window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET;
   for(const target of targets){
-    for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives","ja.lesson.n5.requests","ja.lesson.n5.plans","ja.lesson.n5.existence","ja.lesson.n5.object-particle","ja.lesson.n5.desire","ja.lesson.n5.ongoing-action","ja.lesson.n5.from-until","ja.lesson.n4.past-events","ja.lesson.n4.plain-forms","ja.lesson.n4.comparisons","ja.lesson.n4.counters","ja.lesson.n4.giving-receiving","ja.lesson.n4.tari-tari","ja.lesson.n4.ability","ja.lesson.n4.opinions","ja.lesson.n4.reasons","ja.lesson.n4.prohibition","ja.lesson.n4.experience","ja.lesson.n4.prepare-in-advance","ja.lesson.n4.not-necessary","ja.lesson.n4.advice","ja.lesson.n4.only-left","ja.lesson.n3.conditionals","ja.lesson.n3.causative","ja.lesson.n3.causative-passive","ja.lesson.n3.honorifics","ja.lesson.n3.indirect-quotation","ja.lesson.n3.purpose-result","ja.lesson.n3.contrast","ja.lesson.n3.tendency"]){
+    for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives","ja.lesson.n5.requests","ja.lesson.n5.plans","ja.lesson.n5.existence","ja.lesson.n5.object-particle","ja.lesson.n5.desire","ja.lesson.n5.ongoing-action","ja.lesson.n5.from-until","ja.lesson.n4.past-events","ja.lesson.n4.plain-forms","ja.lesson.n4.comparisons","ja.lesson.n4.counters","ja.lesson.n4.giving-receiving","ja.lesson.n4.tari-tari","ja.lesson.n4.ability","ja.lesson.n4.opinions","ja.lesson.n4.reasons","ja.lesson.n4.prohibition","ja.lesson.n4.experience","ja.lesson.n4.prepare-in-advance","ja.lesson.n4.not-necessary","ja.lesson.n4.advice","ja.lesson.n4.only-left","ja.lesson.n3.conditionals","ja.lesson.n3.causative","ja.lesson.n3.causative-passive","ja.lesson.n3.honorifics","ja.lesson.n3.indirect-quotation","ja.lesson.n3.purpose-result","ja.lesson.n3.contrast","ja.lesson.n3.tendency","ja.lesson.n3.regret","ja.lesson.n3.certainty","ja.lesson.n3.expectation","ja.lesson.n3.no-need","ja.lesson.n3.logical-conclusion"]){
       assert.ok(detailed[target][id],"Missing runtime detail overlay "+target+" "+id);
     }
     assert.equal(Object.keys(cards[target]).length,76);
