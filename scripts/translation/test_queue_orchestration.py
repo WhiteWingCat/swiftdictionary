@@ -152,7 +152,7 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
 
-    def test_mixed_targets_share_one_semantic_fluency_batch(self):
+    def test_mixed_targets_are_reviewed_in_separate_semantic_batches(self):
         reviewer=FakeBatchReviewer()
         models=(FakeTranslator(),FakeGate(),reviewer)
         jobs=[sample_job(37),sample_job(38),sample_job(39)]
@@ -163,12 +163,12 @@ class TranslationQueueOrchestration(unittest.TestCase):
         with mock.patch.object(worker,"structural_errors",return_value=[]):
             result=worker.run_queue(3,bridge,lambda:models)
         self.assertEqual(result,{"claimed":3,"published":3,"reused":0,"superseded":0,"failed":0})
-        self.assertEqual(len(reviewer.batches),1)
-        self.assertEqual({record["target_language"] for record in reviewer.batches[0]},{"en","zh","ms"})
+        self.assertEqual([len(batch) for batch in reviewer.batches],[1,1,1])
+        self.assertEqual([{record["target_language"] for record in batch} for batch in reviewer.batches],[{"en"},{"zh"},{"ms"}])
         self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),3)
 
-    def test_mixed_target_reviewer_batches_are_context_bounded(self):
+    def test_target_specific_reviewer_batches_remain_context_bounded(self):
         reviewer=FakeBatchReviewer()
         models=(FakeTranslator(),FakeGate(),reviewer)
         jobs=[sample_job(50+i) for i in range(10)]
@@ -180,10 +180,9 @@ class TranslationQueueOrchestration(unittest.TestCase):
         with mock.patch.object(worker,"structural_errors",return_value=[]):
             result=worker.run_queue(10,bridge,lambda:models)
         self.assertEqual(result["published"],10)
-        self.assertEqual([len(batch) for batch in reviewer.batches],[10])
+        self.assertEqual([len(batch) for batch in reviewer.batches],[4,3,3])
         batch_targets=[{record["target_language"] for record in batch} for batch in reviewer.batches]
-        self.assertEqual(set().union(*batch_targets),{"en","zh","ms"})
-        self.assertTrue(any(len(targets)>1 for targets in batch_targets))
+        self.assertEqual(batch_targets,[{"en"},{"zh"},{"ms"}])
         self.assertEqual(reviewer.fluency_batches,[])
 
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
