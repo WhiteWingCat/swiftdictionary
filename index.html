@@ -3717,13 +3717,7 @@ Lessons and Quiz use one text anchor and size. */
       const translation = document.getElementById("preferenceTranslation").value;
       const timezone = document.getElementById("preferenceTimezone").value.trim();
       if(learning==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true){
-        course="ja";translationLanguage=translation;
-        window.SWIFT_ACTIVE_COURSE=course;window.SWIFT_ACTIVE_TRANSLATION=translationLanguage;
-        try{localStorage.setItem(preferenceStorageKey,JSON.stringify({learning_language:course,translation_language:translationLanguage}));}catch{}
-        document.getElementById("courseSelect").value=course;
-        document.getElementById("translationSelect").value=translationLanguage;
-        updateGlobalCourseControlLabels();
-        status.textContent="Japanese preview selection is local to this browser. No account settings were changed.";
+        status.textContent="Japanese Lessons preview is temporary. Open the Lessons page and choose Japanese from the top course selector; account preferences are not changed.";
         return;
       }
       try {
