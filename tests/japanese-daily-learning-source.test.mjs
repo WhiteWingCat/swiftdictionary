@@ -60,6 +60,7 @@ test("Japanese Daily Revision has a source-backed question pool for every adapti
 });
 
 test("Japanese Daily Revision uses the active Japanese application catalogue and keeps its source ID approved",()=>{
+  const source=fs.readFileSync("daily-learning.js","utf8");
   const start=source.indexOf("function chooseContent");
   const end=source.indexOf("function resolveSessionContent",start);
   const chooser=source.slice(start,end);
