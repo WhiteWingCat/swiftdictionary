@@ -104,7 +104,7 @@ test("Japanese outbound runtime combines existing and new detail translations wi
       assert.ok(translated,`Missing combined detail overlay ${target} ${lesson.id}`);
       for(const field of ["topic","title","summary","explanation"])assert.ok(translated[field]?.trim(),`Missing combined ${target} ${field}: ${lesson.id}`);
       for(const [field,values] of [["points",translated.points],["examples",translated.examples],["mistakes",translated.mistakes],["practices",translated.practices]])assert.equal(values?.length,field==="examples"?lesson.examples.length:field==="practices"?lesson.practices.length:lesson[field].length,`Combined ${target} ${field} count mismatch: ${lesson.id}`);
-      for(const practice of translated.practices){assert.ok(practice.q?.trim());assert.ok(practice.explanation?.trim());assert.equal(Object.hasOwn(practice,"options"),false);assert.equal(Object.hasOwn(practice,"answerIndex"),false);}
+      translated.practices.forEach((practice,index)=>{assert.ok(practice.q?.trim());assert.ok(practice.explanation?.trim());assert.equal(Object.hasOwn(practice,"answerIndex"),false);if(Object.hasOwn(practice,"options"))assert.deepEqual(practice.options,lesson.practices[index].options);if(Object.hasOwn(practice,"answer"))assert.equal(practice.answer,lesson.practices[index].answerIndex);});
     }
     assert.equal(Object.keys(cards[target]).length,76);
     for(const lesson of source.lessons)assert.ok(cards[target][lesson.id]?.title&&cards[target][lesson.id]?.summary);
