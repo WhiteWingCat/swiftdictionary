@@ -91,7 +91,7 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  assert.ok(runtime.includes('course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"'));
  assert.ok(runtime.includes('return x.examples.map((example,index)=>'));
  assert.ok(registry.includes('learningCourse:japaneseLessonsPreview, translationTarget:true'));
- assert.ok(registry.includes('lessons:false, dailyLearning:false, quiz:false, flashcards:false'));
+ assert.ok(registry.includes('lessons:japaneseLessonsPreview, dailyLearning:false, quiz:false, flashcards:false'));
 });
 
 test("Japanese source lessons preserve the corrected grammar distinctions",()=>{
