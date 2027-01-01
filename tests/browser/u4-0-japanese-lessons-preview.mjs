@@ -92,6 +92,8 @@ try {
     courseBinding:typeof course==="undefined"?"unbound":course,
     preview:window.SWIFT_JAPANESE_LESSONS_PREVIEW,
     lessonBusy:typeof ls==="undefined"?"unbound":ls.busy,
+    signedIn:typeof currentUser==="undefined"?"unbound":Boolean(currentUser),
+    supabaseReady:typeof supabaseClient==="undefined"?"unbound":Boolean(supabaseClient),
     activeLessonId:typeof ls==="undefined"?null:ls.active?.id,
     lessonDifficulty:typeof ls==="undefined"?null:ls.difficulty,
     detailHidden:document.getElementById("lessonDetailPage").hidden,
