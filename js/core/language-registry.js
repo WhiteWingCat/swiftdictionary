@@ -7,6 +7,15 @@
   const CODE = /^[a-z]{2,3}$/;
   const registry = new Map();
   const clone = value => JSON.parse(JSON.stringify(value));
+  const japaneseLessonsPreview = (() => {
+    if (typeof window === "undefined" || !window.location) return false;
+    const host = window.location.hostname || "";
+    const isNonProductionPagesHost = host.endsWith(".swiftdictionary.pages.dev") && host !== "swiftdictionary.pages.dev";
+    const isLocalDevelopmentHost = host === "localhost" || host === "127.0.0.1";
+    return (isNonProductionPagesHost || isLocalDevelopmentHost)
+      && new URLSearchParams(window.location.search || "").get("swiftJapaneseLessonsPreview") === "1";
+  })();
+  if (typeof window !== "undefined") window.SWIFT_JAPANESE_LESSONS_PREVIEW = japaneseLessonsPreview;
   const normalise = code => String(code || "").trim().toLowerCase();
 
   function register(definition) {
@@ -51,10 +60,10 @@
   // courses. Course and translation-target eligibility are separate roles.
   register({
     code:"ja", name:"Japanese", nativeName:"日本語", locale:"ja-JP", script:"Jpan",
-    adapter:"japanese", status:"inactive",
+    adapter:"japanese", status:japaneseLessonsPreview ? "active" : "inactive",
     capabilities:{
-      learningCourse:false, translationTarget:true,
-      dictionary:false, lessons:false, dailyLearning:false, quiz:false, flashcards:false,
+      learningCourse:japaneseLessonsPreview, translationTarget:true,
+      dictionary:false, lessons:japaneseLessonsPreview, dailyLearning:false, quiz:false, flashcards:false,
       morphology:"japanese-inflection", pronunciation:"kana-reading",
       tokenisation:"intl-segmenter-mixed-script"
     },
