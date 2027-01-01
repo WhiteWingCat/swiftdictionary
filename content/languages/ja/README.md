@@ -435,3 +435,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 08)
 - Added detailed translations for five further N3 lessons: regret (ばよかった), strong certainty (に違いない), expectation (はずだ), lack of necessity (ことはない), and logical conclusions (わけだ).
 - Cumulative detailed coverage is 43/76 lessons per target (129 lesson-target records): all 15 N5 lessons, all 15 N4 lessons and 13 N3 lessons. Remaining detail backlog: 33 lessons per target.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 09)
+- Completed all 16 N3 detailed lesson translations across the three target languages. Added the first two N2 lessons, covering concessive contrast with ものの and partial negation with とは限らない.
+- Cumulative detailed coverage is 48/76 lessons per target (144 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and two N2 lessons. Remaining detail backlog: 28 lessons per target.
