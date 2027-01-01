@@ -31,7 +31,8 @@ try {
   });
   await page.waitForFunction(() =>
     window.SWIFT_ACTIVE_COURSE==="ja" &&
-    document.querySelectorAll("#lessonCards .lesson-card").length===76,
+    document.querySelectorAll("#lessonCards .lesson-card").length===76 &&
+    !document.getElementById("lessonLibrary").hidden,
     null,{timeout:90000}
   );
 
@@ -78,7 +79,7 @@ try {
     null,{timeout:10000}
   );
   assert.match(await page.locator("#lessonFinishNote").innerText(),/Preview completed · progress is not saved/);
-  assert.match(await page.locator("#lessonProgressSummary").innerText(),/Preview only · progress is not saved/);
+  assert.match(await page.locator("#lessonProgressSummary").textContent(),/Preview only · progress is not saved/);
   assert.deepEqual(supabaseWrites,[],"Japanese preview must not issue Supabase write requests");
   assert.deepEqual(pageErrors,[],"Browser should not report uncaught JavaScript errors");
 
