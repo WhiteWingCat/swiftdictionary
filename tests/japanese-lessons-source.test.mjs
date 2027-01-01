@@ -149,6 +149,10 @@ test("Japanese Lessons preview is explicit, non-production and read-only",()=>{
  assert.ok(registry.includes('lessons:japaneseLessonsPreview'));
  assert.ok(html.includes("日本語 · Lessons preview"));
  assert.ok(html.includes('e.target.value==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true'));
+ assert.ok(html.includes('["dictionary","quiz","flashcards"].includes(page)'));
+ assert.ok(html.includes('page === "lessonDetail" && !currentUser && !japaneseLessonsPreview'));
+ assert.ok(html.includes('if(!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja"))lessonLoads.push'));
+ assert.ok(runtime.includes('if(dailyLearningSection)dailyLearningSection.hidden=isJapaneseLessonsPreview();'));
  assert.ok(runtime.includes('const isJapaneseLessonsPreview=()=>course==="ja"'));
  assert.ok(runtime.includes("if(isJapaneseLessonsPreview()||!currentUser||!supabaseClient){ls.progress=[];return;}"));
  assert.ok(runtime.includes('if(isJapaneseLessonsPreview()){\n        p.status="completed";'));
