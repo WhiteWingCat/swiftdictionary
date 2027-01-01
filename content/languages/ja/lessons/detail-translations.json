@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 45,
+    "lessons": 50,
     "targets": 3,
-    "translatedLessonDetails": 135,
+    "translatedLessonDetails": 150,
     "fields": [
       "topic",
       "title",
@@ -4786,6 +4786,526 @@
           {
             "q": "Apakah maksud とは限らない?",
             "explanation": "Maksudnya “tidak semestinya benar”, iaitu penafian separa."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.no-choice": {
+      "en": {
+        "topic": "Unavoidable actions",
+        "title": "Use ざるを得ない for unavoidable actions",
+        "summary": "Explain that circumstances leave you with no other choice.",
+        "explanation": "ざるを得ない means that you must take an action even if you do not want to because the circumstances leave no alternative. Remove ない from the verb's negative form and add ざるを得ない. する has the special form せざるを得ない. This pattern is common in formal explanations and writing.",
+        "points": [
+          "I have no choice but to change the schedule.",
+          "The evidence is clear, so I have to admit the truth.",
+          "する becomes せざるを得ない."
+        ],
+        "examples": [
+          "The train stopped, so I had no choice but to take a taxi.",
+          "The deadline is close, so I have to work overtime.",
+          "Because of bad weather, we had no choice but to cancel the trip."
+        ],
+        "mistakes": [
+          "ざるを得ない expresses necessity caused by circumstances, not personal preference.",
+          "The correct form of する is せざるを得ない, not しざるを得ない."
+        ],
+        "practices": [
+          {
+            "q": "What is the correct ざるを得ない form of する?",
+            "explanation": "する has the special form せざるを得ない."
+          },
+          {
+            "q": "Which sentence expresses having to change a plan?",
+            "explanation": "ざるを得ない expresses an unavoidable action."
+          },
+          {
+            "q": "What is the closest meaning of ざるを得ない?",
+            "explanation": "It means that there is no other choice."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "不可避免的行动",
+        "title": "用「ざるを得ない」表达不得不做的事",
+        "summary": "说明由于客观情况所迫，已经没有其他选择。",
+        "explanation": "「ざるを得ない」表示即使不情愿，也因为现实情况而不得不采取某个行动。将动词ない形中的「ない」去掉，再加「ざるを得ない」。「する」有特殊形式「せざるを得ない」。这种表达常见于正式说明和书面语。",
+        "points": [
+          "不得不更改计划。",
+          "因为有证据，不得不承认事实。",
+          "「する」变为「せざるを得ない」。"
+        ],
+        "examples": [
+          "电车停运了，所以不得不乘出租车。",
+          "截止日期快到了，所以不得不加班。",
+          "因为天气恶劣，不得不取消旅行。"
+        ],
+        "mistakes": [
+          "「ざるを得ない」表示受客观情况影响而无法避免，不是个人偏好。",
+          "「する」的正确形式是「せざるを得ない」，不是「しざるを得ない」。"
+        ],
+        "practices": [
+          {
+            "q": "「する」的正确形式是哪一个？",
+            "explanation": "「する」有特殊形式「せざるを得ない」。"
+          },
+          {
+            "q": "哪一个句子表示不得不更改计划？",
+            "explanation": "「ざるを得ない」表示无法避免的行动。"
+          },
+          {
+            "q": "「ざるを得ない」最接近什么含义？",
+            "explanation": "它表示没有其他选择，只能这样做。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perbuatan yang tidak dapat dielakkan",
+        "title": "Menggunakan ざるを得ない bagi tindakan yang tidak dapat dielakkan",
+        "summary": "Terangkan bahawa keadaan menyebabkan seseorang tiada pilihan lain.",
+        "explanation": "ざるを得ない bermaksud seseorang terpaksa melakukan sesuatu walaupun tidak mahu kerana keadaan tidak memberikan pilihan lain. Buang ない daripada bentuk negatif kata kerja dan tambahkan ざるを得ない. する mempunyai bentuk khas せざるを得ない. Pola ini lazim dalam penerangan formal dan penulisan.",
+        "points": [
+          "Saya tiada pilihan selain mengubah jadual.",
+          "Buktinya jelas, jadi saya terpaksa mengakui kebenaran.",
+          "する menjadi せざるを得ない."
+        ],
+        "examples": [
+          "Kereta api berhenti, jadi saya terpaksa menaiki teksi.",
+          "Tarikh akhir semakin hampir, jadi saya terpaksa bekerja lebih masa.",
+          "Disebabkan cuaca buruk, kami terpaksa membatalkan perjalanan."
+        ],
+        "mistakes": [
+          "ざるを得ない menyatakan keperluan akibat keadaan, bukan pilihan peribadi.",
+          "Bentuk yang betul bagi する ialah せざるを得ない, bukannya しざるを得ない."
+        ],
+        "practices": [
+          {
+            "q": "Apakah bentuk ざるを得ない yang betul bagi する?",
+            "explanation": "する mempunyai bentuk khas せざるを得ない."
+          },
+          {
+            "q": "Ayat manakah menyatakan terpaksa mengubah rancangan?",
+            "explanation": "ざるを得ない menyatakan tindakan yang tidak dapat dielakkan."
+          },
+          {
+            "q": "Apakah maksud paling hampir bagi ざるを得ない?",
+            "explanation": "Maksudnya tiada pilihan lain selain melakukannya."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.according-to": {
+      "en": {
+        "topic": "Adapting to conditions",
+        "title": "Use に応じて to adjust to conditions",
+        "summary": "Explain how a response changes according to a situation, preference or degree.",
+        "explanation": "に応じて means that an action, response or content changes to match a condition, situation or preference. It connects directly to a noun and is common in formal explanations.",
+        "points": [
+          "Assign work according to experience.",
+          "Choose a room according to your preference.",
+          "Change the schedule according to the situation."
+        ],
+        "examples": [
+          "Change the explanation according to participants' ages.",
+          "Prepare dishes according to the customer's wishes.",
+          "Change the event location according to the weather."
+        ],
+        "mistakes": [
+          "に応じて describes adjusting to a standard or condition.",
+          "For two changes progressing together, につれて may be more appropriate."
+        ],
+        "practices": [
+          {
+            "q": "Which expression means responding according to someone's wishes?",
+            "explanation": "に応じて means to adjust according to a condition or preference."
+          },
+          {
+            "q": "How do you say that content changes according to age?",
+            "explanation": "Attach に応じて directly to a noun such as 年齢."
+          },
+          {
+            "q": "What does に応じて mean?",
+            "explanation": "It expresses adaptation to a condition or situation."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "根据条件作出调整",
+        "title": "用「に応じて」表示根据条件调整",
+        "summary": "说明应对方式如何根据情况、希望或程度而改变。",
+        "explanation": "「に応じて」表示根据条件、情况或希望调整应对方式或内容。它直接接在名词后，常用于较正式的说明。",
+        "points": [
+          "根据经验分配工作。",
+          "根据个人希望选择房间。",
+          "根据情况调整计划。"
+        ],
+        "examples": [
+          "根据参加者的年龄改变说明内容。",
+          "根据顾客的希望准备料理。",
+          "根据天气改变活动地点。"
+        ],
+        "mistakes": [
+          "「に応じて」表示根据某个标准或条件作出调整。",
+          "如果是两种变化同步发展，可能更适合使用「につれて」。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示根据对方的希望作出回应？",
+            "explanation": "「に応じて」表示根据条件或希望作出调整。"
+          },
+          {
+            "q": "如何表达根据年龄调整内容？",
+            "explanation": "名词后直接接「に応じて」，例如「年齢に応じて」。"
+          },
+          {
+            "q": "「に応じて」是什么意思？",
+            "explanation": "它表示根据条件或情况作出相应处理。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Penyesuaian mengikut keadaan",
+        "title": "Menggunakan に応じて untuk menyesuaikan tindakan",
+        "summary": "Terangkan bagaimana tindak balas berubah mengikut keadaan, pilihan atau tahap.",
+        "explanation": "に応じて bermaksud tindakan, tindak balas atau kandungan berubah mengikut syarat, keadaan atau pilihan. Bentuk ini disambungkan terus kepada kata nama dan lazim digunakan dalam penerangan formal.",
+        "points": [
+          "Agihkan tugas mengikut pengalaman.",
+          "Pilih bilik mengikut pilihan anda.",
+          "Ubah jadual mengikut keadaan."
+        ],
+        "examples": [
+          "Ubah kandungan penerangan mengikut umur peserta.",
+          "Sediakan hidangan mengikut kehendak pelanggan.",
+          "Ubah lokasi acara mengikut cuaca."
+        ],
+        "mistakes": [
+          "に応じて menerangkan penyesuaian mengikut piawaian atau syarat.",
+          "Bagi dua perubahan yang berkembang bersama, につれて mungkin lebih sesuai."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud bertindak mengikut kehendak seseorang?",
+            "explanation": "に応じて bermaksud menyesuaikan tindakan mengikut syarat atau pilihan."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan kandungan berubah mengikut umur?",
+            "explanation": "Sambungkan に応じて terus kepada kata nama seperti 年齢."
+          },
+          {
+            "q": "Apakah maksud に応じて?",
+            "explanation": "Ia menyatakan penyesuaian mengikut keadaan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.regarding": {
+      "en": {
+        "topic": "Topics and scope",
+        "title": "Use に関して to specify a topic",
+        "summary": "Discuss a subject or related matter in a formal way.",
+        "explanation": "に関して is similar to について and identifies the topic or subject being discussed. It is common in written language, workplace explanations and notices. The form に関する + noun modifies a following noun.",
+        "points": [
+          "I have a question regarding the new system.",
+          "I read an article related to environmental issues.",
+          "I will check with the person in charge regarding the contract."
+        ],
+        "examples": [
+          "Please share your opinion regarding the new service.",
+          "I am collecting information related to health.",
+          "Please explain a little more regarding this issue."
+        ],
+        "mistakes": [
+          "に関して identifies a topic; it is different from によって, which can express a cause or means.",
+          "Use に関する + noun when modifying another noun."
+        ],
+        "practices": [
+          {
+            "q": "Which form means “an article about environmental issues”?",
+            "explanation": "Use に関する記事 to modify the noun 記事."
+          },
+          {
+            "q": "How do you formally say “regarding the contract”?",
+            "explanation": "に関して is suitable for formal “regarding” statements."
+          },
+          {
+            "q": "What is に関して similar to?",
+            "explanation": "に関して is similar in meaning to について."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "话题与范围",
+        "title": "用「に関して」明确说明话题",
+        "summary": "以较正式的方式说明某个主题或相关对象。",
+        "explanation": "「に関して」与「について」意思相近，用于指出正在讨论的话题或对象。它常用于书面语、工作说明和通知中。修饰名词时可以使用「に関する＋名词」。",
+        "points": [
+          "我对新制度有一些问题。",
+          "我读了一篇关于环境问题的文章。",
+          "关于合同，我会向负责人确认。"
+        ],
+        "examples": [
+          "请告诉我们您对新服务的意见。",
+          "我正在收集与健康有关的信息。",
+          "请再说明一下这个问题。"
+        ],
+        "mistakes": [
+          "「に関して」用于指出话题，与表示原因或手段的「によって」不同。",
+          "修饰名词时使用「に関する＋名词」。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个形式表示“关于环境问题的文章”？",
+            "explanation": "使用「に関する記事」修饰名词「記事」。"
+          },
+          {
+            "q": "如何正式表达“关于合同”？",
+            "explanation": "「に関して」适合正式场合表达“关于”。"
+          },
+          {
+            "q": "「に関して」与哪一个表达意思相近？",
+            "explanation": "「に関して」与「について」意思相近。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Topik dan skop",
+        "title": "Menggunakan に関して untuk menjelaskan topik",
+        "summary": "Bincangkan sesuatu tema atau perkara berkaitan dengan cara yang lebih formal.",
+        "explanation": "に関して hampir sama maksudnya dengan について dan mengenal pasti topik atau perkara yang dibincangkan. Bentuk ini lazim dalam penulisan, penerangan di tempat kerja dan notis. Bentuk に関する + kata nama digunakan untuk menerangkan kata nama selepasnya.",
+        "points": [
+          "Saya mempunyai soalan mengenai sistem baharu.",
+          "Saya membaca artikel berkaitan isu alam sekitar.",
+          "Saya akan bertanya kepada pegawai bertanggungjawab mengenai kontrak."
+        ],
+        "examples": [
+          "Sila berikan pendapat anda mengenai perkhidmatan baharu.",
+          "Saya sedang mengumpulkan maklumat berkaitan kesihatan.",
+          "Sila terangkan sedikit lagi mengenai isu ini."
+        ],
+        "mistakes": [
+          "に関して menandakan topik dan berbeza daripada によって yang boleh menyatakan sebab atau cara.",
+          "Gunakan に関する + kata nama apabila menerangkan kata nama lain."
+        ],
+        "practices": [
+          {
+            "q": "Bentuk manakah bermaksud “artikel mengenai isu alam sekitar”?",
+            "explanation": "Gunakan に関する記事 untuk menerangkan kata nama 記事."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan “mengenai kontrak” secara formal?",
+            "explanation": "に関して sesuai untuk ungkapan formal yang bermaksud “mengenai”."
+          },
+          {
+            "q": "Apakah ungkapan yang hampir sama maksud dengan に関して?",
+            "explanation": "に関して hampir sama maksudnya dengan について."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.accompanying": {
+      "en": {
+        "topic": "Accompanying changes",
+        "title": "Use に伴って to describe related effects",
+        "summary": "Explain a second change or effect that occurs alongside an event or development.",
+        "explanation": "に伴って describes a change or effect that occurs together with another change or event. It is common in formal contexts about social changes, policies and events. It is similar to につれて, but often emphasises accompanying effects or consequences.",
+        "points": [
+          "As the population increases, demand for housing rises.",
+          "The procedures will change along with the system revision.",
+          "Work methods are changing with technological progress."
+        ],
+        "examples": [
+          "As the company grows, the number of employees increases.",
+          "A change of address requires related registration procedures.",
+          "Electricity use is rising along with higher temperatures."
+        ],
+        "mistakes": [
+          "に伴って links an event or change with an accompanying effect.",
+          "It is often used in formal explanations of policy or social changes."
+        ],
+        "practices": [
+          {
+            "q": "Which expression links a system change with new procedures?",
+            "explanation": "に伴って describes an effect that accompanies a change."
+          },
+          {
+            "q": "What does 引っ越しに伴い imply?",
+            "explanation": "It means something happens as part of or because of the event."
+          },
+          {
+            "q": "Which topic commonly uses に伴って?",
+            "explanation": "It is common when explaining social or institutional changes."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "伴随变化与影响",
+        "title": "用「に伴って」说明变化带来的影响",
+        "summary": "说明某个变化或事件发生时，另一种变化或影响也随之出现。",
+        "explanation": "「に伴って」表示随着某个变化或事件发生，另一种变化或影响也同时出现。它常用于社会变化、制度调整和事件相关的正式说明。它与「につれて」相似，但更常强调伴随产生的影响或后果。",
+        "points": [
+          "随着人口增加，住房需求也上升。",
+          "随着制度修改，手续也会改变。",
+          "随着技术进步，工作方式也在变化。"
+        ],
+        "examples": [
+          "随着公司发展，员工人数也增加了。",
+          "搬家后需要办理地址变更手续。",
+          "随着气温升高，用电量也在增加。"
+        ],
+        "mistakes": [
+          "「に伴って」连接一个事件或变化及其伴随影响。",
+          "它常用于说明政策或社会变化。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示制度变化伴随着手续调整？",
+            "explanation": "「に伴って」表示某种影响伴随变化而出现。"
+          },
+          {
+            "q": "「引っ越しに伴い」暗示什么？",
+            "explanation": "它表示某事作为该事件的一部分或结果发生。"
+          },
+          {
+            "q": "哪类话题常使用「に伴って」？",
+            "explanation": "它常用于说明社会或制度变化。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perubahan yang menyertai",
+        "title": "Menggunakan に伴って untuk menerangkan kesan berkaitan",
+        "summary": "Terangkan perubahan atau kesan kedua yang berlaku bersama sesuatu peristiwa atau perkembangan.",
+        "explanation": "に伴って menerangkan perubahan atau kesan yang berlaku bersama perubahan atau peristiwa lain. Bentuk ini lazim dalam konteks formal tentang perubahan sosial, dasar dan peristiwa. Maksudnya hampir sama dengan につれて, tetapi sering menekankan kesan atau akibat yang menyertai sesuatu perubahan.",
+        "points": [
+          "Apabila jumlah penduduk meningkat, permintaan rumah turut bertambah.",
+          "Prosedur akan berubah seiring dengan pindaan sistem.",
+          "Cara kerja turut berubah dengan kemajuan teknologi."
+        ],
+        "examples": [
+          "Apabila syarikat berkembang, bilangan pekerja turut meningkat.",
+          "Pertukaran alamat memerlukan prosedur pendaftaran berkaitan.",
+          "Penggunaan elektrik meningkat seiring dengan kenaikan suhu."
+        ],
+        "mistakes": [
+          "に伴って menghubungkan sesuatu peristiwa atau perubahan dengan kesan yang menyertainya.",
+          "Ia lazim dalam penerangan formal tentang dasar atau perubahan sosial."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menghubungkan perubahan sistem dengan prosedur baharu?",
+            "explanation": "に伴って menerangkan kesan yang menyertai sesuatu perubahan."
+          },
+          {
+            "q": "Apakah maksud 引っ越しに伴い?",
+            "explanation": "Ia bermaksud sesuatu berlaku sebagai sebahagian daripada atau akibat peristiwa itu."
+          },
+          {
+            "q": "Topik manakah lazim menggunakan に伴って?",
+            "explanation": "Ia lazim digunakan ketika menerangkan perubahan sosial atau institusi."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.when-tried": {
+      "en": {
+        "topic": "Results and discoveries",
+        "title": "Use たところ to report what happened when you tried",
+        "summary": "Explain information or a discovery you learned by actually taking an action.",
+        "explanation": "たところ reports what was discovered or what happened as a result of carrying out an action. It is not simply a time sequence or a reference to a place. Use the verb's た-form before ところ.",
+        "points": [
+          "I called the shop and found that it was closed today.",
+          "After checking, I found another method.",
+          "I asked the teacher and heard that there will be an exam next week."
+        ],
+        "examples": [
+          "When I checked at the counter, I learned that applications can also be made online.",
+          "When I went to the hospital, I was seen immediately.",
+          "After checking the documents, I found an error in the figures."
+        ],
+        "mistakes": [
+          "たところ introduces a result or discovery from an action, not just a location.",
+          "Use the verb's た-form before ところ."
+        ],
+        "practices": [
+          {
+            "q": "Which form reports a problem discovered after checking?",
+            "explanation": "Use た-form + ところ to report the result of an action."
+          },
+          {
+            "q": "How do you say you called and managed to make a reservation?",
+            "explanation": "電話したところ reports what happened after making the call."
+          },
+          {
+            "q": "What does たところ express?",
+            "explanation": "It introduces a result or discovery."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "行动结果与发现",
+        "title": "用「たところ」说明尝试之后的结果",
+        "summary": "说明实际采取某个行动后发现的信息或出现的结果。",
+        "explanation": "「たところ」用于说明实际采取某个行动后发现了什么或发生了什么。它不只是表示时间顺序，也不是表示地点。使用时，前面的动词要变为た形。",
+        "points": [
+          "我打电话给店里后，发现今天休息。",
+          "调查后，我找到了另一种方法。",
+          "问了老师后，听说下周有考试。"
+        ],
+        "examples": [
+          "在柜台确认后，我得知也可以在线申请。",
+          "去了医院后，很快就接受了诊察。",
+          "检查资料后，我发现数字有错误。"
+        ],
+        "mistakes": [
+          "「たところ」引出行动后的结果或发现，不只是表示地点。",
+          "「たところ」前面使用动词た形。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个形式表示调查后发现问题？",
+            "explanation": "使用动词た形＋「ところ」说明行动结果。"
+          },
+          {
+            "q": "如何表达打电话后成功预约？",
+            "explanation": "「電話したところ」表示打电话后发生的结果。"
+          },
+          {
+            "q": "「たところ」表达什么？",
+            "explanation": "它用于引出结果或发现。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Hasil dan penemuan",
+        "title": "Menggunakan たところ untuk melaporkan hasil selepas mencuba",
+        "summary": "Terangkan maklumat atau penemuan yang diketahui selepas melakukan sesuatu tindakan.",
+        "explanation": "たところ melaporkan perkara yang ditemui atau berlaku hasil daripada sesuatu tindakan. Bentuk ini bukan sekadar turutan masa atau rujukan kepada tempat. Gunakan kata kerja bentuk た sebelum ところ.",
+        "points": [
+          "Saya menelefon kedai dan mendapati kedai itu tutup hari ini.",
+          "Selepas menyemak, saya menemui kaedah lain.",
+          "Saya bertanya kepada guru dan mendapat tahu bahawa peperiksaan diadakan minggu hadapan."
+        ],
+        "examples": [
+          "Selepas membuat pengesahan di kaunter, saya mendapat tahu permohonan juga boleh dibuat dalam talian.",
+          "Apabila pergi ke hospital, saya terus diperiksa.",
+          "Selepas menyemak dokumen, saya menemui kesilapan pada angka."
+        ],
+        "mistakes": [
+          "たところ memperkenalkan hasil atau penemuan daripada sesuatu tindakan, bukan sekadar tempat.",
+          "Gunakan kata kerja bentuk た sebelum ところ."
+        ],
+        "practices": [
+          {
+            "q": "Bentuk manakah melaporkan masalah yang ditemui selepas pemeriksaan?",
+            "explanation": "Gunakan bentuk た + ところ untuk melaporkan hasil sesuatu tindakan."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan bahawa anda menelefon dan berjaya membuat tempahan?",
+            "explanation": "電話したところ melaporkan perkara yang berlaku selepas membuat panggilan."
+          },
+          {
+            "q": "Apakah maksud たところ?",
+            "explanation": "Ia memperkenalkan hasil atau penemuan."
           }
         ]
       }
