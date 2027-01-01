@@ -36,6 +36,7 @@ test("runtime exporter preserves content and builds the Japanese language packag
  assert.equal(runtime.topics.length,20);
  assert.equal(runtime.applications.length,20);
  assert.equal(runtime.discovery.length,93);
+ assert.equal(runtime.revision.topicCount,20);
  assert.equal(runtime.applications[0].questions[0].answer,pkg.applications[0].questions[0].answer);
  assert.equal(renderJapaneseDailyLearningAsset(pkg),fs.readFileSync("data/japanese-daily-learning.js","utf8"));
 });
@@ -49,12 +50,13 @@ test("Japanese Daily Learning is registered but remains inactive and non-runtime
  assert.equal(manifest.packages.dailyLearning.catalogueCounts.dailyRevision,20);
  const loader=fs.readFileSync("js/core/content-loader.js","utf8");
  assert.ok(loader.includes("data/japanese-daily-learning.js?v=4.0.0-ja-dl1"));
+ assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_DAILY_LEARNING'));
 });
 test("Japanese Daily Revision has a source-backed question pool for every adaptive topic",()=>{
  const runtime=fs.readFileSync("daily-learning.js","utf8");
  assert.match(runtime,/if\s*\(isJapaneseLearningCourse\(\)\)/);
  assert.match(runtime,/ja-topic-/);
- assert.match(runtime,/revision:\s*\[?\s*"revision"/);
+ assert.match(runtime,/const id = \["revision",candidate\.topicId,source\.id,day,String\(slot \+ 1\)\]\.join\(":"\)/);
 });
 
 test("Japanese Daily Revision uses the active Japanese application catalogue and keeps its source ID approved",()=>{
