@@ -89,9 +89,13 @@ try {
     const rect=el.getBoundingClientRect();
     const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
     const style=getComputedStyle(el);
-    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit)};
+    window.__swiftPreviewCard=el;
+    window.__swiftPreviewClickTrace=[];
+    ["pointerdown","mousedown","mouseup","click"].forEach(type=>el.addEventListener(type,()=>window.__swiftPreviewClickTrace.push(type),true));
+    window.__swiftPreviewCardClick=false;
+    el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});
+    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}};
   });
-  await firstCard.evaluate(el=>{window.__swiftPreviewCardClick=false;el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});});
   await firstCard.click();
   await page.waitForTimeout(1000);
   const openState=await page.evaluate(()=>({
@@ -110,7 +114,9 @@ try {
     learningIntroVisible:!document.getElementById("learningIntroBackdrop").hidden,
     releaseNotesVisible:!document.getElementById("swiftReleaseBackdrop").hidden,
     lessonStatus:document.getElementById("lessonStatus").textContent,
-    clickEventFired:window.__swiftPreviewCardClick===true
+    clickEventFired:window.__swiftPreviewCardClick===true,
+    clickTrace:window.__swiftPreviewClickTrace,
+    cardConnected:window.__swiftPreviewCard?.isConnected
   }));
   openState.firstCard=firstCardInfo;
   openState.pageErrors=pageErrors;
