@@ -12,13 +12,13 @@ FLASHCARDS_SCRIPT='flashcards.js?v=3.10.0-ja55'
 GAMES_SCRIPT='games.js?v=3.10.0-ja55'
 QUIZ_SCRIPT='quiz.js?v=3.10.0-ja55'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
-LESSONS_SCRIPT='lessons.js?v=4.0.0-ja1'
+LESSONS_SCRIPT='lessons.js?v=4.0.0-ja-preview1'
 LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r4'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=4.0.0-ja1'
 LESSONS_STYLE_BUILD='lessons-ui.css?v=4.0.0-ja1'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=4.0.0-ja1"></script>'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=4.0.0-ja-preview1"></script>'
 CONTENT_LOADER_TAG='<script src="js/core/content-loader.js?v=4.0.0-ja1"></script>'
 RELEASE_NOTES_SCRIPT='release-notes.js?v=3.10.0-r1'
 DAILY_LEARNING_SCRIPT='daily-learning.js?v=3.10.0-ja55'
@@ -65,7 +65,7 @@ check_absent "index.html" "premium-plan.css"
 check_contains "index.html" "initialiseFavoriteCollections"
 check_contains "quiz.js" "initialiseQuizPage"
 if (( failed )); then
-  echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
+  echo "ERROR: Cloudflare build-routing assertions failed; inspect the specific errors above." >&2
   exit 1
 fi
 if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lesson-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="permanent-lesson-confirmation\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lessons\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lesson-topic-highlights\.js' "$ROOT/index.html"; then
