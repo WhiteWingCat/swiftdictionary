@@ -447,3 +447,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 11)
 - Added five N2 detail translations covering risk warnings (かねない), results after long processes (末に), evidence and foundations (に基づいて), additional emphasis (ばかりか), and strong contrast (どころか).
 - Cumulative detailed coverage is 58/76 lessons per target (174 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and 12 N2 lessons. Remaining detail backlog: 18 lessons per target.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 12)
+- Added five N2 detail translations covering limitation (にすぎない), strong identification (にほかならない), preparation before an event (に先立って), steps and perspective (うえで), and evidence-based reasons (ことから).
+- Cumulative detailed coverage is 63/76 lessons per target (189 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and 17 N2 lessons. Remaining detail backlog: 13 lessons per target.
