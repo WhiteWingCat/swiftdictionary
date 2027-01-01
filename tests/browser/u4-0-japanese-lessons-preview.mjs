@@ -84,7 +84,13 @@ try {
 
   const firstCard=page.locator("#lessonCards .lesson-card").first();
   assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
-  const firstCardInfo=await firstCard.evaluate(el=>({id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick}));
+  const firstCardInfo=await firstCard.evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+    const style=getComputedStyle(el);
+    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit)};
+  });
+  await firstCard.evaluate(el=>{window.__swiftPreviewCardClick=false;el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});});
   await firstCard.click();
   await page.waitForTimeout(1000);
   const openState=await page.evaluate(()=>({
@@ -102,9 +108,11 @@ try {
     accountDialogOpen:document.getElementById("accountDialog").classList.contains("open"),
     learningIntroVisible:!document.getElementById("learningIntroBackdrop").hidden,
     releaseNotesVisible:!document.getElementById("swiftReleaseBackdrop").hidden,
-    lessonStatus:document.getElementById("lessonStatus").textContent
+    lessonStatus:document.getElementById("lessonStatus").textContent,
+    clickEventFired:window.__swiftPreviewCardClick===true
   }));
   openState.firstCard=firstCardInfo;
+  openState.pageErrors=pageErrors;
   assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
   assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
   assert.equal(openState.readerHidden,false,"Lesson reader should be visible: "+JSON.stringify(openState));
