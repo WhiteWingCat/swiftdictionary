@@ -106,7 +106,7 @@ try {
     for(const option of optionValues){
       await page.locator(`input[name="lessonAnswer${question}"][value="${option}"]`).check({force:true});
       await page.locator(`.check-lesson-answer[data-question="${question}"]`).click({force:true});
-      const feedback=(await page.locator(`#lessonAnswerFeedback${question}`).innerText()).trim();
+      const feedback=((await page.locator(`#lessonAnswerFeedback${question}`).textContent())||"").trim();
       attempts.push({option,feedback});
       if(feedback.startsWith("Correct")||feedback.includes("正解")||feedback.includes("正确")){answeredCorrectly=true;break;}
     }
