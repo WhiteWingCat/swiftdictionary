@@ -115,8 +115,22 @@ try {
   };
   for(const target of ["en","zh","ms"]){
     await page.locator("#translationSelect").selectOption(target);
+    await page.waitForFunction(code=>window.SWIFT_ACTIVE_TRANSLATION===code,target,{timeout:10000});
+    await page.evaluate(()=>window.SwiftDictionaryLessons?.refreshTranslation?.());
     const expected=detailExpectations[target];
-    await page.waitForFunction(title=>document.getElementById("lessonDetailHeading")?.textContent.includes(title),expected.title,{timeout:15000});
+    try{
+      await page.waitForFunction(title=>document.getElementById("lessonDetailHeading")?.textContent.includes(title),expected.title,{timeout:15000});
+    }catch(error){
+      const diagnostic=await page.evaluate(()=>({
+        course:window.SWIFT_ACTIVE_COURSE,
+        target:window.SWIFT_ACTIVE_TRANSLATION,
+        selected:document.getElementById("translationSelect")?.value,
+        activeLesson:ls.active?.id,
+        translated:window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[window.SWIFT_ACTIVE_TRANSLATION]?.[ls.active?.id]?.title,
+        heading:document.getElementById("lessonDetailHeading")?.textContent
+      }));
+      throw new Error("Japanese detail translation did not render: "+JSON.stringify(diagnostic)+"; "+error.message);
+    }
     assert.ok((await page.locator(".lesson-example").first().innerText()).includes(expected.example),target+" example sentence should be translated");
     assert.ok((await page.locator(".lesson-question-title").first().innerText()).includes(expected.question),target+" practice question should be translated");
   }
