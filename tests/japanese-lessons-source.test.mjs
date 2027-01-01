@@ -91,11 +91,11 @@ test("Japanese runtime asset is wired with Production activation disabled",()=>{
  assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
  assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
  const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
- assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja-preview1"));
- assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
- assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
- assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja-preview1"));
- assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
+ assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja-preview2"));
+ assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja2"));
+ assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja2"));
+ assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja-preview2"));
+ assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja2"));
  assert.equal(manifest.packages.lessons.runtimeAsset,"data/japanese-lessons-u4.0.js");
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
  assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_LESSONS'));
