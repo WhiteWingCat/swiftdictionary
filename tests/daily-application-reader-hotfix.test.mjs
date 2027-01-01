@@ -42,11 +42,13 @@ test("starting an activity after a course switch abandons only the stale-languag
 });
 
 
-test("Daily Topic and Application assignment selection is completion-driven, not calendar-driven",()=>{
+test("Daily Topic and Application assignments rotate by local day and exclude only today's completions",()=>{
   const chooser=source.slice(source.indexOf("function chooseContent"),source.indexOf("function resolveSessionContent"));
-  assert.match(chooser,/const available = pool\.filter\(item => !completedIds\.has\(item\.id\)\)/);
-  assert.match(chooser,/available\[\(slot \+ accountOffset\) % available\.length\]/);
-  assert.doesNotMatch(chooser,/baseIndex \+ slot/);
+  assert.match(chooser,/snapshot\.completedToday/);
+  assert.match(chooser,/row\.activity_type === activityType && row\.status === "completed"/);
+  assert.match(chooser,/const selectionPool = available\.length \? available : pool/);
+  assert.match(chooser,/selectionPool\[\(baseIndex \+ slot \+ accountOffset\) % selectionPool\.length\]/);
+  assert.doesNotMatch(chooser,/snapshot\.dailyResults[\s\S]{0,160}completedIds/);
   assert.match(source,/snapshot\.content\[type\] = chooseContent\(type,0\)/);
 });
 
@@ -57,10 +59,13 @@ test("Unfinished Topic, Application and Revision sessions survive local midnight
   assert.match(block,/activeSessions\.push\(session\)/);
 });
 
-test("Daily Revision assignment IDs do not rotate merely because the calendar date changes",()=>{
-  const chooser=source.slice(source.indexOf("function chooseContent"),source.indexOf("function resolveSessionContent"));
-  assert.match(chooser,/const id = \["revision",candidate\.topicId,source\.id\]\.join\(":"\)/);
-  assert.doesNotMatch(chooser,/\["revision",candidate\.topicId,source\.id,day/);
+test("Daily Revision IDs satisfy the approved catalogue contract and use only approved topic/source pairs",()=>{
+  const chooser=source.slice(source.indexOf("function revisionCandidates"),source.indexOf("function accountContentOffset"));
+  assert.match(chooser,/const topics = \[\.\.\.new Set\(applicationPool\.map\(item => item\.topicId\)\.filter\(Boolean\)\)\]/);
+  assert.match(chooser,/if \(!topicPool\.length\) return null/);
+  assert.match(chooser,/\["revision",candidate\.topicId,source\.id,day,String\(slot \+ 1\)\]\.join\(":"\)/);
+  const validator=fs.readFileSync("supabase/migrations/20261114082311_swiftdictionary_update_2_3_0_learning_content_catalog.sql","utf8");
+  assert.match(validator,/\^revision:\(\[a-z0-9-\]\+\):\(\[a-z0-9-\]\+\):\(\[0-9\]\{4\}-\[0-9\]\{2\}-\[0-9\]\{2\}\):\(\[1-9\]\[0-9\]\*\)\$/);
 });
 
 
@@ -68,4 +73,14 @@ test("Premium daily Topic, Application and Revision activities unlock sequential
   assert.ok(source.includes("const newSlots = remaining > 0 && activeRows.length === 0 ? 1 : 0"));
   assert.match(source,/for\(let slot=0;added<newSlots && slot<1;slot\+\+\)/);
   assert.match(source,/one outstanding assignment is shown at a time/);
+});
+
+
+test("Daily session start only reuses a completed content ID within the same local date",()=>{
+  const migration=fs.readFileSync("supabase/migrations/20270101090000_u40_daily_activity_reset_and_revision_start_fix.sql","utf8");
+  assert.match(migration,/v_local_date := \(pg_catalog\.now\(\) at time zone v_timezone\)::date/);
+  assert.match(migration,/and local_date = v_local_date/);
+  const dateAssignment=migration.indexOf("v_local_date := (pg_catalog.now() at time zone v_timezone)::date");
+  const completedLookup=migration.indexOf("status = 'completed'",dateAssignment);
+  assert.ok(dateAssignment>=0 && completedLookup>dateAssignment);
 });
