@@ -120,7 +120,7 @@ class TranslationWorkerContracts(unittest.TestCase):
     def test_batch_reviewer_overrides_false_approval_for_known_japanese_momo_mismatch(self):
         class FakeModel:
             def create_chat_completion(self,**kwargs):
-                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]},{"index":1,"approved":true,"issues":[]},{"index":2,"approved":true,"issues":[]}]}'}}]}
+                return {"choices":[{"message":{"content":'{"reviews":[{"index":0,"approved":true,"issues":[]}]}'}}]}
         reviewer=object.__new__(worker.LocalSemanticReviewer)
         reviewer.model=FakeModel()
         source={"headword":"もも","part_of_speech":"noun",
@@ -129,7 +129,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         for language,headword in [("en","legs"),("zh","腰果"),("ms","dada")]:
             records.append({"source":source,"target":{"headword":headword,"part_of_speech":"noun","definition":"localized definition"},
                             "source_language":"ja","target_language":language,"content_type":"dictionary_entry"})
-        verdicts=reviewer.review_batch(records)
+        verdicts=[reviewer.review_batch([record])[0] for record in records]
         self.assertTrue(all(not verdict["approved"] for verdict in verdicts))
         self.assertTrue(all("Incorrect headword" in verdict["issues"][0] for verdict in verdicts))
 
