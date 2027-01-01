@@ -19,6 +19,7 @@ on:
       - "js/core/feature-loader.js"
       - "lessons.js"
       - "index.html"
+      - "build.sh"
       - "lessons-ui.css"
       - "js/core/language-registry.js"
       - "tests/japanese-lessons-source.test.mjs"
