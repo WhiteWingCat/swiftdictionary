@@ -1,10 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import vm from "node:vm";
 
 const source=JSON.parse(fs.readFileSync("content/languages/ja/lessons/source-content.json","utf8"));
 const translations=JSON.parse(fs.readFileSync("content/languages/ja/lessons/card-translations.json","utf8"));
 const manifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","utf8"));
+const details=JSON.parse(fs.readFileSync("content/languages/ja/lessons/detail-translations.json","utf8"));
+const oldRuntime=fs.readFileSync("data/languages/japanese-lessons-outbound-translations.js","utf8");
+const newRuntime=fs.readFileSync("data/japanese-lessons-u4.0-translations.js","utf8");
+const lessonsRuntime=fs.readFileSync("lessons.js","utf8");
+const contentLoader=fs.readFileSync("js/core/content-loader.js","utf8");
 const targets=["en","zh","ms"];
 
 test("Japanese lesson card translations cover every canonical lesson in all three target languages",()=>{
@@ -34,18 +40,66 @@ test("card translation package does not mutate the Japanese source or practice a
     }
   }
   assert.equal(translations.coverage.translatedLessonCards,source.lessons.length*targets.length);
-  assert.equal(translations.coverage.detailContentStatus,"pending");
+  assert.equal(details.sourceContentVersion,source.contentVersion);
+  assert.deepEqual(details.targets,targets);
+  assert.equal(details.coverage.translatedLessonDetails,15);
+  assert.equal(Object.keys(details.lessons).length,5);
+  for(const lesson of source.lessons.filter(item=>Object.hasOwn(details.lessons,item.id))){
+    for(const target of targets){
+      const translated=details.lessons[lesson.id][target];
+      for(const field of ["topic","title","summary","explanation"])assert.ok(translated[field]?.trim(),`Missing ${target} ${field}: ${lesson.id}`);
+      assert.notEqual(translated.title,lesson.title);
+      assert.equal(translated.points.length,lesson.points.length);
+      assert.equal(translated.examples.length,lesson.examples.length);
+      assert.equal(translated.mistakes.length,lesson.mistakes.length);
+      assert.equal(translated.practices.length,lesson.practices.length);
+      translated.examples.forEach(value=>assert.ok(value.trim()));
+      translated.practices.forEach((practice,index)=>{
+        assert.ok(practice.q.trim());
+        assert.ok(practice.explanation.trim());
+        assert.equal(lesson.practices[index].options.length>=3,true);
+      });
+    }
+  }
+  assert.equal(details.coverage.preserved.includes("practices.answerIndex"),true);
 });
 
 test("Japanese lesson manifest accurately records card and detail translation status",()=>{
   const packageInfo=manifest.packages.lessons;
   assert.equal(packageInfo.translationCatalogue.translatedLessonCards,228);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessons,8);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessonRecords,24);
+  assert.equal(packageInfo.translationCatalogue.remainingDetailLessons,68);
   assert.deepEqual(packageInfo.translationCatalogue.targets,targets);
   for(const target of targets){
     const pair=manifest.translationPairs.find(item=>item.sourceLanguageCode==="ja"&&item.targetLanguageCode===target);
     assert.equal(pair.status,"in-progress-card-catalogue");
   }
   assert.match(packageInfo.translationOwnership,/authored separately in revision-aware repository content/);
-  assert.equal(packageInfo.stagingPreview.translationsIncluded,false);
+  assert.equal(packageInfo.stagingPreview.translationsIncluded,true);
   assert.deepEqual(packageInfo.stagingPreview.translationTargetsPending,targets);
+  assert.deepEqual(packageInfo.stagingPreview.translationTargetsPartial,targets);
+});
+
+test("Japanese outbound runtime combines existing and new detail translations with all card translations",()=>{
+  const sandbox={window:{}};
+  vm.runInNewContext(oldRuntime,sandbox);
+  vm.runInNewContext(newRuntime,sandbox);
+  const detailed=sandbox.window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET;
+  const cards=sandbox.window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET;
+  for(const target of targets){
+    for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives"]){
+      assert.ok(detailed[target][id],"Missing runtime detail overlay "+target+" "+id);
+    }
+    assert.equal(Object.keys(cards[target]).length,76);
+    for(const lesson of source.lessons)assert.ok(cards[target][lesson.id]?.title&&cards[target][lesson.id]?.summary);
+  }
+});
+
+test("Japanese Lessons runtime and content loader apply outbound target overlays without replacing source options",()=>{
+  assert.match(contentLoader,/data\/japanese-lessons-u4\.0-translations\.js\?v=4\.0\.0-ja-outbound1/);
+  assert.match(lessonsRuntime,/SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET\?\.\[translationLanguage\]/);
+  assert.match(lessonsRuntime,/SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET\?\.\[translationLanguage\]/);
+  assert.match(lessonsRuntime,/japaneseOutbound\?\.practices/);
+  assert.match(lessonsRuntime,/options:order\.map\(j=>practiceValue\(q\.options\[j\]/);
 });
