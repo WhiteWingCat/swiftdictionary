@@ -60,8 +60,9 @@ test("Unfinished Topic, Application and Revision sessions survive local midnight
 });
 
 test("Daily Revision IDs satisfy the approved catalogue contract and use only approved topic/source pairs",()=>{
-  const chooser=source.slice(source.indexOf("function revisionCandidates"),source.indexOf("function accountContentOffset"));
-  assert.match(chooser,/const topics = \[\.\.\.new Set\(applicationPool\.map\(item => item\.topicId\)\.filter\(Boolean\)\)\]/);
+  const candidates=source.slice(source.indexOf("function revisionCandidates"),source.indexOf("function accountContentOffset"));
+  const chooser=source.slice(source.indexOf("function chooseContent"),source.indexOf("function resolveSessionContent"));
+  assert.match(candidates,/const topics = \[\.\.\.new Set\(applicationPool\.map\(item => item\.topicId\)\.filter\(Boolean\)\)\]/);
   assert.match(chooser,/if \(!topicPool\.length\) return null/);
   assert.match(chooser,/\["revision",candidate\.topicId,source\.id,day,String\(slot \+ 1\)\]\.join\(":"\)/);
   const validator=fs.readFileSync("supabase/migrations/20261114082311_swiftdictionary_update_2_3_0_learning_content_catalog.sql","utf8");
