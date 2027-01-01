@@ -92,3 +92,25 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  assert.ok(registry.includes('learningCourse:false, translationTarget:true'));
  assert.ok(registry.includes('lessons:false, dailyLearning:false, quiz:false, flashcards:false'));
 });
+
+test("Japanese source lessons preserve the corrected grammar distinctions",()=>{
+ const self=pkg.lessons.find(x=>x.id==="ja.lesson.n5.self-introduction");
+ const plans=pkg.lessons.find(x=>x.id==="ja.lesson.n5.plans");
+ const causative=pkg.lessons.find(x=>x.id==="ja.lesson.n3.causative");
+ const honorific=pkg.lessons.find(x=>x.id==="ja.lesson.n3.honorifics");
+ const result=pkg.lessons.find(x=>x.id==="ja.lesson.n3.purpose-result");
+ const ue=pkg.lessons.find(x=>x.id==="ja.lesson.n2.in-doing");
+ const itaru=pkg.lessons.find(x=>x.id==="ja.lesson.n1.to-the-point");
+ assert.ok(self.points.some(x=>x.includes("わたしは田中です")));
+ assert.ok(!self.points.some(x=>x==="「わたしは名前です」は名前を伝える基本の形です。"));
+ assert.ok(self.practices[1].options.includes("マレーシア出身です。"));
+ assert.ok(plans.title.includes("つもりです")&&plans.title.includes("予定です"));
+ assert.ok(plans.explanation.includes("動詞の辞書形に「つもりです」"));
+ assert.ok(!plans.summary.includes("たいです"));
+ assert.ok(causative.explanation.includes("他動詞では「に」")&&causative.explanation.includes("自動詞では「を」"));
+ assert.ok(honorific.explanation.includes("謙譲語I"));
+ assert.equal(result.topic,"原因・結果");
+ assert.ok(ue.examples[2].phrase.includes("仕事のうえで"));
+ assert.ok(!ue.examples[2].phrase.includes("費用のうえで"));
+ assert.ok(itaru.explanation.includes("動詞の辞書形＋「に至る」"));
+});
