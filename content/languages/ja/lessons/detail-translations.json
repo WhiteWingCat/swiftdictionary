@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 55,
+    "lessons": 60,
     "targets": 3,
-    "translatedLessonDetails": 165,
+    "translatedLessonDetails": 180,
     "fields": [
       "topic",
       "title",
@@ -5826,6 +5826,526 @@
           {
             "q": "Apakah fungsi utama どころか?",
             "explanation": "Ia menyatakan pertentangan yang kuat."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.merely": {
+      "en": {
+        "topic": "Limitation and evaluation",
+        "title": "Use にすぎない to say that something is merely",
+        "summary": "Emphasise that something is limited to a certain scope or degree.",
+        "explanation": "にすぎない means that something is no more than a limited example, amount or degree. It commonly follows nouns and plain verb forms in formal explanations.",
+        "points": [
+          "This is only one example.",
+          "He merely stated his own opinion.",
+          "These numbers are only a guide, so check the situation too."
+        ],
+        "examples": [
+          "This is only part of the investigation.",
+          "I merely explained the facts.",
+          "This figure is for reference only and cannot be used for a final decision."
+        ],
+        "mistakes": [
+          "にすぎない limits the scope or importance of something.",
+          "It is different from expressions that emphasise that something is exactly the main reason."
+        ],
+        "practices": [
+          {
+            "q": "Which expression means “only one example”?",
+            "explanation": "にすぎない limits the scope of the statement."
+          },
+          {
+            "q": "How do you say that you merely explained something?",
+            "explanation": "Use the plain verb form + にすぎない."
+          },
+          {
+            "q": "What does にすぎない mean?",
+            "explanation": "It means “no more than” or “merely”."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "限定与评价",
+        "title": "用「にすぎない」限定范围与程度",
+        "summary": "说明某事并没有超出特定范围或程度，只是其中一例。",
+        "explanation": "「にすぎない」表示某事并不特别，只限于某个范围、程度或例子。它常接名词或动词普通形，用于较正式的文章和说明。",
+        "points": [
+          "这只不过是一个例子。",
+          "他只不过表达了自己的意见。",
+          "这些数字仅供参考，也要确认实际情况。"
+        ],
+        "examples": [
+          "这只是调查的一部分。",
+          "我只不过说明了事实。",
+          "这个数字仅供参考，不能作为最终判断依据。"
+        ],
+        "mistakes": [
+          "「にすぎない」用于限定范围或重要程度。",
+          "它与强调某事正是核心原因的表达不同。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示“只不过是一个例子”？",
+            "explanation": "「にすぎない」用于限定陈述的范围。"
+          },
+          {
+            "q": "如何表达自己只是说明了事实？",
+            "explanation": "动词普通形后接「にすぎない」。"
+          },
+          {
+            "q": "「にすぎない」是什么意思？",
+            "explanation": "它表示“只不过、仅仅”。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Had dan penilaian",
+        "title": "Menggunakan にすぎない untuk mengehadkan sesuatu",
+        "summary": "Tekankan bahawa sesuatu hanya terhad kepada skop atau tahap tertentu.",
+        "explanation": "にすぎない bermaksud sesuatu tidak lebih daripada contoh, jumlah atau tahap yang terhad. Bentuk ini lazimnya mengikuti kata nama dan bentuk biasa kata kerja dalam penerangan formal.",
+        "points": [
+          "Ini hanyalah satu contoh.",
+          "Dia sekadar menyatakan pendapat sendiri.",
+          "Angka ini hanya panduan, jadi semak keadaan sebenar juga."
+        ],
+        "examples": [
+          "Ini hanyalah sebahagian daripada penyiasatan.",
+          "Saya sekadar menerangkan fakta.",
+          "Angka ini hanya untuk rujukan dan tidak boleh digunakan sebagai keputusan akhir."
+        ],
+        "mistakes": [
+          "にすぎない mengehadkan skop atau kepentingan sesuatu.",
+          "Ia berbeza daripada ungkapan yang menegaskan sesuatu sebagai sebab utama."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud “hanya satu contoh”?",
+            "explanation": "にすぎない mengehadkan skop kenyataan."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan bahawa anda sekadar menerangkan sesuatu?",
+            "explanation": "Gunakan bentuk biasa kata kerja + にすぎない."
+          },
+          {
+            "q": "Apakah maksud にすぎない?",
+            "explanation": "Maksudnya “tidak lebih daripada” atau “sekadar”."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.nothing-but": {
+      "en": {
+        "topic": "Strong emphasis",
+        "title": "Use にほかならない to emphasise the true reason",
+        "summary": "State strongly that something is exactly the cause, reason or essence.",
+        "explanation": "にほかならない strongly identifies something as the true reason, cause or essence of a result. It is common in formal writing and speeches.",
+        "points": [
+          "The reason for success is nothing other than everyone's effort.",
+          "This is nothing other than the result of years of experience.",
+          "His statement is nothing other than a warning."
+        ],
+        "examples": [
+          "This success is entirely the result of the whole team's cooperation.",
+          "This change is precisely the result of the society's efforts.",
+          "His silence is nothing other than a sign of opposition."
+        ],
+        "mistakes": [
+          "にほかならない is a strong assertion, not a statement of mere possibility.",
+          "It can contrast with にすぎない, which limits the scope or value."
+        ],
+        "practices": [
+          {
+            "q": "Which expression strongly states that effort was the reason for success?",
+            "explanation": "にほかならない strongly asserts the true reason or essence."
+          },
+          {
+            "q": "Which form emphasises the essence rather than a limited example?",
+            "explanation": "It contrasts with the limiting sense of にすぎない."
+          },
+          {
+            "q": "What does にほかならない mean?",
+            "explanation": "It means “nothing other than exactly that”."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "强调与断定",
+        "title": "用「にほかならない」强调本质与原因",
+        "summary": "强烈指出某个结果或理由正是某个原因。",
+        "explanation": "「にほかならない」用于强调某件事正是某个理由、原因或本质。它常见于正式文章和演讲。",
+        "points": [
+          "成功的原因正是大家的努力。",
+          "这正是多年经验积累的结果。",
+          "他的发言无非是一种警告。"
+        ],
+        "examples": [
+          "这次成功正是全体团队合作的结果。",
+          "这种变化正是社会努力的成果。",
+          "他的沉默正是反对的表示。"
+        ],
+        "mistakes": [
+          "「にほかならない」表示强烈断定，不是单纯的可能性。",
+          "它与限定范围的「にすぎない」形成对比。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达强烈说明成功的原因是努力？",
+            "explanation": "「にほかならない」强烈断定真正的原因或本质。"
+          },
+          {
+            "q": "哪一个形式强调本质而不是限定范围？",
+            "explanation": "它与表示限定的「にすぎない」形成对比。"
+          },
+          {
+            "q": "「にほかならない」是什么意思？",
+            "explanation": "它表示“正是、无非就是”。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Penegasan yang kuat",
+        "title": "Menggunakan にほかならない untuk menegaskan sebab sebenar",
+        "summary": "Nyatakan dengan tegas bahawa sesuatu ialah sebab, punca atau hakikat sebenar.",
+        "explanation": "にほかならない menegaskan bahawa sesuatu benar-benar merupakan sebab, punca atau hakikat sesuatu hasil. Bentuk ini lazim dalam penulisan formal dan ucapan.",
+        "points": [
+          "Sebab kejayaan tidak lain ialah usaha semua orang.",
+          "Ini tidak lain ialah hasil pengalaman bertahun-tahun.",
+          "Kenyataannya tidak lain ialah satu amaran."
+        ],
+        "examples": [
+          "Kejayaan ini semata-mata hasil kerjasama seluruh pasukan.",
+          "Perubahan ini benar-benar hasil usaha masyarakat.",
+          "Sikap diamnya tidak lain ialah tanda penentangan."
+        ],
+        "mistakes": [
+          "にほかならない ialah penegasan yang kuat, bukan sekadar kemungkinan.",
+          "Ia boleh berbeza daripada にすぎない yang mengehadkan skop atau nilai."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menegaskan bahawa usaha ialah sebab kejayaan?",
+            "explanation": "にほかならない menegaskan sebab atau hakikat sebenar."
+          },
+          {
+            "q": "Bentuk manakah menegaskan hakikat dan bukannya contoh terhad?",
+            "explanation": "Ia berbeza daripada maksud terbatas にすぎない."
+          },
+          {
+            "q": "Apakah maksud にほかならない?",
+            "explanation": "Maksudnya “tidak lain daripada itulah”."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.prior-to": {
+      "en": {
+        "topic": "Advance preparation",
+        "title": "Use に先立って to describe preparation beforehand",
+        "summary": "Explain an action or preparation that takes place before an important event.",
+        "explanation": "に先立って describes preparation or another action carried out before an event such as a ceremony, meeting, release or start. It is common in formal situations and connects to nouns or the dictionary form of a verb. A shorter form is に先立ち.",
+        "points": [
+          "We will distribute the materials before the meeting.",
+          "A briefing will be held before the product launch.",
+          "Please check your luggage before departure."
+        ],
+        "examples": [
+          "A briefing was held before the new product launch.",
+          "We will explain the instructions to candidates before the exam.",
+          "We checked everyone's names before departure."
+        ],
+        "mistakes": [
+          "に先立って describes preparation before an important event.",
+          "For simple everyday time order, 前に may sound more natural."
+        ],
+        "practices": [
+          {
+            "q": "Which expression describes a briefing before a launch?",
+            "explanation": "に先立って means before an important event."
+          },
+          {
+            "q": "What does 試験に先立ち mean?",
+            "explanation": "試験に先立ち means before the examination."
+          },
+          {
+            "q": "Which form is suitable for a formal pre-departure check?",
+            "explanation": "Use it for an action carried out before departure."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "事前准备",
+        "title": "用「に先立って」说明事前行动",
+        "summary": "说明在重要事件发生前进行的准备或手续。",
+        "explanation": "「に先立って」表示在某个活动、会议、发售或开始之前，先进行准备或其他行动。它常用于较正式的场合，可以接名词或动词辞书形，也可以缩略为「に先立ち」。",
+        "points": [
+          "会议前先发放资料。",
+          "新产品发售前举行说明会。",
+          "出发前请确认行李。"
+        ],
+        "examples": [
+          "新产品发售前举行了说明会。",
+          "考试前向考生说明注意事项。",
+          "出发前确认了所有人的姓名。"
+        ],
+        "mistakes": [
+          "「に先立って」表示重要事件发生前的准备。",
+          "日常简单的时间顺序有时使用「前に」更自然。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示发售前举行说明会？",
+            "explanation": "「に先立って」表示在重要事件之前。"
+          },
+          {
+            "q": "「試験に先立ち」是什么意思？",
+            "explanation": "「試験に先立ち」表示考试之前。"
+          },
+          {
+            "q": "哪一个形式适合正式表达出发前的确认？",
+            "explanation": "它用于描述出发前进行的行动。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Persediaan awal",
+        "title": "Menggunakan に先立って untuk menerangkan persediaan awal",
+        "summary": "Terangkan tindakan atau persediaan yang dilakukan sebelum sesuatu acara penting.",
+        "explanation": "に先立って menerangkan persediaan atau tindakan lain yang dilakukan sebelum acara seperti majlis, mesyuarat, pelancaran atau permulaan. Bentuk ini lazim dalam situasi formal dan disambungkan kepada kata nama atau kata kerja bentuk kamus. Bentuk ringkasnya ialah に先立ち.",
+        "points": [
+          "Kami akan mengedarkan bahan sebelum mesyuarat.",
+          "Taklimat akan diadakan sebelum pelancaran produk.",
+          "Sila periksa bagasi sebelum berlepas."
+        ],
+        "examples": [
+          "Taklimat diadakan sebelum pelancaran produk baharu.",
+          "Kami akan menerangkan arahan kepada calon sebelum peperiksaan.",
+          "Kami menyemak nama semua orang sebelum berlepas."
+        ],
+        "mistakes": [
+          "に先立って menerangkan persediaan sebelum acara penting.",
+          "Untuk urutan masa harian yang mudah, 前に mungkin lebih semula jadi."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menerangkan taklimat sebelum pelancaran?",
+            "explanation": "に先立って bermaksud sebelum sesuatu acara penting."
+          },
+          {
+            "q": "Apakah maksud 試験に先立ち?",
+            "explanation": "試験に先立ち bermaksud sebelum peperiksaan."
+          },
+          {
+            "q": "Bentuk manakah sesuai bagi pemeriksaan rasmi sebelum berlepas?",
+            "explanation": "Gunakannya bagi tindakan yang dilakukan sebelum berlepas."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.in-doing": {
+      "en": {
+        "topic": "Steps and prerequisites",
+        "title": "Use うえで to show steps or a basis for judgement",
+        "summary": "Describe doing one action before another or state the perspective for a decision.",
+        "explanation": "うえで has two common uses. Verb た-form + うえで describes doing one action first and then taking another action. Noun + のうえで identifies a perspective or condition used as the basis for a judgement.",
+        "points": [
+          "After checking the details, please sign.",
+          "After trying it, please tell me what you think.",
+          "In work, reporting and communication are essential."
+        ],
+        "examples": [
+          "Please read the instructions carefully before applying.",
+          "After discussing it fully, we reached a conclusion.",
+          "From a work perspective, reporting is essential."
+        ],
+        "mistakes": [
+          "Verb た-form + うえで describes a sequence of steps.",
+          "Noun + のうえで expresses a perspective or context."
+        ],
+        "practices": [
+          {
+            "q": "Which form means “read it first, then apply”?",
+            "explanation": "Use た-form + うえで to show a prior step."
+          },
+          {
+            "q": "How do you express “from the perspective of cost”?",
+            "explanation": "Use noun + のうえで to show a perspective."
+          },
+          {
+            "q": "What are the two common uses of うえで?",
+            "explanation": "It can express a sequence or a basis for judgement."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "步骤与判断前提",
+        "title": "用「うえで」表示步骤或判断依据",
+        "summary": "说明先完成某个动作再进行下一步，或指出判断所依据的角度。",
+        "explanation": "「うえで」有两种常见用法。动词た形＋「うえで」表示先完成一个动作，再进行下一个动作。名词＋「のうえで」表示从某个角度或条件出发进行判断。",
+        "points": [
+          "确认内容后，请签名。",
+          "实际使用后，请告诉我感想。",
+          "在工作中，报告与联络不可或缺。"
+        ],
+        "examples": [
+          "请仔细阅读说明后再申请。",
+          "经过充分讨论后，我们得出了结论。",
+          "从工作角度来看，报告与联络不可或缺。"
+        ],
+        "mistakes": [
+          "动词た形＋「うえで」表示行动步骤的先后。",
+          "名词＋「のうえで」表示判断角度或场合。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个形式表示“先阅读，再申请”？",
+            "explanation": "使用た形＋「うえで」表示先完成的步骤。"
+          },
+          {
+            "q": "如何表达“从费用角度来看”？",
+            "explanation": "名词后使用「のうえで」表示某种角度。"
+          },
+          {
+            "q": "「うえで」有哪两种常见用法？",
+            "explanation": "它可以表示行动顺序或判断依据。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Langkah dan prasyarat",
+        "title": "Menggunakan うえで untuk menunjukkan langkah atau asas penilaian",
+        "summary": "Terangkan tindakan yang perlu dilakukan dahulu atau sudut pandangan yang menjadi asas keputusan.",
+        "explanation": "うえで mempunyai dua penggunaan lazim. Kata kerja bentuk た + うえで menerangkan satu tindakan dilakukan dahulu sebelum tindakan seterusnya. Kata nama + のうえで menunjukkan sudut pandangan atau syarat yang menjadi asas penilaian.",
+        "points": [
+          "Selepas menyemak butiran, sila tandatangan.",
+          "Selepas mencubanya, sila beritahu pendapat anda.",
+          "Dalam pekerjaan, pelaporan dan komunikasi sangat penting."
+        ],
+        "examples": [
+          "Sila baca arahan dengan teliti sebelum memohon.",
+          "Selepas berbincang dengan menyeluruh, kami mencapai kesimpulan.",
+          "Dari sudut pekerjaan, pelaporan sangat penting."
+        ],
+        "mistakes": [
+          "Kata kerja bentuk た + うえで menunjukkan urutan langkah.",
+          "Kata nama + のうえで menyatakan sudut pandangan atau konteks."
+        ],
+        "practices": [
+          {
+            "q": "Bentuk manakah bermaksud “baca dahulu, kemudian mohon”?",
+            "explanation": "Gunakan bentuk た + うえで untuk menunjukkan langkah terdahulu."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan “dari sudut kos”?",
+            "explanation": "Gunakan kata nama + のうえで untuk menyatakan sudut pandangan."
+          },
+          {
+            "q": "Apakah dua penggunaan lazim うえで?",
+            "explanation": "Ia boleh menyatakan urutan tindakan atau asas penilaian."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.based-on-fact": {
+      "en": {
+        "topic": "Reasons and evidence",
+        "title": "Use ことから to explain a reason or basis",
+        "summary": "Explain a reason or conclusion based on an observed fact or characteristic.",
+        "explanation": "ことから introduces a fact or characteristic as the basis for a reason, judgement or explanation. It is also used to explain the origin of a name or a conclusion drawn from evidence.",
+        "points": [
+          "This flower is called “red flower” because of its colour.",
+          "We will expand the service because the number of users is increasing.",
+          "They are thought to be siblings because their voices sound alike."
+        ],
+        "examples": [
+          "This area is green because it receives a lot of rain.",
+          "The name comes from its star-like shape.",
+          "We will extend business hours because the number of users is growing."
+        ],
+        "mistakes": [
+          "ことから presents an observable fact or feature as a reason.",
+          "It is most suitable when the basis can be explained, rather than for a personal wish."
+        ],
+        "practices": [
+          {
+            "q": "Which expression explains a name's origin from a feature?",
+            "explanation": "ことから can explain an origin or reason."
+          },
+          {
+            "q": "Which sentence uses increasing users as the basis for a decision?",
+            "explanation": "Use fact + ことから to explain a decision."
+          },
+          {
+            "q": "What is the main role of ことから?",
+            "explanation": "It introduces a reason or basis."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "理由与依据",
+        "title": "用「ことから」说明理由或判断依据",
+        "summary": "根据观察到的事实或特征，说明原因或得出结论。",
+        "explanation": "「ことから」用于把某个事实或特征作为理由、判断或说明的依据，也常用于解释名称的由来或根据证据得出的结论。",
+        "points": [
+          "因为颜色是红色，所以这种花被称为“红花”。",
+          "由于用户增加，我们将扩大服务。",
+          "因为声音相似，大家认为他们是兄弟。"
+        ],
+        "examples": [
+          "因为这个地区雨水多，所以绿意盎然。",
+          "因为形状像星星，所以得到了这个名字。",
+          "由于用户增加，我们将延长营业时间。"
+        ],
+        "mistakes": [
+          "「ことから」把可观察的事实或特征作为理由。",
+          "它适合说明有依据的判断，而不是单纯表达个人愿望。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达根据某种特征解释名称由来？",
+            "explanation": "「ことから」可以解释由来或理由。"
+          },
+          {
+            "q": "哪一个句子以用户增加作为决策依据？",
+            "explanation": "使用“事实＋ことから”说明决定的依据。"
+          },
+          {
+            "q": "「ことから」的主要作用是什么？",
+            "explanation": "它用于引出理由或依据。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Sebab dan bukti",
+        "title": "Menggunakan ことから untuk menerangkan sebab atau asas",
+        "summary": "Terangkan sebab atau kesimpulan berdasarkan fakta atau ciri yang diperhatikan.",
+        "explanation": "ことから memperkenalkan fakta atau ciri sebagai asas bagi sebab, penilaian atau penerangan. Bentuk ini juga digunakan untuk menerangkan asal usul nama atau kesimpulan yang dibuat berdasarkan bukti.",
+        "points": [
+          "Bunga ini dipanggil “bunga merah” kerana warnanya.",
+          "Kami akan memperluas perkhidmatan kerana jumlah pengguna semakin meningkat.",
+          "Mereka dianggap adik-beradik kerana suara mereka hampir sama."
+        ],
+        "examples": [
+          "Kawasan ini menghijau kerana menerima banyak hujan.",
+          "Nama ini diberikan kerana bentuknya menyerupai bintang.",
+          "Kami akan memanjangkan waktu operasi kerana pengguna semakin bertambah."
+        ],
+        "mistakes": [
+          "ことから menggunakan fakta atau ciri yang boleh diperhatikan sebagai sebab.",
+          "Ia sesuai apabila asas boleh diterangkan, bukan sekadar kehendak peribadi."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menerangkan asal usul nama berdasarkan sesuatu ciri?",
+            "explanation": "ことから boleh menerangkan asal usul atau sebab."
+          },
+          {
+            "q": "Ayat manakah menggunakan pertambahan pengguna sebagai asas keputusan?",
+            "explanation": "Gunakan fakta + ことから untuk menerangkan asas sesuatu keputusan."
+          },
+          {
+            "q": "Apakah fungsi utama ことから?",
+            "explanation": "Ia memperkenalkan sebab atau asas."
           }
         ]
       }
