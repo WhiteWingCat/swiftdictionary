@@ -152,6 +152,15 @@ test("Japanese preview activation is blocked on Production and opt-in on branch 
  assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPending,["en","zh","ms"]);
 });
 
+test("Japanese preview bypasses allowance confirmation only for its read-only course",()=>{
+ const confirmation=fs.readFileSync("permanent-lesson-confirmation.js","utf8");
+ assert.match(confirmation,/window\.SWIFT_JAPANESE_LESSONS_PREVIEW === true && window\.SWIFT_ACTIVE_COURSE === "ja"\) return;/);
+ assert.match(confirmation,/event\.stopImmediatePropagation\(\);\s*showDialog\(button\);/);
+ const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+ const build=fs.readFileSync("build.sh","utf8");
+ assert.match(featureLoader,/permanent-lesson-confirmation\.js\?v=2\.8\.0-r5/);
+ assert.match(build,/permanent-lesson-confirmation\[\.\]js\).*2\.8\.0-r5/);
+});
 test("Japanese Lessons preview is explicit, non-production and read-only",()=>{
  const registry=fs.readFileSync("js/core/language-registry.js","utf8");
  const runtime=fs.readFileSync("lessons.js","utf8");
