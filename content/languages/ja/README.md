@@ -7,7 +7,8 @@
 ### Japanese Lessons source package
 
 The in-progress Japanese Lessons catalogue is `content/languages/ja/lessons/source-content.json`:
-- 76 original source lessons: 15 estimated N5, 15 estimated N4, 16 estimated N3, 20 estimated N2 and 10 estimated N1.
+- 76 original source lessons retained: 15 estimated N5, 15 estimated N4, 16 estimated N3, 20 estimated N2 and 10 estimated N1.
+- Accuracy review corrected the N5 self-introduction name template, separated planned intention (`つもりです`) from scheduled plans (`予定です`), clarified causative particles and honorific roles, corrected the N3 cause/result topic label, refined the N2 `うえで` examples and clarified the N1 `に至る` construction. No lessons were removed.
 - 228 practice questions, with three answer-keyed questions per lesson.
 - N5 foundations include greetings, self-introduction, core sentence patterns, demonstratives, location particles, time, polite verbs, adjectives, requests, plans, existence, object marking, desire, ongoing actions and time/place ranges.
 - N4 expansion covers past events, plain forms, comparisons, counters, giving/receiving, action examples, ability, opinions, reasons, polite prohibitions, past experiences, advance preparation, lack of necessity, advice and limited quantities. N3 expansion covers conditionals, causative and causative-passive forms, honorifics, indirect quotation, cause and effect, contrast, changing habits, regret, certainty, expectations, necessity, logical conclusions, concessions, proportional change and paraphrasing. N2 expansion covers formal concession, partial negation, unavoidable action, conditional response, topic scope, accompanying change, discovered results, risk, outcomes after long processes, evidence-based reasoning, emphasis, strong contrast, limitation, prior preparation, procedural prerequisites, factual grounds and difficult hypothetical situations. N1 expansion covers reaching outcomes, unavoidable changes, evidence-based decisions, combined factors, conformity to standards, unconditional scope, concession, parallel activities and unavoidable emotional or social reactions.
@@ -44,6 +45,17 @@ Japanese Dictionary presentation direction:
 - Show supplementary hiragana, katakana and furigana in the expanded word panel according to user preferences.
 - Reuse the existing SwiftDictionary page appearance and responsive Dictionary grid conventions; do not introduce a Japanese-only visual theme.
 
+
+### Japanese Daily Learning source package
+
+The new Japanese-native Daily Learning catalogue is `content/languages/ja/daily-learning/source-content.json`:
+- 20 Daily Topics covering practical usage from estimated N5 through N1.
+- 20 Daily Applications with 60 answer-keyed questions and Japanese explanations.
+- 93 Daily Discovery vocabulary records, with kana readings, Japanese definitions, contextual examples and usage notes. The exact 93-item pool matches the existing server-side Discovery rotation contract (three scheduled entries per day).
+- Daily Revision is adaptive rather than a separate static list. It derives 20 revision topics from the application catalogue and learner outcomes, and uses date-and-slot revision identities accepted by the server catalogue validator.
+- The runtime adapter generates `data/japanese-daily-learning.js`; the content loader is prepared to fetch it for the Japanese course. The Japanese course remains inactive and Daily Learning remains runtime-disabled.
+- The package is Japanese-source-only. English, Simplified Chinese and Malaysian Standard Malay translations remain separate Translation Bus outputs and are not embedded in the source catalogue.
+- Validator: `scripts/japanese/validate-japanese-daily-learning.mjs`; tests: `tests/japanese-daily-learning-source.test.mjs`.
 
 ## U3.10 Japanese support for existing courses
 
