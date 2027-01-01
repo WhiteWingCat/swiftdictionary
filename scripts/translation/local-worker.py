@@ -736,6 +736,8 @@ class LocalSemanticReviewer:
         targets={item.get("target_language") for item in records if isinstance(item,dict)}
         if not targets or len(records)!=sum(1 for item in records if isinstance(item,dict)):
             raise ValueError("Semantic review batch must contain valid target-language records")
+        if len(targets)!=1:
+            raise ValueError("Semantic review batch must contain exactly one target language")
         if not targets.issubset(LANGS):
             raise ValueError("Unsupported target language in semantic review batch")
         content_types={item.get("content_type") for item in records}
@@ -1541,13 +1543,15 @@ def run_queue(limit,bridge,model_factory=None,content_type="dictionary_entry"):
                     "target_language":group_target,"content_type":group_kind,
                 })
             if group_candidates:
-                review_candidates_by_group.setdefault((group_kind,group_source),[]).extend(group_candidates)
+                # Keep each target language in its own reviewer batch. The compact
+                # reviewer can confuse headwords across languages when a single
+                # prompt mixes English, Chinese and Malay records.
+                review_candidates_by_group.setdefault((group_kind,group_source,group_target),[]).extend(group_candidates)
 
-        # The reviewer supports mixed target languages with per-record language
-        # metadata and target-specific fluency guidance. Combine target groups
-        # into one bounded inference to avoid repeating the same 4B model setup
-        # and prompt overhead three times for a ten-job claim.
-        for (review_kind,review_source),review_candidates in review_candidates_by_group.items():
+        # Reviewer calls remain bounded by ten records and model context, but each
+        # call now evaluates only one target language to prevent cross-language
+        # hallucinations and false rejections.
+        for (review_kind,review_source,review_target),review_candidates in review_candidates_by_group.items():
             # Size chunks from the exact translatable-field projection sent to the
             # reviewer, not the full source objects containing immutable metadata.
             # A ten-job claim can use one inference when it fits; the model-token

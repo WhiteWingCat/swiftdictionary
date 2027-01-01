@@ -13,6 +13,8 @@ class TranslationWorkerContracts(unittest.TestCase):
     def test_smoke_batches_target_languages_separately_and_deterministically(self):
         source=Path("scripts/translation/local-worker.py").read_text(encoding="utf-8")
         self.assertIn('review_groups=tuple((language,) for language in ("en","zh","ms","ja"))',source)
+        self.assertIn('review_candidates_by_group.setdefault((group_kind,group_source,group_target),[])',source)
+        self.assertIn('for (review_kind,review_source,review_target),review_candidates in review_candidates_by_group.items():',source)
         self.assertIn("Malay 'pintu' and Japanese 'ドア'",source)
         self.assertIn("Malay 'tingkap' and Japanese '窓'",source)
         self.assertIn('"review_batches":4',source)
@@ -423,7 +425,7 @@ class TranslationWorkerContracts(unittest.TestCase):
         self.assertIn("target headword meaning 'window' is materially wrong",prompt)
         self.assertIn("literal calques",prompt)
 
-    def test_batch_reviewer_supports_mixed_targets_with_language_specific_guidance(self):
+    def test_batch_reviewer_rejects_mixed_target_languages(self):
         class FakeModel:
             def __init__(self): self.calls=[]
             def create_chat_completion(self,**kwargs):
@@ -439,12 +441,9 @@ class TranslationWorkerContracts(unittest.TestCase):
              "target":{"headword":"ドア","part_of_speech":"名詞","definition":"出入りするために開閉する部分です。"},
              "source_language":"en","target_language":"ja","content_type":"dictionary_entry"},
         ]
-        result=reviewer.review_batch(records)
-        self.assertEqual(result,[{"approved":True,"issues":[]},{"approved":True,"issues":[]}])
-        self.assertEqual(len(reviewer.model.calls),1)
-        prompt=reviewer.model.calls[0]["messages"][0]["content"]
-        self.assertIn("Malaysian Standard Malay fluency calibration",prompt)
-        self.assertIn("Japanese fluency calibration",prompt)
+        with self.assertRaisesRegex(ValueError,"exactly one target language"):
+            reviewer.review_batch(records)
+        self.assertEqual(reviewer.model.calls,[])
 
 
     def test_batch_reviewer_uses_source_context_for_japanese_kana_homophones(self):
@@ -485,7 +484,7 @@ class TranslationWorkerContracts(unittest.TestCase):
             records.append({
                 "source":{"headword":"学校","definition":"日本語の説明文です。"*45},
                 "target":{"headword":"school","definition":"A place for learning. "*45},
-                "source_language":"ja","target_language":("en","zh","ms")[index%3],
+                "source_language":"ja","target_language":"en",
                 "content_type":"dictionary_entry",
             })
         result=reviewer.review_batch(records)
