@@ -3391,7 +3391,7 @@ Lessons and Quiz use one text anchor and size. */
         const personalTestAccess = personalTestQ.error ? false : personalTestQ.data === true;
         const prefs = prefsQ.data || {learning_language:course,translation_language:translationLanguage,timezone:browserTimezone()};
         const preferenceSelectionChanged = preferenceSelectionVersionAtStart !== coursePreferenceSelectionVersion;
-        const safeLearningLanguage=activeLanguage(prefs.learning_language)?prefs.learning_language:course;
+        const safeLearningLanguage=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja"?"ja":activeLanguage(prefs.learning_language)?prefs.learning_language:course;
         const safeTranslationLanguage=activeTranslationLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
         const activeLearningLanguage=preferenceSelectionChanged?course:safeLearningLanguage;
         const effectivePrefs={...prefs,learning_language:safeLearningLanguage,translation_language:safeTranslationLanguage};
