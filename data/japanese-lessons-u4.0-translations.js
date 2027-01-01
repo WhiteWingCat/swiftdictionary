@@ -869,6 +869,180 @@ const japaneseLessonOutboundBatch = {
           "explanation": "してはいけない expresses prohibition."
         }
       ]
+    },
+    "ja.lesson.n4.advice": {
+      "topic": "Giving advice",
+      "title": "Give advice with ほうがいい",
+      "summary": "Recommend a helpful action gently instead of giving a strong command.",
+      "explanation": "Use a verb in the た-form + ほうがいいです to recommend doing something. Use the ない-form + ほうがいいです to recommend not doing something. For example, 早く寝たほうがいいです means “You should go to bed early”, while 無理をしないほうがいいです means “You should not overdo it”. This pattern is advice, not a direct order.",
+      "points": [
+        "Positive advice: verb た-form + ほうがいい.",
+        "Negative advice: verb ない-form + ほうがいいです.",
+        "Use the pattern to make a gentle recommendation, not a forceful command."
+      ],
+      "examples": [
+        "If you are tired, you should rest for a while.",
+        "You should check important documents carefully.",
+        "You should avoid drinking coffee late at night."
+      ],
+      "mistakes": [
+        "Use the た-form for positive advice and the ない-form for negative advice.",
+        "ほうがいい is advice or a recommendation, not an order."
+      ],
+      "practices": [
+        {
+          "q": "What is the advice form of 休みます?",
+          "explanation": "Positive advice uses the た-form + ほうがいい."
+        },
+        {
+          "q": "Which sentence advises someone not to stay up late?",
+          "explanation": "Negative advice uses the ない-form + ほうがいいです."
+        },
+        {
+          "q": "What is the function of ほうがいい?",
+          "explanation": "ほうがいい is used to recommend a desirable action."
+        }
+      ]
+    },
+    "ja.lesson.n4.only-left": {
+      "topic": "Limiting what remains",
+      "title": "Use しか～ない to emphasise a limited amount",
+      "summary": "Emphasise that only a certain amount or choice is available and nothing else.",
+      "explanation": "しか is followed by a negative form and emphasises that the amount, range or choice is limited to the stated item. 百円しかありません means “I have only one hundred yen”. だけ can also mean “only” and can appear in affirmative sentences, but しか normally requires a negative form.",
+      "points": [
+        "財布に百円しかありません: I have only one hundred yen in my wallet.",
+        "今日は水しか飲みませんでした: I drank only water today.",
+        "一人しか来ませんでした: Only one person came."
+      ],
+      "examples": [
+        "I could study for only thirty minutes today.",
+        "There are only eggs in the refrigerator.",
+        "Only five people attended the meeting."
+      ],
+      "mistakes": [
+        "しか is normally used with a negative form.",
+        "だけ and しか～ない have similar meanings but use different sentence patterns."
+      ],
+      "practices": [
+        {
+          "q": "How do you say that you have only one hundred yen using しか?",
+          "explanation": "しか is followed by a negative form: 百円しかありません."
+        },
+        {
+          "q": "How do you say that only one person came?",
+          "explanation": "Use しか + negative form to limit the number of people or things."
+        },
+        {
+          "q": "Which form normally follows しか?",
+          "explanation": "A negative form normally follows しか."
+        }
+      ]
+    },
+    "ja.lesson.n3.conditionals": {
+      "topic": "Conditional expressions",
+      "title": "Talk about conditions with と, ば, たら and なら",
+      "summary": "Learn the basic differences between four common Japanese conditional forms.",
+      "explanation": "Japanese has several ways to express conditions. と is often used for natural results or fixed relationships. ば can describe a general relationship between a condition and its result. たら can refer to a specific situation or to what happens after something else. なら often responds to a topic or assumption raised by the listener and is useful for making suggestions.",
+      "points": [
+        "春になると、花が咲きます: When spring comes, flowers bloom.",
+        "時間があれば、手伝います: If I have time, I will help.",
+        "駅に着いたら、電話してください: Please call when you arrive at the station.",
+        "京都へ行くなら、秋がおすすめです: If you are going to Kyoto, autumn is recommended."
+      ],
+      "examples": [
+        "A natural result that happens repeatedly.",
+        "An action that will happen if a condition is met.",
+        "A request to do something after arriving at a particular place."
+      ],
+      "mistakes": [
+        "と is not normally used when the result expresses the speaker's intention or a request.",
+        "なら often responds to the listener's topic or assumption; it is not simply a marker of time order."
+      ],
+      "practices": [
+        {
+          "q": "Which sentence describes a natural result?",
+          "explanation": "と is often used for natural results or established relationships."
+        },
+        {
+          "q": "Which form fits a request to call after arriving at the station?",
+          "explanation": "たら can describe a specific action that happens before a request."
+        },
+        {
+          "q": "Which form is natural when making a suggestion based on the listener's plan to visit Hokkaido?",
+          "explanation": "なら is suitable for a suggestion based on a topic raised by the listener."
+        }
+      ]
+    },
+    "ja.lesson.n3.causative": {
+      "topic": "Causative forms",
+      "title": "Say that you make or let someone do something",
+      "summary": "Use causative forms to describe situations where one person makes or allows another person to act.",
+      "explanation": "The causative form can mean that someone makes another person do something or allows them to do it. For godan verbs, change the final sound to the あ-row and add せる (読む → 読ませる). For ichidan verbs, remove る and add させる (食べる → 食べさせる). する becomes させる, and 来る becomes 来させる. The person who performs the action is often marked with に for transitive verbs and を for intransitive verbs, although the particle depends on the verb and sentence pattern. Context determines whether the meaning is permission, instruction or compulsion.",
+      "points": [
+        "Godan: 読む → 読ませる.",
+        "Ichidan: 食べる → 食べさせる.",
+        "Irregular: する → させる; 来る → 来させる.",
+        "With many transitive verbs, the person made to act is marked by に: 子どもに本を読ませる.",
+        "With many intransitive verbs, を is often used: 子どもを外で遊ばせる."
+      ],
+      "examples": [
+        "The teacher made the students write an essay.",
+        "My mother makes the child eat vegetables.",
+        "The manager made me attend the meeting."
+      ],
+      "mistakes": [
+        "Do not confuse causative forms with passive forms.",
+        "The particle in a causative sentence can be に or を depending on the verb type and sentence structure."
+      ],
+      "practices": [
+        {
+          "q": "What is the causative form of 読む?",
+          "explanation": "The godan verb 読む becomes 読ませる."
+        },
+        {
+          "q": "What is the causative form of 食べる?",
+          "explanation": "The ichidan verb 食べる becomes 食べさせる."
+        },
+        {
+          "q": "What is the causative form of する?",
+          "explanation": "The irregular verb する becomes させる."
+        }
+      ]
+    },
+    "ja.lesson.n3.causative-passive": {
+      "topic": "Causative-passive forms",
+      "title": "Describe being made to do something",
+      "summary": "Use causative-passive forms to talk about an action someone else made you perform, often unwillingly.",
+      "explanation": "The causative-passive form describes being told or made by another person to perform an action. It often conveys inconvenience, burden or reluctance, as in 長い時間待たされました (I was made to wait for a long time). Godan verbs also have shorter forms such as 書かされる, but learn the standard form first.",
+      "points": [
+        "書く → 書かせられる.",
+        "食べる → 食べさせられる.",
+        "する → させられる.",
+        "来る → 来させられる."
+      ],
+      "examples": [
+        "When I was a child, I was made to eat vegetables every day.",
+        "I was made to write a long report for the meeting.",
+        "Even though it was a holiday, I was made to come to the office."
+      ],
+      "mistakes": [
+        "The causative-passive combines させる and a passive form; it is different from an ordinary passive sentence.",
+        "The causative-passive of 来る is 来させられる."
+      ],
+      "practices": [
+        {
+          "q": "What is the causative-passive form of 食べる?",
+          "explanation": "Add the passive ending to 食べさせる to form 食べさせられる."
+        },
+        {
+          "q": "What is the causative-passive form of する?",
+          "explanation": "The causative-passive form of する is させられる."
+        },
+        {
+          "q": "Which sentence says that someone was made to do unwanted work?",
+          "explanation": "させられました indicates that another person made the subject perform the action."
+        }
+      ]
     }
   },
   "zh": {
@@ -1740,6 +1914,180 @@ const japaneseLessonOutboundBatch = {
           "explanation": "「してはいけない」表示禁止。"
         }
       ]
+    },
+    "ja.lesson.n4.advice": {
+      "topic": "提出建议",
+      "title": "用「ほうがいい」委婉地提出建议",
+      "summary": "以委婉的方式建议对方采取有益的行动，而不是强硬命令。",
+      "explanation": "提出建议时，肯定建议使用动词た形＋「ほうがいいです」，否定建议使用动词ない形＋「ほうがいいです」。例如「早く寝たほうがいいです」表示“最好早点睡”，“無理をしないほうがいいです”表示“最好不要勉强自己”。这种表达用于提出建议，而不是直接命令。",
+      "points": [
+        "肯定建议：动词た形＋「ほうがいい」。",
+        "否定建议：动词ない形＋「ほうがいいです」。",
+        "这种句型用于委婉建议，不是强硬命令。"
+      ],
+      "examples": [
+        "如果你很累，最好休息一会儿。",
+        "重要文件最好仔细确认。",
+        "最好不要在深夜喝咖啡。"
+      ],
+      "mistakes": [
+        "肯定建议使用た形，否定建议使用ない形。",
+        "「ほうがいい」表示建议或推荐，不是命令。"
+      ],
+      "practices": [
+        {
+          "q": "「休みます」的建议形式是哪一个？",
+          "explanation": "肯定建议使用た形＋「ほうがいい」。"
+        },
+        {
+          "q": "哪一个句子建议对方不要熬夜？",
+          "explanation": "否定建议使用ない形＋「ほうがいいです」。"
+        },
+        {
+          "q": "「ほうがいい」的作用是什么？",
+          "explanation": "「ほうがいい」用于建议采取更合适的行动。"
+        }
+      ]
+    },
+    "ja.lesson.n4.only-left": {
+      "topic": "限定范围",
+      "title": "用「しか～ない」强调数量有限",
+      "summary": "强调只有某个数量或选项，除此之外没有其他。",
+      "explanation": "「しか」后面通常接否定形式，强调数量、范围或选择仅限于所说的内容。「百円しかありません」表示“只有一百日元”。「だけ」也可以表示“只有”，并且能用于肯定句；但「しか」通常必须与否定形式搭配。",
+      "points": [
+        "「財布に百円しかありません」：钱包里只有一百日元。",
+        "「今日は水しか飲みませんでした」：我今天只喝了水。",
+        "「一人しか来ませんでした」：只有一个人来了。"
+      ],
+      "examples": [
+        "我今天只能学习三十分钟。",
+        "冰箱里只有鸡蛋。",
+        "只有五个人参加了会议。"
+      ],
+      "mistakes": [
+        "「しか」通常与否定形式搭配。",
+        "「だけ」和「しか～ない」意思相近，但句型结构不同。"
+      ],
+      "practices": [
+        {
+          "q": "如何用「しか」表达“只有一百日元”？",
+          "explanation": "「しか」后接否定形式：「百円しかありません」。"
+        },
+        {
+          "q": "如何表达“只有一个人来了”？",
+          "explanation": "使用「しか＋否定形」限定人数或物品数量。"
+        },
+        {
+          "q": "「しか」后面通常接哪种形式？",
+          "explanation": "「しか」后面通常需要否定形式。"
+        }
+      ]
+    },
+    "ja.lesson.n3.conditionals": {
+      "topic": "条件表达",
+      "title": "用「と」「ば」「たら」「なら」表达条件",
+      "summary": "学习四种常见日语条件表达的基本区别。",
+      "explanation": "日语有多种表达条件的方式。「と」常用于自然发生的结果或固定关系。「ば」可以说明一般性的条件与结果关系。「たら」可以用于具体情境，也可以表示某事发生之后。「なら」常用于回应对方提出的话题或前提，并且经常用于提出建议。",
+      "points": [
+        "「春になると、花が咲きます」：春天一到，花就会开放。",
+        "「時間があれば、手伝います」：如果有时间，我会帮忙。",
+        "「駅に着いたら、電話してください」：到车站后请打电话。",
+        "「京都へ行くなら、秋がおすすめです」：如果要去京都，推荐秋天。"
+      ],
+      "examples": [
+        "自然且反复发生的结果。",
+        "满足某个条件后将采取的行动。",
+        "到达特定地点后提出的请求。"
+      ],
+      "mistakes": [
+        "当结果表示说话者的意志或请求时，通常不使用「と」。",
+        "「なら」常用于承接对方的话题或前提，不只是表示时间先后。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个句子表示自然发生的结果？",
+          "explanation": "「と」常用于自然结果或固定关系。"
+        },
+        {
+          "q": "到达车站后请打电话，应该使用哪一种形式？",
+          "explanation": "「たら」可以表示某个具体动作完成后再提出请求。"
+        },
+        {
+          "q": "当对方说要去北海道时，哪一种形式适合提出建议？",
+          "explanation": "「なら」适合根据对方提出的话题来给出建议。"
+        }
+      ]
+    },
+    "ja.lesson.n3.causative": {
+      "topic": "使役形",
+      "title": "表达让别人做某事或允许别人做某事",
+      "summary": "使用使役形说明一个人让另一个人采取行动或允许对方行动的情况。",
+      "explanation": "使役形可以表示让别人做某事，也可以表示允许别人做某事。五段动词将词尾变为「あ」段，再加「せる」（読む→読ませる）。一段动词去掉「る」，加「させる」（食べる→食べさせる）。「する」变为「させる」，「来る」变为「来させる」。执行动作的人在他动词句中常用「に」表示，在自动词句中常用「を」表示，但具体助词取决于动词和句型。究竟表示许可、指示还是强迫，需要根据语境判断。",
+      "points": [
+        "五段动词：読む→読ませる。",
+        "一段动词：食べる→食べさせる。",
+        "不规则动词：する→させる；来る→来させる。",
+        "许多他动词句用「に」表示执行动作的人：子どもに本を読ませる。",
+        "许多自动词句常用「を」：子どもを外で遊ばせる。"
+      ],
+      "examples": [
+        "老师让学生写作文。",
+        "妈妈让孩子吃蔬菜。",
+        "部长让我参加会议。"
+      ],
+      "mistakes": [
+        "不要把使役形与被动形混淆。",
+        "使役句中的助词可能是「に」或「を」，取决于动词类型和句型。"
+      ],
+      "practices": [
+        {
+          "q": "「読む」的使役形是哪一个？",
+          "explanation": "五段动词「読む」变为「読ませる」。"
+        },
+        {
+          "q": "「食べる」的使役形是哪一个？",
+          "explanation": "一段动词「食べる」变为「食べさせる」。"
+        },
+        {
+          "q": "「する」的使役形是哪一个？",
+          "explanation": "不规则动词「する」变为「させる」。"
+        }
+      ]
+    },
+    "ja.lesson.n3.causative-passive": {
+      "topic": "使役被动形",
+      "title": "表达被迫做不想做的事情",
+      "summary": "使用使役被动形描述自己被别人要求或迫使去做某个动作的经历。",
+      "explanation": "使役被动形表示自己受到别人的要求或安排，不得不采取某个行动。它常带有麻烦、负担或不情愿的语气，例如「長い時間待たされました」（我被迫等了很长时间）。五段动词也有「書かされる」等较短形式，但应先掌握标准形式。",
+      "points": [
+        "書く→書かせられる。",
+        "食べる→食べさせられる。",
+        "する→させられる。",
+        "来る→来させられる。"
+      ],
+      "examples": [
+        "小时候，我每天都被要求吃蔬菜。",
+        "我被要求为会议写一份很长的报告。",
+        "明明是假日，我却被要求到公司上班。"
+      ],
+      "mistakes": [
+        "使役被动形由使役形式与被动形式组合而成，与普通被动句不同。",
+        "「来る」的使役被动形是「来させられる」。"
+      ],
+      "practices": [
+        {
+          "q": "「食べる」的使役被动形是哪一个？",
+          "explanation": "在「食べさせる」后加被动词尾，形成「食べさせられる」。"
+        },
+        {
+          "q": "「する」的使役被动形是哪一个？",
+          "explanation": "「する」的使役被动形是「させられる」。"
+        },
+        {
+          "q": "哪一个句子表示被迫做不想做的工作？",
+          "explanation": "「させられました」表示主语被别人要求或迫使采取行动。"
+        }
+      ]
     }
   },
   "ms": {
@@ -2609,6 +2957,180 @@ const japaneseLessonOutboundBatch = {
         {
           "q": "Bentuk manakah menyatakan larangan?",
           "explanation": "してはいけない menyatakan larangan."
+        }
+      ]
+    },
+    "ja.lesson.n4.advice": {
+      "topic": "Memberi nasihat",
+      "title": "Memberi nasihat dengan ほうがいい",
+      "summary": "Cadangkan tindakan yang bermanfaat secara lembut dan bukannya memberikan arahan keras.",
+      "explanation": "Untuk mencadangkan seseorang melakukan sesuatu, gunakan kata kerja bentuk た + ほうがいいです. Untuk mencadangkan supaya sesuatu tidak dilakukan, gunakan bentuk ない + ほうがいいです. Contohnya, 早く寝たほうがいいです bermaksud “Anda patut tidur awal”, manakala 無理をしないほうがいいです bermaksud “Anda tidak patut memaksa diri”. Pola ini menyampaikan nasihat, bukannya arahan langsung.",
+      "points": [
+        "Nasihat positif: kata kerja bentuk た + ほうがいい.",
+        "Nasihat negatif: kata kerja bentuk ない + ほうがいいです.",
+        "Gunakan pola ini untuk cadangan yang lembut, bukan arahan keras."
+      ],
+      "examples": [
+        "Jika anda letih, anda patut berehat sebentar.",
+        "Anda patut menyemak dokumen penting dengan teliti.",
+        "Anda patut mengelakkan kopi pada lewat malam."
+      ],
+      "mistakes": [
+        "Gunakan bentuk た untuk nasihat positif dan bentuk ない untuk nasihat negatif.",
+        "ほうがいい menyatakan nasihat atau cadangan, bukannya arahan."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk nasihat bagi 休みます?",
+          "explanation": "Nasihat positif menggunakan bentuk た + ほうがいい."
+        },
+        {
+          "q": "Ayat manakah menasihatkan seseorang supaya tidak berjaga hingga lewat malam?",
+          "explanation": "Nasihat negatif menggunakan bentuk ない + ほうがいいです."
+        },
+        {
+          "q": "Apakah fungsi ほうがいい?",
+          "explanation": "ほうがいい digunakan untuk mencadangkan tindakan yang lebih baik."
+        }
+      ]
+    },
+    "ja.lesson.n4.only-left": {
+      "topic": "Mengehadkan jumlah yang tinggal",
+      "title": "Menggunakan しか～ない untuk menekankan jumlah yang terhad",
+      "summary": "Tekankan bahawa hanya jumlah atau pilihan tertentu yang ada dan tiada yang lain.",
+      "explanation": "しか diikuti bentuk negatif dan menegaskan bahawa jumlah, skop atau pilihan terhad kepada perkara yang disebut. 百円しかありません bermaksud “Saya hanya mempunyai seratus yen”. だけ juga boleh bermaksud “sahaja” dan boleh digunakan dalam ayat positif, tetapi しか biasanya memerlukan bentuk negatif.",
+      "points": [
+        "財布に百円しかありません: Saya hanya mempunyai seratus yen di dalam dompet.",
+        "今日は水しか飲みませんでした: Saya hanya minum air hari ini.",
+        "一人しか来ませんでした: Hanya seorang yang datang."
+      ],
+      "examples": [
+        "Saya hanya dapat belajar selama tiga puluh minit hari ini.",
+        "Hanya telur yang ada di dalam peti sejuk.",
+        "Hanya lima orang menghadiri mesyuarat itu."
+      ],
+      "mistakes": [
+        "しか biasanya digunakan bersama bentuk negatif.",
+        "だけ dan しか～ない mempunyai maksud yang hampir sama tetapi menggunakan pola ayat yang berbeza."
+      ],
+      "practices": [
+        {
+          "q": "Bagaimanakah hendak menyatakan bahawa anda hanya mempunyai seratus yen dengan しか?",
+          "explanation": "しか diikuti bentuk negatif: 百円しかありません."
+        },
+        {
+          "q": "Bagaimanakah hendak menyatakan bahawa hanya seorang yang datang?",
+          "explanation": "Gunakan しか + bentuk negatif untuk mengehadkan bilangan orang atau benda."
+        },
+        {
+          "q": "Bentuk manakah biasanya mengikuti しか?",
+          "explanation": "Bentuk negatif biasanya mengikuti しか."
+        }
+      ]
+    },
+    "ja.lesson.n3.conditionals": {
+      "topic": "Ungkapan bersyarat",
+      "title": "Menyatakan syarat dengan と, ば, たら dan なら",
+      "summary": "Pelajari perbezaan asas antara empat bentuk bersyarat bahasa Jepun yang lazim.",
+      "explanation": "Bahasa Jepun mempunyai beberapa cara untuk menyatakan syarat. と sering digunakan untuk hasil semula jadi atau hubungan yang tetap. ば boleh menerangkan hubungan umum antara syarat dengan hasilnya. たら boleh merujuk kepada keadaan tertentu atau perkara yang berlaku selepas sesuatu tindakan. なら sering membalas topik atau andaian yang dikemukakan oleh pendengar dan sesuai digunakan untuk memberi cadangan.",
+      "points": [
+        "春になると、花が咲きます: Apabila musim bunga tiba, bunga akan berkembang.",
+        "時間があれば、手伝います: Jika saya ada masa, saya akan membantu.",
+        "駅に着いたら、電話してください: Sila telefon selepas tiba di stesen.",
+        "京都へ行くなら、秋がおすすめです: Jika anda pergi ke Kyoto, musim luruh disyorkan."
+      ],
+      "examples": [
+        "Hasil semula jadi yang berlaku berulang kali.",
+        "Perbuatan yang akan dilakukan apabila sesuatu syarat dipenuhi.",
+        "Permintaan untuk melakukan sesuatu selepas tiba di tempat tertentu."
+      ],
+      "mistakes": [
+        "と biasanya tidak digunakan apabila hasilnya menyatakan niat penutur atau permintaan.",
+        "なら sering membalas topik atau andaian pendengar dan bukan sekadar penanda turutan masa."
+      ],
+      "practices": [
+        {
+          "q": "Ayat manakah menerangkan hasil yang berlaku secara semula jadi?",
+          "explanation": "と sering digunakan untuk hasil semula jadi atau hubungan yang tetap."
+        },
+        {
+          "q": "Bentuk manakah sesuai untuk permintaan menelefon selepas tiba di stesen?",
+          "explanation": "たら boleh menerangkan tindakan tertentu yang berlaku sebelum sesuatu permintaan."
+        },
+        {
+          "q": "Bentuk manakah sesuai untuk memberi cadangan apabila pendengar merancang pergi ke Hokkaido?",
+          "explanation": "なら sesuai untuk cadangan berdasarkan topik yang dikemukakan oleh pendengar."
+        }
+      ]
+    },
+    "ja.lesson.n3.causative": {
+      "topic": "Bentuk kausatif",
+      "title": "Menyatakan seseorang disuruh atau dibenarkan melakukan sesuatu",
+      "summary": "Gunakan bentuk kausatif untuk menerangkan keadaan apabila seseorang menyuruh atau membenarkan orang lain bertindak.",
+      "explanation": "Bentuk kausatif boleh bermaksud seseorang menyuruh orang lain melakukan sesuatu atau membenarkan mereka melakukannya. Bagi kata kerja godan, tukarkan bunyi akhir kepada baris あ dan tambahkan せる (読む → 読ませる). Bagi kata kerja ichidan, buang る dan tambahkan させる (食べる → 食べさせる). する menjadi させる dan 来る menjadi 来させる. Orang yang melakukan perbuatan sering ditandakan dengan に bagi kata kerja transitif dan を bagi kata kerja tak transitif, walaupun partikelnya bergantung pada kata kerja dan pola ayat. Konteks menentukan sama ada maksudnya kebenaran, arahan atau paksaan.",
+      "points": [
+        "Godan: 読む → 読ませる.",
+        "Ichidan: 食べる → 食べさせる.",
+        "Tidak sekata: する → させる; 来る → 来させる.",
+        "Bagi banyak kata kerja transitif, orang yang melakukan perbuatan ditandakan dengan に: 子どもに本を読ませる.",
+        "Bagi banyak kata kerja tak transitif, を sering digunakan: 子どもを外で遊ばせる."
+      ],
+      "examples": [
+        "Guru menyuruh pelajar menulis karangan.",
+        "Ibu menyuruh anak makan sayur.",
+        "Ketua jabatan menyuruh saya menghadiri mesyuarat."
+      ],
+      "mistakes": [
+        "Jangan kelirukan bentuk kausatif dengan bentuk pasif.",
+        "Partikel dalam ayat kausatif boleh menjadi に atau を bergantung pada jenis kata kerja dan struktur ayat."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk kausatif bagi 読む?",
+          "explanation": "Kata kerja godan 読む menjadi 読ませる."
+        },
+        {
+          "q": "Apakah bentuk kausatif bagi 食べる?",
+          "explanation": "Kata kerja ichidan 食べる menjadi 食べさせる."
+        },
+        {
+          "q": "Apakah bentuk kausatif bagi する?",
+          "explanation": "Kata kerja tidak sekata する menjadi させる."
+        }
+      ]
+    },
+    "ja.lesson.n3.causative-passive": {
+      "topic": "Bentuk kausatif-pasif",
+      "title": "Menerangkan keadaan dipaksa melakukan sesuatu",
+      "summary": "Gunakan bentuk kausatif-pasif untuk menceritakan perbuatan yang dilakukan kerana disuruh atau dipaksa oleh orang lain, selalunya tanpa rela.",
+      "explanation": "Bentuk kausatif-pasif menerangkan keadaan apabila seseorang disuruh atau dipaksa oleh orang lain untuk melakukan sesuatu. Bentuk ini sering membawa maksud kesulitan, beban atau keengganan, seperti 長い時間待たされました (Saya terpaksa menunggu untuk masa yang lama). Kata kerja godan juga mempunyai bentuk pendek seperti 書かされる, tetapi pelajari bentuk standard dahulu.",
+      "points": [
+        "書く → 書かせられる.",
+        "食べる → 食べさせられる.",
+        "する → させられる.",
+        "来る → 来させられる."
+      ],
+      "examples": [
+        "Semasa kecil, saya dipaksa makan sayur setiap hari.",
+        "Saya disuruh menulis laporan yang panjang untuk mesyuarat.",
+        "Walaupun hari cuti, saya dipaksa datang ke pejabat."
+      ],
+      "mistakes": [
+        "Bentuk kausatif-pasif menggabungkan させる dengan bentuk pasif dan berbeza daripada ayat pasif biasa.",
+        "Bentuk kausatif-pasif bagi 来る ialah 来させられる."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk kausatif-pasif bagi 食べる?",
+          "explanation": "Tambahkan akhiran pasif pada 食べさせる untuk membentuk 食べさせられる."
+        },
+        {
+          "q": "Apakah bentuk kausatif-pasif bagi する?",
+          "explanation": "Bentuk kausatif-pasif bagi する ialah させられる."
+        },
+        {
+          "q": "Ayat manakah menyatakan seseorang dipaksa melakukan kerja yang tidak diingini?",
+          "explanation": "させられました menunjukkan bahawa penutur dipaksa melakukan perbuatan oleh orang lain."
         }
       ]
     }
