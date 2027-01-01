@@ -409,3 +409,8 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Added detailed Japanese-to-English, Simplified Chinese and Malaysian Standard Malay translations for five more N5 lessons: polite requests/permission, intentions and plans, existence/location, the object particle を, and expressing wants with たいです.
 - Cumulative detail coverage is 13/76 lessons per target (39 lesson-target records), including the three earlier records in the original outbound catalogue. All 76 lesson cards remain translated in all three targets (228 card records). 63 lessons still need detailed translations per target.
 - Regression checks now include both N5 detail batches and verify field counts, example coverage, practice question/explanation coverage, preservation of source answer choices and answer indexes, merged runtime coverage, and card fallback for all 76 lessons.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 03)
+- Completed detailed translations for the final two N5 lessons (ongoing actions/habits and から/まで ranges) and began the N4 curriculum with past events, plain forms and comparisons.
+- Cumulative detail coverage is now 18/76 lessons per target (54 lesson-target records), including all 15 N5 lessons and the first three N4 lessons. The remaining detail backlog is 58 lessons per target. All 76 card titles/summaries remain complete across English, Simplified Chinese and Malaysian Standard Malay.
+- The detailed overlay continues to preserve the source Japanese examples, kana readings, romaji, practice choices and answer indexes while translating the explanatory and practice-support text.
