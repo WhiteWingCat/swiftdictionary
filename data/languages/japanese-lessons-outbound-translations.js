@@ -165,4 +165,5 @@
     }
   };
   window.SWIFT_JAPANESE_LESSON_TRANSLATIONS = Object.freeze(translations);
+  window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze(translations);
 })();
