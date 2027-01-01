@@ -82,7 +82,7 @@ test("generated Japanese Lessons runtime asset matches the canonical source pack
  assert.equal(actual,renderJapaneseLessonsAsset(pkg),"Regenerate the runtime asset after changing Japanese lesson source content.");
 });
 
-test("Japanese runtime asset is wired without activating the course",()=>{
+test("Japanese runtime asset is wired with Production activation disabled",()=>{
  const loader=fs.readFileSync("js/core/content-loader.js","utf8");
  const runtime=fs.readFileSync("lessons.js","utf8");
  const registry=fs.readFileSync("js/core/language-registry.js","utf8");
