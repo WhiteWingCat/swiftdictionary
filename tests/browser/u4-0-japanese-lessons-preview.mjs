@@ -56,6 +56,8 @@ try {
   assert.equal(await page.locator("#lessonLibrary").isVisible(),true,"Japanese lesson library should be visible signed out");
   assert.equal(await page.locator("#dailyLearningPage").isVisible(),false,"Daily Learning must remain disabled");
   await page.waitForFunction(() => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.en && window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET?.ms, null, {timeout:30000});
+  await page.locator("#translationSelect").selectOption("ms");
+  await page.waitForFunction(()=>window.SWIFT_ACTIVE_TRANSLATION==="ms",null,{timeout:10000});
   for(const target of ["en","zh","ms"]){
     await page.locator("#translationSelect").selectOption(target);
     const expected=target==="en"?"Giving advice with ほうがいい":target==="zh"?"用「ほうがいい」提出建议":"Memberi nasihat dengan ほうがいい";
