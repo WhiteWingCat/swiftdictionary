@@ -61,7 +61,7 @@ try {
   for(const target of ["en","zh","ms"]){
     await page.locator("#translationSelect").selectOption(target);
     await page.waitForFunction(code=>window.SWIFT_ACTIVE_TRANSLATION===code,target,{timeout:10000});
-    const expected=target==="en"?"Giving advice with ほうがいい":target==="zh"?"用「ほうがいい」提出建议":"Memberi nasihat dengan ほうがいい";
+    const expected=target==="en"?"Give advice with ほうがいい":target==="zh"?"用「ほうがいい」提出建议":"Memberi nasihat dengan ほうがいい";
     await page.waitForFunction(({id,text})=>{
       const card=document.querySelector('#lessonCards .lesson-card[data-lesson-id="'+id+'"]');
       return card?.querySelector("h3")?.textContent.includes(text);
