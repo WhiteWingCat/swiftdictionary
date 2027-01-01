@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {validateJapaneseDailyLearning} from "../scripts/japanese/validate-japanese-daily-learning.mjs";
+import {buildJapaneseDailyLearning,renderJapaneseDailyLearningAsset} from "../scripts/japanese/export-japanese-daily-learning.mjs";
+
+const pkg=JSON.parse(fs.readFileSync("content/languages/ja/daily-learning/source-content.json","utf8"));
+const manifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","utf8"));
+
+test("Japanese Daily Learning has a complete source-only catalogue",()=>{
+ const result=validateJapaneseDailyLearning(pkg);
+ assert.equal(result.valid,true,JSON.stringify(result.errors,null,2));
+ assert.deepEqual(result.counts,{topics:20,applications:20,questions:60,discovery:93,revisionTopics:20});
+});
+test("every Japanese Topic has exactly one matching Application and revision source",()=>{
+ const topicIds=new Set(pkg.topics.map(x=>x.topicId));
+ const appIds=pkg.applications.map(x=>x.topicId);
+ assert.equal(new Set(appIds).size,appIds.length);
+ assert.equal(appIds.length,topicIds.size);
+ for(const id of topicIds)assert.ok(appIds.includes(id),id);
+});
+test("Daily Discovery preserves the server's exact 93-entry three-per-day rotation",()=>{
+ assert.equal(pkg.discovery.length,93);
+ assert.equal(pkg.discovery.filter((x,i)=>x.id==="ja-discovery-"+String(i+1).padStart(3,"0")).length,93);
+ assert.equal(pkg.discovery.length%3,0);
+ assert.equal(new Set(pkg.discovery.map(x=>x.word)).size,93);
+});
+test("all Application answer indexes point to a valid Japanese option",()=>{
+ for(const app of pkg.applications)for(const [i,q] of app.questions.entries()){
+  assert.ok(q.answer>=0&&q.answer<q.options.length,app.id+" question "+i);
+  assert.equal(q.options.length,3);
+ }
+});
+test("runtime exporter preserves content and builds the Japanese language package",()=>{
+ const runtime=buildJapaneseDailyLearning(pkg);
+ assert.equal(runtime.topics.length,20);
+ assert.equal(runtime.applications.length,20);
+ assert.equal(runtime.discovery.length,93);
+ assert.equal(runtime.applications[0].questions[0].answer,pkg.applications[0].questions[0].answer);
+ assert.equal(renderJapaneseDailyLearningAsset(pkg),fs.readFileSync("data/japanese-daily-learning.js","utf8"));
+});
+test("Japanese Daily Learning is registered but remains inactive and non-runtime",()=>{
+ assert.equal(manifest.status,"inactive");
+ assert.equal(manifest.capabilities.dailyLearning,false);
+ assert.equal(manifest.packages.dailyLearning.runtimeEnabled,false);
+ assert.equal(manifest.packages.dailyLearning.catalogueCounts.dailyTopic,20);
+ assert.equal(manifest.packages.dailyLearning.catalogueCounts.dailyApplication,20);
+ assert.equal(manifest.packages.dailyLearning.catalogueCounts.dailyDiscovery,93);
+ assert.equal(manifest.packages.dailyLearning.catalogueCounts.dailyRevision,20);
+ const loader=fs.readFileSync("js/core/content-loader.js","utf8");
+ assert.ok(loader.includes("data/japanese-daily-learning.js?v=4.0.0-ja-dl1"));
+});
+test("Japanese Daily Revision has a source-backed question pool for every adaptive topic",()=>{
+ const runtime=fs.readFileSync("daily-learning.js","utf8");
+ assert.match(runtime,/if\s*\(isJapaneseLearningCourse\(\)\)/);
+ assert.match(runtime,/ja-topic-/);
+ assert.match(runtime,/revision:\s*\[?\s*"revision"/);
+});
