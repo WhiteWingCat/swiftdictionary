@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 35,
+    "lessons": 40,
     "targets": 3,
-    "translatedLessonDetails": 105,
+    "translatedLessonDetails": 120,
     "fields": [
       "topic",
       "title",
@@ -3743,6 +3743,526 @@
           {
             "q": "Bentuk manakah menyatakan usaha tidak makan makanan manis?",
             "explanation": "Gunakan bentuk ない + ようにする untuk menerangkan usaha mengelakkan sesuatu."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.regret": {
+      "en": {
+        "topic": "Regret",
+        "title": "Express regret with ばよかった",
+        "summary": "Look back on a past choice and say what you wish you had or had not done.",
+        "explanation": "ばよかった expresses regret that a different action would have been better. The negative pattern なければよかった means that you regret doing something and wish you had not done it. These forms are often used when reflecting on your own decisions and experiences.",
+        "points": [
+          "Positive regret: verb ば-form + よかった.",
+          "Negative regret: verb ない-form without い + ければよかった.",
+          "Use these patterns to reflect on past actions, not future plans."
+        ],
+        "examples": [
+          "I should have brought an umbrella.",
+          "I should have studied more yesterday.",
+          "I should not have bought it in such a hurry."
+        ],
+        "mistakes": [
+          "ばよかった expresses regret; it does not mean the past action can now be changed.",
+          "なければよかった expresses regret about an action that was actually done."
+        ],
+        "practices": [
+          {
+            "q": "Which form expresses regret about not sleeping enough?",
+            "explanation": "Use ばよかった to regret an action that was not done."
+          },
+          {
+            "q": "Which form says you regret buying something?",
+            "explanation": "Use なければよかった to regret an action that was done."
+          },
+          {
+            "q": "What does ばよかった express?",
+            "explanation": "The pattern expresses regret about a past choice."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "后悔与反省",
+        "title": "用「ばよかった」表达后悔",
+        "summary": "回顾过去的选择，表达当时应该做或不应该做某事的心情。",
+        "explanation": "「ばよかった」表示后悔当时没有采取更好的行动。否定形式「なければよかった」表示后悔自己做了某事，希望当时没有那样做。这些表达常用于反思自己的过去决定和经历。",
+        "points": [
+          "肯定后悔：动词ば形＋「よかった」。",
+          "否定后悔：动词ない形去掉「い」＋「ければよかった」。",
+          "这些句型用于回顾过去，而不是表达未来计划。"
+        ],
+        "examples": [
+          "我应该带伞来的。",
+          "我昨天应该多学习一些。",
+          "我不应该那么匆忙地买下它。"
+        ],
+        "mistakes": [
+          "「ばよかった」表达后悔，不能改变已经发生的过去。",
+          "「なければよかった」表示后悔自己已经做过的动作。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个形式表示后悔自己睡得不够？",
+            "explanation": "没有做某事而感到后悔时使用「ばよかった」。"
+          },
+          {
+            "q": "哪一个形式表示后悔买了某样东西？",
+            "explanation": "做了某事而感到后悔时使用「なければよかった」。"
+          },
+          {
+            "q": "「ばよかった」表达什么？",
+            "explanation": "这个句型表达对过去选择的后悔。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Penyesalan",
+        "title": "Menyatakan penyesalan dengan ばよかった",
+        "summary": "Imbas kembali pilihan lampau dan nyatakan perkara yang sepatutnya atau tidak sepatutnya dilakukan.",
+        "explanation": "ばよかった menyatakan penyesalan bahawa tindakan lain sepatutnya dilakukan. Pola negatif なければよかった bermaksud penutur menyesal kerana telah melakukan sesuatu dan berharap perkara itu tidak dilakukan. Bentuk ini sering digunakan ketika menilai keputusan dan pengalaman sendiri pada masa lalu.",
+        "points": [
+          "Penyesalan positif: kata kerja bentuk ば + よかった.",
+          "Penyesalan negatif: bentuk ない tanpa い + ければよかった.",
+          "Gunakan pola ini untuk menilai perbuatan lampau, bukan rancangan masa hadapan."
+        ],
+        "examples": [
+          "Saya sepatutnya membawa payung.",
+          "Saya sepatutnya belajar lebih banyak semalam.",
+          "Saya tidak sepatutnya membelinya dengan tergesa-gesa."
+        ],
+        "mistakes": [
+          "ばよかった menyatakan penyesalan dan tidak bermaksud perbuatan lampau boleh diubah.",
+          "なければよかった menyatakan penyesalan terhadap perbuatan yang telah dilakukan."
+        ],
+        "practices": [
+          {
+            "q": "Bentuk manakah menyatakan penyesalan kerana tidak cukup tidur?",
+            "explanation": "Gunakan ばよかった apabila menyesal kerana tidak melakukan sesuatu."
+          },
+          {
+            "q": "Bentuk manakah menyatakan anda menyesal membeli sesuatu?",
+            "explanation": "Gunakan なければよかった apabila menyesal kerana telah melakukan sesuatu."
+          },
+          {
+            "q": "Apakah maksud ばよかった?",
+            "explanation": "Pola ini menyatakan penyesalan terhadap pilihan lampau."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.certainty": {
+      "en": {
+        "topic": "Strong certainty",
+        "title": "Express strong belief with に違いない",
+        "summary": "State a strong conclusion based on evidence or circumstances.",
+        "explanation": "に違いない expresses the speaker's strong belief that something is almost certainly true. It connects to plain forms of verbs and い-adjectives, and to nouns or な-adjectives in appropriate forms. Use it when there is a reason for the conclusion; for a weaker possibility, use かもしれない instead.",
+        "points": [
+          "Use に違いない for a strong, evidence-based conclusion.",
+          "It is stronger than かもしれない.",
+          "Use context and appropriate noun/adjective connections."
+        ],
+        "examples": [
+          "The lights are on, so someone must be home.",
+          "He practises every day, so he must become skilled.",
+          "That person wearing the uniform must be a station employee."
+        ],
+        "mistakes": [
+          "に違いない expresses strong certainty, not just a possibility.",
+          "Do not confuse noun connections such as 医者に違いない with adjective patterns."
+        ],
+        "practices": [
+          {
+            "q": "Which expression shows strong certainty?",
+            "explanation": "に違いない expresses a strong conclusion based on evidence."
+          },
+          {
+            "q": "How do you strongly infer that he is a doctor?",
+            "explanation": "Attach に違いない directly to a noun such as 医者."
+          },
+          {
+            "q": "Which form is stronger than かもしれない?",
+            "explanation": "に違いない is stronger than かもしれない."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "强烈确信与推测",
+        "title": "用「に違いない」表达强烈确信",
+        "summary": "根据证据或情况，表达自己认为几乎可以确定的判断。",
+        "explanation": "「に違いない」表示说话者有充分根据，强烈确信某事几乎肯定为真。它可以接动词和い形容词普通形，也可以按相应形式接名词或な形容词。使用时应有一定依据；如果只是较弱的可能性，可以使用「かもしれない」。",
+        "points": [
+          "有较强依据的判断使用「に違いない」。",
+          "它比「かもしれない」语气更肯定。",
+          "名词和形容词要使用合适的连接形式。"
+        ],
+        "examples": [
+          "因为灯亮着，家里一定有人。",
+          "他每天练习，肯定会变得熟练。",
+          "穿着那种制服的人一定是车站工作人员。"
+        ],
+        "mistakes": [
+          "「に違いない」表示强烈确信，不只是一般可能性。",
+          "注意名词连接形式，例如「医者に違いない」。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示强烈确信？",
+            "explanation": "「に違いない」表示根据证据得出的强烈判断。"
+          },
+          {
+            "q": "如何强烈推测“他一定是医生”？",
+            "explanation": "名词后可以直接接「に違いない」，例如「医者に違いない」。"
+          },
+          {
+            "q": "哪一个形式比「かもしれない」更肯定？",
+            "explanation": "「に違いない」比「かもしれない」更肯定。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Keyakinan yang kuat",
+        "title": "Menyatakan keyakinan kuat dengan に違いない",
+        "summary": "Nyatakan kesimpulan yang kuat berdasarkan bukti atau keadaan.",
+        "explanation": "に違いない menyatakan keyakinan kuat penutur bahawa sesuatu hampir pasti benar. Bentuk ini disambungkan kepada bentuk biasa kata kerja dan kata adjektif い, serta bentuk yang sesuai bagi kata nama dan kata adjektif な. Gunakannya apabila terdapat alasan yang menyokong kesimpulan; bagi kemungkinan yang lebih lemah, gunakan かもしれない.",
+        "points": [
+          "Gunakan に違いない untuk kesimpulan kuat berdasarkan bukti.",
+          "Maksudnya lebih yakin daripada かもしれない.",
+          "Gunakan bentuk sambungan kata nama dan kata adjektif yang betul."
+        ],
+        "examples": [
+          "Lampu sedang menyala, jadi tentu ada seseorang di rumah.",
+          "Dia berlatih setiap hari, jadi tentu dia akan menjadi mahir.",
+          "Orang yang memakai pakaian seragam itu tentu pekerja stesen."
+        ],
+        "mistakes": [
+          "に違いない menyatakan keyakinan kuat, bukan sekadar kemungkinan.",
+          "Jangan kelirukan sambungan kata nama seperti 医者に違いない dengan pola kata adjektif."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menunjukkan keyakinan kuat?",
+            "explanation": "に違いない menyatakan kesimpulan kuat berdasarkan bukti."
+          },
+          {
+            "q": "Bagaimanakah hendak membuat kesimpulan kuat bahawa dia seorang doktor?",
+            "explanation": "Sambungkan に違いない terus kepada kata nama seperti 医者."
+          },
+          {
+            "q": "Bentuk manakah lebih kuat daripada かもしれない?",
+            "explanation": "に違いない lebih yakin daripada かもしれない."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.expectation": {
+      "en": {
+        "topic": "Expectation and certainty",
+        "title": "Use はずだ for an expected result",
+        "summary": "Explain what should be true based on information, plans or logical reasons.",
+        "explanation": "はずだ expresses an expectation that something should be true based on what the speaker knows or on an established plan. はずがない strongly expresses that something is impossible or cannot be true. はずだったのに can describe a result that did not match the expectation.",
+        "points": [
+          "Use はずだ for an expectation based on evidence or plans.",
+          "Use はずがない for a strong negative expectation.",
+          "Use はずだったのに when reality differs from what was expected."
+        ],
+        "examples": [
+          "The train should arrive at nine.",
+          "Tanaka should be at the office today.",
+          "The keys should have been on the desk, but I cannot find them."
+        ],
+        "mistakes": [
+          "はずだ is based on information or reasoning, not merely a wish.",
+          "Check the connection form for nouns and な-adjectives."
+        ],
+        "practices": [
+          {
+            "q": "Which expression describes an expected result based on a schedule?",
+            "explanation": "はずだ expresses an expectation based on information."
+          },
+          {
+            "q": "Which form says that something cannot possibly happen?",
+            "explanation": "はずがない strongly denies a possibility."
+          },
+          {
+            "q": "Which form shows that reality differed from an expectation?",
+            "explanation": "はずだったのに expresses a mismatch between expectation and reality."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "理所当然与预期",
+        "title": "用「はずだ」表达理应如此的判断",
+        "summary": "根据已知信息、计划或逻辑理由，说明自己认为理应发生的事情。",
+        "explanation": "「はずだ」表示根据说话者掌握的信息或既定计划，认为某事理应如此。「はずがない」强烈表示某事不可能发生或不可能为真。「はずだったのに」则用于说明实际结果与原本预期不同。",
+        "points": [
+          "根据证据或计划作出预期时使用「はずだ」。",
+          "强烈否定某种可能性时使用「はずがない」。",
+          "实际情况与预期不同可使用「はずだったのに」。"
+        ],
+        "examples": [
+          "电车应该九点到。",
+          "田中今天应该在公司。",
+          "钥匙本来应该在桌上，但我找不到。"
+        ],
+        "mistakes": [
+          "「はずだ」根据信息或推理作出判断，不只是表达愿望。",
+          "注意名词和な形容词的连接形式。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达根据时刻表说明预期结果？",
+            "explanation": "「はずだ」表示基于信息作出的预期。"
+          },
+          {
+            "q": "哪一个形式表示某事绝不可能发生？",
+            "explanation": "「はずがない」强烈否定某种可能性。"
+          },
+          {
+            "q": "哪一个形式表示现实与预期不符？",
+            "explanation": "「はずだったのに」表示预期与现实之间的差异。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Jangkaan dan kepastian",
+        "title": "Menggunakan はずだ untuk menyatakan jangkaan",
+        "summary": "Terangkan perkara yang sepatutnya benar berdasarkan maklumat, rancangan atau alasan logik.",
+        "explanation": "はずだ menyatakan jangkaan bahawa sesuatu sepatutnya benar berdasarkan pengetahuan penutur atau rancangan yang telah ditetapkan. はずがない menyatakan dengan kuat bahawa sesuatu mustahil atau tidak mungkin benar. はずだったのに menerangkan keadaan apabila hasil sebenar tidak menepati jangkaan.",
+        "points": [
+          "Gunakan はずだ bagi jangkaan berdasarkan bukti atau rancangan.",
+          "Gunakan はずがない bagi jangkaan negatif yang kuat.",
+          "Gunakan はずだったのに apabila realiti berbeza daripada jangkaan."
+        ],
+        "examples": [
+          "Kereta api sepatutnya tiba pada pukul sembilan.",
+          "Tanaka sepatutnya berada di pejabat hari ini.",
+          "Kunci itu sepatutnya berada di atas meja, tetapi saya tidak menemuinya."
+        ],
+        "mistakes": [
+          "はずだ berdasarkan maklumat atau alasan, bukan sekadar kehendak.",
+          "Semak bentuk sambungan bagi kata nama dan kata adjektif な."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menyatakan jangkaan berdasarkan jadual?",
+            "explanation": "はずだ menyatakan jangkaan berdasarkan maklumat."
+          },
+          {
+            "q": "Bentuk manakah menyatakan sesuatu mustahil berlaku?",
+            "explanation": "はずがない menafikan sesuatu kemungkinan dengan kuat."
+          },
+          {
+            "q": "Bentuk manakah menunjukkan realiti berbeza daripada jangkaan?",
+            "explanation": "はずだったのに menunjukkan perbezaan antara jangkaan dengan realiti."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.no-need": {
+      "en": {
+        "topic": "No necessity",
+        "title": "Reassure someone with ことはない",
+        "summary": "Explain that an action is unnecessary and help someone feel at ease.",
+        "explanation": "ことはない means that there is no need to perform an action. It can reassure someone, as in 心配することはありません (there is no need to worry). わざわざ来ることはない means that going to the trouble of coming is unnecessary. Distinguish this pattern from ことがない, which can describe lack of experience or frequency.",
+        "points": [
+          "ことはない means an action is unnecessary.",
+          "It can be used to reassure someone.",
+          "わざわざ～ことはない says there is no need to go to extra trouble."
+        ],
+        "examples": [
+          "There is still time, so you do not need to hurry.",
+          "You do not need to worry.",
+          "You do not have to come all the way to the station to meet me."
+        ],
+        "mistakes": [
+          "ことはない expresses lack of necessity, not lack of ability.",
+          "ことがない can have a different meaning, such as lack of experience."
+        ],
+        "practices": [
+          {
+            "q": "Which expression means “There is no need to worry”?",
+            "explanation": "ことはありません says that an action is unnecessary."
+          },
+          {
+            "q": "Which form says there is no need to buy something unnecessarily?",
+            "explanation": "Use ことはない to say that buying something is not necessary."
+          },
+          {
+            "q": "Which pattern expresses lack of necessity?",
+            "explanation": "急ぐことはない means there is no need to hurry."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "没有必要",
+        "title": "用「ことはない」表示不必做某事",
+        "summary": "说明某个动作没有必要进行，也可以借此让对方安心。",
+        "explanation": "「ことはない」表示没有必要做某个动作。例如「心配することはありません」表示“不必担心”。「わざわざ来ることはない」表示没有必要特意跑一趟。要注意区分「ことがない」，后者可能表示没有经历过某事或某种频率。",
+        "points": [
+          "「ことはない」表示某个动作没有必要。",
+          "可以用来安慰或让对方安心。",
+          "「わざわざ～ことはない」表示没有必要特意费事。"
+        ],
+        "examples": [
+          "还有时间，不必着急。",
+          "不必担心。",
+          "你不必特意到车站来接我。"
+        ],
+        "mistakes": [
+          "「ことはない」表示没有必要，不是没有能力。",
+          "「ことがない」可能有其他意思，例如缺乏某种经历。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示“不必担心”？",
+            "explanation": "「ことはありません」表示某个动作没有必要。"
+          },
+          {
+            "q": "哪一个形式表示不必特意购买某物？",
+            "explanation": "使用「ことはない」表达没有必要购买。"
+          },
+          {
+            "q": "哪一个句型表示没有必要？",
+            "explanation": "「急ぐことはない」表示不必着急。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Tidak perlu",
+        "title": "Menenangkan seseorang dengan ことはない",
+        "summary": "Terangkan bahawa sesuatu perbuatan tidak diperlukan dan bantu seseorang berasa lega.",
+        "explanation": "ことはない bermaksud tiada keperluan untuk melakukan sesuatu. Bentuk ini boleh menenangkan seseorang, seperti 心配することはありません (Anda tidak perlu risau). わざわざ来ることはない bermaksud tidak perlu bersusah payah datang. Bezakan pola ini daripada ことがない yang boleh menyatakan ketiadaan pengalaman atau kekerapan.",
+        "points": [
+          "ことはない menyatakan sesuatu perbuatan tidak diperlukan.",
+          "Ia boleh digunakan untuk menenangkan seseorang.",
+          "わざわざ～ことはない bermaksud tidak perlu bersusah payah."
+        ],
+        "examples": [
+          "Masih ada masa, jadi anda tidak perlu tergesa-gesa.",
+          "Anda tidak perlu risau.",
+          "Anda tidak perlu datang jauh-jauh ke stesen untuk menjemput saya."
+        ],
+        "mistakes": [
+          "ことはない menyatakan tiada keperluan, bukannya tiada keupayaan.",
+          "ことがない boleh membawa maksud lain seperti tiada pengalaman."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud “Anda tidak perlu risau”?",
+            "explanation": "ことはありません menyatakan sesuatu perbuatan tidak diperlukan."
+          },
+          {
+            "q": "Bentuk manakah menyatakan tidak perlu membeli sesuatu?",
+            "explanation": "Gunakan ことはない untuk menyatakan bahawa pembelian tidak diperlukan."
+          },
+          {
+            "q": "Pola manakah menyatakan ketiadaan keperluan?",
+            "explanation": "急ぐことはない bermaksud tidak perlu tergesa-gesa."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.logical-conclusion": {
+      "en": {
+        "topic": "Logical conclusions",
+        "title": "Use わけだ to explain a conclusion",
+        "summary": "Show that a result makes sense after hearing a reason or receiving information.",
+        "explanation": "わけだ expresses a conclusion that becomes understandable from the information or reason just given. It can show that the speaker now understands why something happened. わけではない is a partial negation meaning that something is not necessarily so, rather than a complete denial.",
+        "points": [
+          "Use わけだ for a conclusion that follows from a reason.",
+          "It can express understanding or realisation.",
+          "わけではない means “not necessarily”, a partial rather than total denial."
+        ],
+        "examples": [
+          "You practise every day, so that explains why you are good at it.",
+          "The train stopped, so that is why you were late.",
+          "I like Japanese food, but I do not eat it every day."
+        ],
+        "mistakes": [
+          "わけだ is a reasoned conclusion, not a future plan.",
+          "わけではない does not deny everything; it means that something is not always or necessarily true."
+        ],
+        "practices": [
+          {
+            "q": "Which expression shows that a reason now makes sense?",
+            "explanation": "わけです expresses a conclusion understood from a reason."
+          },
+          {
+            "q": "Which form means “not necessarily”?",
+            "explanation": "わけではありません is a partial negation."
+          },
+          {
+            "q": "How do you conclude that someone was late because the train stopped?",
+            "explanation": "遅れたわけですね shows that the reason explains the result."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "逻辑结论",
+        "title": "用「わけだ」说明由理由得出的结论",
+        "summary": "根据前面提供的信息或理由，表达自己理解了某个结果。",
+        "explanation": "「わけだ」表示根据前面给出的信息或理由，可以理解为什么会出现某个结果，也可以表达恍然大悟的心情。「わけではない」是部分否定，意思是“不一定如此”，并非完全否定。",
+        "points": [
+          "根据理由得出结论时使用「わけだ」。",
+          "可以表达理解或恍然大悟。",
+          "「わけではない」表示“不一定”，属于部分否定。"
+        ],
+        "examples": [
+          "你每天练习，难怪这么熟练。",
+          "原来电车停运了，难怪你迟到了。",
+          "我喜欢日本料理，但不是每天都吃。"
+        ],
+        "mistakes": [
+          "「わけだ」表示根据理由得出的结论，不是未来计划。",
+          "「わけではない」并非全部否定，而是表示不一定或并非总是如此。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示听到理由后恍然大悟？",
+            "explanation": "「わけです」表示根据理由理解了某个结论。"
+          },
+          {
+            "q": "哪一个形式表示“不一定”？",
+            "explanation": "「わけではありません」表示部分否定。"
+          },
+          {
+            "q": "如何说明电车停运就是迟到的原因？",
+            "explanation": "「遅れたわけですね」表示理解了迟到的原因。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Kesimpulan logik",
+        "title": "Menggunakan わけだ untuk menerangkan kesimpulan",
+        "summary": "Tunjukkan bahawa sesuatu hasil dapat difahami selepas mendengar sebab atau menerima maklumat.",
+        "explanation": "わけだ menyatakan kesimpulan yang menjadi jelas berdasarkan maklumat atau sebab yang diberikan. Bentuk ini boleh menunjukkan bahawa penutur kini memahami sebab sesuatu berlaku. わけではない ialah penafian separa yang bermaksud sesuatu tidak semestinya begitu, bukannya penafian sepenuhnya.",
+        "points": [
+          "Gunakan わけだ bagi kesimpulan yang mengikuti sesuatu sebab.",
+          "Ia boleh menyatakan pemahaman atau kesedaran.",
+          "わけではない bermaksud “tidak semestinya”, iaitu penafian separa."
+        ],
+        "examples": [
+          "Anda berlatih setiap hari, jadi patutlah anda mahir.",
+          "Kereta api berhenti, jadi itulah sebab anda lewat.",
+          "Saya suka makanan Jepun, tetapi saya tidak memakannya setiap hari."
+        ],
+        "mistakes": [
+          "わけだ ialah kesimpulan berdasarkan alasan, bukan rancangan masa hadapan.",
+          "わけではない tidak menafikan semuanya; maksudnya sesuatu tidak semestinya benar."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah menunjukkan bahawa sesuatu sebab kini masuk akal?",
+            "explanation": "わけです menyatakan kesimpulan yang difahami daripada sesuatu sebab."
+          },
+          {
+            "q": "Bentuk manakah bermaksud “tidak semestinya”?",
+            "explanation": "わけではありません ialah penafian separa."
+          },
+          {
+            "q": "Bagaimanakah hendak membuat kesimpulan bahawa kereta api yang berhenti menyebabkan seseorang lewat?",
+            "explanation": "遅れたわけですね menunjukkan bahawa sebab itu menerangkan hasilnya."
           }
         ]
       }
