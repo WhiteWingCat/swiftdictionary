@@ -1050,10 +1050,11 @@ const japaneseLessonOutboundBatch = {
       "summary": "Choose respectful or humble forms according to whose action you describe.",
       "explanation": "Respectful language raises the status of the listener or the person being discussed. Humble language lowers the speaker's own action to show respect. いらっしゃる is respectful; 伺う is humble language for visiting or asking. These forms differ from the polite です・ます endings.",
       "points": [
-        "Respectful forms elevate another person's action.",
-        "Humble forms lower the speaker's own action.",
-        "行く・来る・いる → いらっしゃる.",
-        "訪問する・尋ねる → 伺う."
+        "Respectful language elevates the actions of the listener or person being discussed.",
+        "Humble language lowers the speaker's own actions to show respect.",
+        "行く・来る・いる → いらっしゃる (respectful).",
+        "訪問する・尋ねる → 伺う (humble form I).",
+        "Polite です・ます endings have a different role from respectful and humble forms."
       ],
       "examples": [
         "The teacher has already gone home.",
@@ -1085,9 +1086,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Use と言っていました, かどうか and question word + か to report what people say.",
       "explanation": "Report a statement by putting its content in plain form before と言っていました. Embed a yes-or-no question with かどうか. For a question containing a question word, use the question word followed by か. 来るかどうか分かりません means “I do not know whether they will come”.",
       "points": [
-        "Plain form + と言っていました reports speech.",
-        "Use かどうか for yes-or-no questions.",
-        "Use question word + か for embedded information questions."
+        "Plain form + と言っていました reports someone's statement.",
+        "Use かどうか for a yes-or-no question.",
+        "For a question word, use forms such as 何時に来るか.",
+        "The quoted content normally uses a plain form within the sentence."
       ],
       "examples": [
         "Tanaka said that he would take tomorrow off.",
@@ -1119,9 +1121,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Show whether a cause led to a favourable or unfavourable result.",
       "explanation": "おかげで credits a person or situation for a good result. せいで presents a cause as responsible for an undesirable result and often sounds negative. Both can connect to nouns or plain forms. The choice communicates the speaker's evaluation as well as the cause.",
       "points": [
-        "おかげで expresses gratitude for a good result.",
-        "せいで often introduces an undesirable result.",
-        "Both patterns connect to nouns or plain forms."
+        "おかげで expresses that help led to a favourable result.",
+        "せいで presents a cause as responsible for an undesirable result.",
+        "Use おかげで for a favourable result.",
+        "Use せいで for an unfavourable result in many contexts."
       ],
       "examples": [
         "Thanks to my friend, I found a new job.",
@@ -1222,9 +1225,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Look back on a past choice and say what you wish you had or had not done.",
       "explanation": "ばよかった expresses regret that a different action would have been better. The negative pattern なければよかった means that you regret doing something and wish you had not done it. These forms are often used when reflecting on your own decisions and experiences.",
       "points": [
+        "Use ばよかった to express regret about an action you did not take.",
+        "Use なければよかった to regret an action you did take.",
         "Positive regret: verb ば-form + よかった.",
-        "Negative regret: verb ない-form without い + ければよかった.",
-        "Use these patterns to reflect on past actions, not future plans."
+        "Negative regret: verb ない-form without い + ければよかった."
       ],
       "examples": [
         "I should have brought an umbrella.",
@@ -1460,10 +1464,9 @@ const japaneseLessonOutboundBatch = {
       "summary": "Restate information, draw a conclusion or report what you have heard.",
       "explanation": "ということだ can summarise or explain the preceding information and can also report information heard from another source. It can restate a conclusion, as in つまり、来週は休みということです (in other words, next week is a holiday). The exact function depends on context.",
       "points": [
-        "Use ということだ to summarise information.",
-        "It can introduce a rephrased conclusion.",
-        "It can also report information heard from someone else.",
-        "The quoted content normally uses plain form."
+        "Use ということだ to summarise or explain information.",
+        "It can restate a conclusion in other words.",
+        "It can also report information heard from another source."
       ],
       "examples": [
         "Pressing this button means the power will turn off.",
@@ -2175,9 +2178,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Explain reaching a stage or conclusion after a series of developments.",
       "explanation": "に至る describes reaching a particular state, stage or conclusion after a process of time, discussion or consideration. It is common in formal reports and explanations.",
       "points": [
-        "After repeated discussions, we reached an agreement.",
-        "The investigation led to a review of the plan.",
-        "There is a risk that the situation could lead to an accident."
+        "に至る describes reaching a particular state or conclusion after a process.",
+        "It is common in formal reports and explanations.",
+        "Use noun + に至る or dictionary form + に至る to describe an outcome or stage reached.",
+        "に至って can mark a stage reached; に至るまで can indicate a range or extent."
       ],
       "examples": [
         "After careful consideration, the plan was cancelled.",
@@ -2481,9 +2485,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Describe an action or event certain to cause a strong reaction or result.",
       "explanation": "ずにはおかない expresses a strong expectation that an action or event will inevitably cause a reaction or result. Unlike ずにはいられない, which describes the speaker's own impulse, it focuses on the effect caused in others or in the situation. する becomes せずにはおかない.",
       "points": [
-        "This work is sure to move its audience.",
-        "That statement is certain to spark discussion.",
-        "His actions are bound to influence those around him."
+        "ずにはおかない describes an effect caused by an action or event.",
+        "It is used for a strong expected reaction or result.",
+        "It differs from ずにはいられない, which describes the subject's own uncontrollable impulse.",
+        "する becomes せずにはおかない."
       ],
       "examples": [
         "This film is sure to move many people.",
@@ -3560,10 +3565,11 @@ const japaneseLessonOutboundBatch = {
       "summary": "根据动作执行者选择尊敬语或谦让语。",
       "explanation": "尊敬语用于抬高对方或话题人物的动作；谦让语则降低说话者一方的动作以表达敬意。「いらっしゃる」是尊敬语，「伺う」是用于拜访或询问的谦让语。这些形式与「です・ます」礼貌形的作用不同。",
       "points": [
-        "尊敬语抬高对方的动作。",
-        "谦让语降低说话者一方的动作。",
-        "行く・来る・いる→いらっしゃる。",
-        "訪問する・尋ねる→伺う。"
+        "尊敬语：抬高对方或话题人物的动作。",
+        "谦让语：降低说话者一方的动作，以表达敬意。",
+        "行く・来る・いる→いらっしゃる（尊敬语）。",
+        "訪問する・尋ねる→伺う（谦让语I）。",
+        "「です・ます」礼貌形与尊敬语、谦让语的作用不同。"
       ],
       "examples": [
         "老师已经回去了。",
@@ -3595,9 +3601,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "使用「と言っていました」「かどうか」以及疑问词＋「か」转述内容。",
       "explanation": "转述别人的话时，引用内容使用普通形，再加上「と言っていました」。将是非疑问句放入另一个句子时，使用「かどうか」。如果包含疑问词，则使用“疑问词＋か”。「来るかどうか分かりません」表示“不知道他会不会来”。",
       "points": [
-        "普通形＋「と言っていました」用于转述发言。",
+        "普通形＋「と言っていました」用于转述别人的发言。",
         "是非疑问句使用「かどうか」。",
-        "疑问词疑问句使用“疑问词＋か”。"
+        "包含疑问词时，使用「何時に来るか」等形式。",
+        "句子中的引用内容通常使用普通形。"
       ],
       "examples": [
         "田中说他明天休息。",
@@ -3629,9 +3636,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "表达某个原因带来了好结果还是坏结果。",
       "explanation": "「おかげで」表示由于某人或某事的帮助而得到好结果。「せいで」则把不理想的结果归因于某件事，通常带有负面评价。两种表达都可以接名词或普通形。它们同时体现说话者对结果的评价。",
       "points": [
-        "「おかげで」表示对好结果的感谢。",
-        "「せいで」通常引出不理想的结果。",
-        "两种句型都可以接名词或普通形。"
+        "「おかげで」表示由于某人或某事的帮助而得到好的结果。",
+        "「せいで」表示某个原因导致了不理想的结果。",
+        "好结果通常使用「おかげで」。",
+        "不好的结果常使用「せいで」。"
       ],
       "examples": [
         "多亏朋友，我找到了一份新工作。",
@@ -3732,9 +3740,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "回顾过去的选择，表达当时应该做或不应该做某事的心情。",
       "explanation": "「ばよかった」表示后悔当时没有采取更好的行动。否定形式「なければよかった」表示后悔自己做了某事，希望当时没有那样做。这些表达常用于反思自己的过去决定和经历。",
       "points": [
+        "没有做某事而感到后悔时使用「ばよかった」。",
+        "做了某事而感到后悔时使用「なければよかった」。",
         "肯定后悔：动词ば形＋「よかった」。",
-        "否定后悔：动词ない形去掉「い」＋「ければよかった」。",
-        "这些句型用于回顾过去，而不是表达未来计划。"
+        "否定后悔：动词ない形去掉「い」＋「ければよかった」。"
       ],
       "examples": [
         "我应该带伞来的。",
@@ -3970,10 +3979,9 @@ const japaneseLessonOutboundBatch = {
       "summary": "通过改述、总结或转述听到的内容来说明信息。",
       "explanation": "「ということだ」可以总结或解释前面的内容，也可以转述从其他来源听到的信息。例如「つまり、来週は休みということです」表示“也就是说，下周放假”。具体功能要根据上下文判断。",
       "points": [
-        "用「ということだ」总结信息。",
-        "可以用来改述结论。",
-        "也可以转述从别人那里听到的信息。",
-        "被引用的内容通常使用普通形。"
+        "用「ということだ」总结或解释信息。",
+        "它可以换一种说法表达结论。",
+        "它也可以转述从其他来源听到的信息。"
       ],
       "examples": [
         "按下这个按钮，电源就会关闭。",
@@ -4685,9 +4693,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "说明经过一系列发展、讨论或考虑后，最终达到某个阶段或结论。",
       "explanation": "「に至る」表示经过时间、讨论或考虑等过程，最终达到某个状态、阶段或结论。它常用于正式报告和说明。",
       "points": [
-        "经过多次讨论，最终达成了协议。",
-        "调查结果使我们决定重新审视计划。",
-        "存在可能导致事故的风险。"
+        "「に至る」表示经过一段过程后达到某个状态或结论。",
+        "它常用于正式报告和说明。",
+        "名词＋「に至る」或动词辞书形＋「に至る」用于说明达到的结果或阶段。",
+        "「に至って」可以表示达到的阶段；「に至るまで」可以表示范围或程度。"
       ],
       "examples": [
         "经过慎重考虑，最终取消了计划。",
@@ -4991,9 +5000,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "说明某个行动或事件必然会引起强烈反应或结果。",
       "explanation": "「ずにはおかない」表示某个行动或事件必然引发反应或结果。它与「ずにはいられない」不同，后者表示说话者自己忍不住做某事；前者强调某事对他人或环境造成的影响。「する」变为「せずにはおかない」。",
       "points": [
-        "这部作品一定会打动观众。",
-        "那番发言必定会引发讨论。",
-        "他的行动一定会影响周围的人。"
+        "「ずにはおかない」表示某个行动或事件必然引发影响。",
+        "它用于表达强烈预期的反应或结果。",
+        "它与「ずにはいられない」不同，后者表示主语自己无法抑制行动。",
+        "「する」变为「せずにはおかない」。"
       ],
       "examples": [
         "这部电影一定会深深打动许多人。",
@@ -6070,10 +6080,11 @@ const japaneseLessonOutboundBatch = {
       "summary": "Pilih bentuk hormat atau merendah diri berdasarkan orang yang melakukan perbuatan.",
       "explanation": "Bahasa hormat meninggikan tindakan pendengar atau orang yang dibincangkan. Bahasa merendah diri merendahkan tindakan penutur untuk menunjukkan rasa hormat. いらっしゃる ialah bentuk hormat; 伺う ialah bentuk merendah diri untuk melawat atau bertanya. Bentuk ini berbeza daripada akhiran sopan です・ます.",
       "points": [
-        "Bentuk hormat meninggikan tindakan orang lain.",
-        "Bentuk merendah diri merendahkan tindakan penutur.",
-        "行く・来る・いる → いらっしゃる.",
-        "訪問する・尋ねる → 伺う."
+        "Bahasa hormat meninggikan tindakan pendengar atau orang yang dibincangkan.",
+        "Bahasa merendah diri merendahkan tindakan penutur untuk menunjukkan rasa hormat.",
+        "行く・来る・いる → いらっしゃる (bentuk hormat).",
+        "訪問する・尋ねる → 伺う (bentuk merendah diri I).",
+        "Akhiran sopan です・ます mempunyai fungsi berbeza daripada bentuk hormat dan merendah diri."
       ],
       "examples": [
         "Guru sudah pulang.",
@@ -6105,9 +6116,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Gunakan と言っていました, かどうか dan kata tanya + か untuk melaporkan kata-kata orang.",
       "explanation": "Untuk melaporkan kenyataan, gunakan bentuk biasa bagi kandungan petikan sebelum と言っていました. Masukkan soalan ya atau tidak dengan かどうか. Bagi soalan yang mengandungi kata tanya, gunakan kata tanya diikuti か. 来るかどうか分かりません bermaksud “Saya tidak tahu sama ada dia akan datang”.",
       "points": [
-        "Bentuk biasa + と言っていました melaporkan percakapan.",
+        "Bentuk biasa + と言っていました melaporkan kenyataan seseorang.",
         "Gunakan かどうか bagi soalan ya atau tidak.",
-        "Gunakan kata tanya + か bagi soalan tersisip."
+        "Bagi kata tanya, gunakan bentuk seperti 何時に来るか.",
+        "Kandungan yang dipetik biasanya menggunakan bentuk biasa dalam ayat."
       ],
       "examples": [
         "Tanaka berkata bahawa dia akan bercuti esok.",
@@ -6139,9 +6151,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Tunjukkan sama ada sesuatu sebab membawa hasil yang baik atau tidak baik.",
       "explanation": "おかげで mengaitkan bantuan seseorang atau keadaan dengan hasil yang baik. せいで mengaitkan sesuatu sebab dengan hasil yang tidak diingini dan sering membawa nada negatif. Kedua-duanya boleh disambungkan kepada kata nama atau bentuk biasa. Pilihan ungkapan turut menunjukkan penilaian penutur terhadap hasilnya.",
       "points": [
-        "おかげで menyatakan rasa syukur atas hasil yang baik.",
-        "せいで sering memperkenalkan hasil yang tidak diingini.",
-        "Kedua-dua pola boleh disambungkan kepada kata nama atau bentuk biasa."
+        "おかげで menyatakan bahawa bantuan membawa hasil yang baik.",
+        "せいで mengaitkan sesuatu sebab dengan hasil yang tidak diingini.",
+        "Gunakan おかげで bagi hasil yang baik.",
+        "Gunakan せいで bagi hasil yang tidak baik dalam banyak keadaan."
       ],
       "examples": [
         "Terima kasih kepada rakan, saya mendapat pekerjaan baharu.",
@@ -6242,9 +6255,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Imbas kembali pilihan lampau dan nyatakan perkara yang sepatutnya atau tidak sepatutnya dilakukan.",
       "explanation": "ばよかった menyatakan penyesalan bahawa tindakan lain sepatutnya dilakukan. Pola negatif なければよかった bermaksud penutur menyesal kerana telah melakukan sesuatu dan berharap perkara itu tidak dilakukan. Bentuk ini sering digunakan ketika menilai keputusan dan pengalaman sendiri pada masa lalu.",
       "points": [
+        "Gunakan ばよかった apabila menyesal kerana tidak melakukan sesuatu.",
+        "Gunakan なければよかった apabila menyesal kerana telah melakukan sesuatu.",
         "Penyesalan positif: kata kerja bentuk ば + よかった.",
-        "Penyesalan negatif: bentuk ない tanpa い + ければよかった.",
-        "Gunakan pola ini untuk menilai perbuatan lampau, bukan rancangan masa hadapan."
+        "Penyesalan negatif: bentuk ない tanpa い + ければよかった."
       ],
       "examples": [
         "Saya sepatutnya membawa payung.",
@@ -6480,10 +6494,9 @@ const japaneseLessonOutboundBatch = {
       "summary": "Nyatakan semula maklumat, buat kesimpulan atau laporkan perkara yang didengar.",
       "explanation": "ということだ boleh merumuskan atau menerangkan maklumat sebelumnya dan juga melaporkan maklumat yang didengar daripada sumber lain. Bentuk ini boleh menyatakan semula kesimpulan, seperti つまり、来週は休みということです (maksudnya, minggu hadapan ialah cuti). Fungsinya bergantung pada konteks.",
       "points": [
-        "Gunakan ということだ untuk merumuskan maklumat.",
-        "Ia boleh memperkenalkan kesimpulan yang dinyatakan semula.",
-        "Ia juga boleh melaporkan maklumat yang didengar daripada orang lain.",
-        "Kandungan yang dipetik biasanya menggunakan bentuk biasa."
+        "Gunakan ということだ untuk merumuskan atau menerangkan maklumat.",
+        "Ia boleh menyatakan semula sesuatu kesimpulan dengan kata lain.",
+        "Ia juga boleh melaporkan maklumat yang didengar daripada sumber lain."
       ],
       "examples": [
         "Menekan butang ini bermaksud kuasa akan dimatikan.",
@@ -7195,9 +7208,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Terangkan pencapaian sesuatu tahap atau kesimpulan selepas beberapa perkembangan.",
       "explanation": "に至る menerangkan keadaan, tahap atau kesimpulan yang dicapai selepas proses masa, perbincangan atau pertimbangan. Bentuk ini lazim dalam laporan dan penerangan formal.",
       "points": [
-        "Selepas perbincangan berulang kali, kami mencapai persetujuan.",
-        "Hasil siasatan membawa kepada semakan rancangan.",
-        "Terdapat risiko keadaan itu boleh membawa kepada kemalangan."
+        "に至る menerangkan keadaan atau kesimpulan yang dicapai selepas sesuatu proses.",
+        "Bentuk ini lazim dalam laporan dan penerangan formal.",
+        "Gunakan kata nama + に至る atau bentuk kamus + に至る untuk menerangkan hasil atau tahap yang dicapai.",
+        "に至って boleh menandakan tahap yang dicapai; に至るまで boleh menunjukkan julat atau tahap."
       ],
       "examples": [
         "Selepas pertimbangan teliti, rancangan itu dibatalkan.",
@@ -7501,9 +7515,10 @@ const japaneseLessonOutboundBatch = {
       "summary": "Terangkan tindakan atau peristiwa yang pasti menimbulkan reaksi atau hasil yang kuat.",
       "explanation": "ずにはおかない menyatakan bahawa sesuatu tindakan atau peristiwa pasti menimbulkan reaksi atau hasil. Berbeza daripada ずにはいられない yang menerangkan dorongan penutur sendiri, bentuk ini menumpukan kesan terhadap orang lain atau keadaan. する menjadi せずにはおかない.",
       "points": [
-        "Karya ini pasti menyentuh hati penontonnya.",
-        "Kenyataan itu pasti mencetuskan perbincangan.",
-        "Tindakannya pasti mempengaruhi orang di sekelilingnya."
+        "ずにはおかない menerangkan kesan yang disebabkan oleh tindakan atau peristiwa.",
+        "Ia digunakan bagi reaksi atau hasil kuat yang dijangka berlaku.",
+        "Ia berbeza daripada ずにはいられない yang menerangkan dorongan penutur sendiri.",
+        "する menjadi せずにはおかない."
       ],
       "examples": [
         "Filem ini pasti menyentuh hati ramai orang.",
