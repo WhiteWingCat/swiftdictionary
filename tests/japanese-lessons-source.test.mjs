@@ -151,7 +151,8 @@ test("Japanese preview activation is blocked on Production and opt-in on branch 
  assert.equal(manifest.packages.lessons.stagingPreview.mode,"read-only");
  assert.equal(manifest.packages.lessons.stagingPreview.accountProgressWrites,false);
  assert.equal(manifest.packages.lessons.stagingPreview.translationsIncluded,true);
- assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPartial,["en","zh","ms"]);
+ assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPartial,[]);
+ assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPending,[]);
  assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPending,["en","zh","ms"]);
 });
 
