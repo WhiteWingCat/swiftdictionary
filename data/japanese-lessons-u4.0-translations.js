@@ -697,6 +697,178 @@ const japaneseLessonOutboundBatch = {
           "explanation": "The affirmative noun form is 学生だと思います."
         }
       ]
+    },
+    "ja.lesson.n4.reasons": {
+      "topic": "Giving reasons",
+      "title": "Explain reasons with から and ので",
+      "summary": "Use から and ので to explain why something happens or why you make a choice.",
+      "explanation": "から often gives a reason directly and clearly. ので can present a reason more softly and may sound more considerate or polite. Connect verbs and い-adjectives with their plain forms before から or ので. For nouns and な-adjectives, use forms such as だから and なので. The most natural choice depends on the situation and the speaker's intention.",
+      "points": [
+        "Plain form + から gives a relatively direct reason.",
+        "Plain form + ので presents a reason more softly.",
+        "Nouns and な-adjectives use なので.",
+        "Choose the form according to the situation and intended tone."
+      ],
+      "examples": [
+        "I will not go out because it is raining.",
+        "I am busy today, so I will call later.",
+        "The bank is closed because it is Sunday."
+      ],
+      "mistakes": [
+        "Use なので after a noun or な-adjective; do not attach ので directly to the noun.",
+        "から and ので do not always create exactly the same impression."
+      ],
+      "practices": [
+        {
+          "q": "How do you attach ので to the noun 休み?",
+          "explanation": "Use なので after a noun."
+        },
+        {
+          "q": "Which particle gives a relatively direct reason?",
+          "explanation": "から is commonly used to state a reason clearly."
+        },
+        {
+          "q": "Which form naturally gives the reason “because I am busy”?",
+          "explanation": "An い-adjective connects directly in its plain form: 忙しいので."
+        }
+      ]
+    },
+    "ja.lesson.n4.prohibition": {
+      "topic": "Polite warnings and prohibitions",
+      "title": "Ask someone politely not to do something",
+      "summary": "Use ないでください to ask someone to avoid an action, and distinguish it from a rule or prohibition.",
+      "explanation": "To politely ask someone not to do something, attach でください to the verb's ない form, as in ここで写真を撮らないでください (please do not take photographs here). This is different in force and use from てはいけません, which expresses a rule or strong prohibition. In public places, adding a reason or suggesting an alternative action can make the request clearer and more considerate.",
+      "points": [
+        "Verb ない-form + でください politely asks someone not to do something.",
+        "てはいけません expresses a prohibition or rule.",
+        "Match the strength of the request or rule to the situation.",
+        "Giving a reason can make the message easier to understand."
+      ],
+      "examples": [
+        "Please do not run here.",
+        "Please do not enter this room.",
+        "You must not use mobile phones during class."
+      ],
+      "mistakes": [
+        "Use the verb's ない form before でください.",
+        "Distinguish the request ないでください from the rule-like prohibition てはいけません."
+      ],
+      "practices": [
+        {
+          "q": "What is the ないでください form of 話します?",
+          "explanation": "The ない form of 話す is 話さない."
+        },
+        {
+          "q": "Which expression politely asks someone not to make noise?",
+          "explanation": "Use ないでください to ask someone politely to avoid an action."
+        },
+        {
+          "q": "Which form states a prohibition as a rule?",
+          "explanation": "てはいけません expresses a prohibition."
+        }
+      ]
+    },
+    "ja.lesson.n4.experience": {
+      "topic": "Past experience",
+      "title": "Talk about experiences with たことがある",
+      "summary": "Describe something you have done at least once in the past.",
+      "explanation": "Attach ことがある to a verb in the た-form to describe a past experience, as in 日本へ行ったことがあります (I have been to Japan). When describing one specific past event in detail, you can also use the ordinary past form on its own. To say that you have no such experience, use たことがありません.",
+      "points": [
+        "日本へ行ったことがあります: I have been to Japan.",
+        "馬に乗ったことがありません: I have never ridden a horse.",
+        "この料理を食べたことがありますか: Have you tried this dish?"
+      ],
+      "examples": [
+        "I have been to Hokkaido.",
+        "I have never eaten natto.",
+        "Have you ever travelled by plane alone?"
+      ],
+      "mistakes": [
+        "たことがある describes experience and is different from narrating one specific past event.",
+        "Use the verb's た-form before ことがある."
+      ],
+      "practices": [
+        {
+          "q": "What is the experience form of 行きます?",
+          "explanation": "Use the verb's た-form + ことがある to describe experience."
+        },
+        {
+          "q": "How do you say that you have never eaten something?",
+          "explanation": "The negative experience form is たことがありません."
+        },
+        {
+          "q": "Which form asks whether someone has a past experience?",
+          "explanation": "Ask about experience with たことがありますか."
+        }
+      ]
+    },
+    "ja.lesson.n4.prepare-in-advance": {
+      "topic": "Preparation in advance",
+      "title": "Prepare ahead with ておく",
+      "summary": "Describe doing something beforehand because it will be needed later.",
+      "explanation": "Attach おく to a verb in the て-form to describe doing something in advance for later use. For example, 旅行の前にホテルを予約しておきます means “I will book a hotel before the trip”. In casual conversation, ておく is sometimes shortened to とく, but learn the full form first.",
+      "points": [
+        "I will print the materials for tomorrow's meeting in advance.",
+        "Please close the window before you leave.",
+        "I bought the things we need ahead of time."
+      ],
+      "examples": [
+        "I will reserve a hotel before the trip.",
+        "I bought food in preparation for tomorrow.",
+        "Please turn off the lights before you go home."
+      ],
+      "mistakes": [
+        "ておく describes preparation or an action done ahead of time.",
+        "ている describes an ongoing action or state, while ておく describes preparation for later."
+      ],
+      "practices": [
+        {
+          "q": "What is the ておく form of 予約します?",
+          "explanation": "Use the て-form plus おく to describe preparation in advance."
+        },
+        {
+          "q": "Which sentence says that food was bought in preparation for tomorrow?",
+          "explanation": "ておきました says that the preparation has already been completed."
+        },
+        {
+          "q": "What is the main meaning of ておく?",
+          "explanation": "ておく means doing something beforehand for a later need."
+        }
+      ]
+    },
+    "ja.lesson.n4.not-necessary": {
+      "topic": "Lack of necessity",
+      "title": "Say that something is not necessary with なくてもいい",
+      "summary": "Explain that an action does not have to be done.",
+      "explanation": "Remove ない from the verb's ない form and add なくてもいいです to say that an action is not necessary. For example, 明日は来なくてもいいです means “You do not have to come tomorrow”. Do not confuse this with てはいけません, which expresses prohibition rather than lack of necessity.",
+      "points": [
+        "You do not have to come to school tomorrow.",
+        "You do not have to eat everything.",
+        "You do not need to hurry."
+      ],
+      "examples": [
+        "You do not have to submit this document today.",
+        "You do not need to take off your shoes.",
+        "You do not have to memorise everything."
+      ],
+      "mistakes": [
+        "なくてもいい expresses that something is unnecessary; てはいけない expresses prohibition.",
+        "Form the verb's ない form correctly before changing it to なくてもいい."
+      ],
+      "practices": [
+        {
+          "q": "What is the なくてもいい form of 来ます?",
+          "explanation": "The ない form of 来る is 来ない, which becomes 来なくてもいい."
+        },
+        {
+          "q": "Which expression says that an action is not necessary?",
+          "explanation": "なくてもいい means that doing the action is optional or unnecessary."
+        },
+        {
+          "q": "Which form expresses prohibition?",
+          "explanation": "してはいけない expresses prohibition."
+        }
+      ]
     }
   },
   "zh": {
@@ -1396,6 +1568,178 @@ const japaneseLessonOutboundBatch = {
           "explanation": "名词的肯定连接形式是「学生だと思います」。"
         }
       ]
+    },
+    "ja.lesson.n4.reasons": {
+      "topic": "说明理由",
+      "title": "用「から」和「ので」说明原因",
+      "summary": "使用「から」和「ので」说明事情发生的原因或做出选择的理由。",
+      "explanation": "「から」常用于比较直接、明确地说明理由。「ので」可以较委婉地解释原因，语气有时显得更体贴或礼貌。动词和い形容词使用普通形连接「から」或「ので」。名词和な形容词则要注意使用「だから」「なので」等形式。具体选择要根据场合和说话者想表达的语气决定。",
+      "points": [
+        "普通形＋「から」：比较直接地说明理由。",
+        "普通形＋「ので」：较委婉地说明理由。",
+        "名词和な形容词使用「なので」。",
+        "根据场合和表达意图选择自然的形式。"
+      ],
+      "examples": [
+        "因为下雨，所以我不出门。",
+        "我今天很忙，所以稍后打电话。",
+        "因为是星期天，银行休息。"
+      ],
+      "mistakes": [
+        "名词或な形容词后使用「なので」，不能直接把「ので」接在名词后。",
+        "「から」和「ので」表达的语气并不总是完全相同。"
+      ],
+      "practices": [
+        {
+          "q": "名词「休み」后面如何接「ので」？",
+          "explanation": "名词后使用「なので」。"
+        },
+        {
+          "q": "比较直接说明理由的助词是哪一个？",
+          "explanation": "「から」常用于明确地说明理由。"
+        },
+        {
+          "q": "如何自然地表达“因为我很忙”？",
+          "explanation": "い形容词直接用普通形连接：「忙しいので」。"
+        }
+      ]
+    },
+    "ja.lesson.n4.prohibition": {
+      "topic": "礼貌提醒与禁止",
+      "title": "礼貌地提醒别人不要做某事",
+      "summary": "使用「ないでください」礼貌地请求对方不要做某事，并区分请求与规则性禁止。",
+      "explanation": "礼貌地请求别人不要做某事时，在动词ない形后加「でください」，例如「ここで写真を撮らないでください」（请不要在这里拍照）。它与表示规则或强烈禁止的「てはいけません」在语气和使用场合上有所不同。在公共场所，补充原因或建议替代做法，可以让请求更清楚、更体贴。",
+      "points": [
+        "动词ない形＋「でください」：礼貌地请求对方不要做某事。",
+        "「てはいけません」：表示禁止或规则。",
+        "根据场合调整请求或规则的语气强度。",
+        "补充原因可以让表达更容易理解。"
+      ],
+      "examples": [
+        "请不要在这里跑步。",
+        "请不要进入这个房间。",
+        "上课期间禁止使用手机。"
+      ],
+      "mistakes": [
+        "「でください」前面使用动词ない形。",
+        "要区分请求形式「ないでください」和规则性禁止「てはいけません」。"
+      ],
+      "practices": [
+        {
+          "q": "「話します」的「ないでください」形式是哪一个？",
+          "explanation": "「話す」的ない形是「話さない」。"
+        },
+        {
+          "q": "哪一个表达是在礼貌地请求对方不要吵闹？",
+          "explanation": "使用「ないでください」礼貌地请求对方避免某个动作。"
+        },
+        {
+          "q": "哪一个形式表示规则性的禁止？",
+          "explanation": "「てはいけません」表示禁止。"
+        }
+      ]
+    },
+    "ja.lesson.n4.experience": {
+      "topic": "过去经历",
+      "title": "用「たことがある」表达经历",
+      "summary": "说明自己过去至少做过一次的事情。",
+      "explanation": "在动词た形后加「ことがある」，可以表达过去的经历，例如「日本へ行ったことがあります」（我去过日本）。如果要详细叙述某一次具体发生的事情，也可以单独使用普通过去形。表示没有某种经历时，使用「たことがありません」。",
+      "points": [
+        "「日本へ行ったことがあります」：我去过日本。",
+        "「馬に乗ったことがありません」：我从未骑过马。",
+        "「この料理を食べたことがありますか」：你吃过这道菜吗？"
+      ],
+      "examples": [
+        "我去过北海道。",
+        "我从未吃过纳豆。",
+        "你曾经独自坐飞机旅行过吗？"
+      ],
+      "mistakes": [
+        "「たことがある」表示经历，与叙述某一次具体的过去事件不同。",
+        "「ことがある」前面要使用动词た形。"
+      ],
+      "practices": [
+        {
+          "q": "「行きます」的经历表达是哪一个？",
+          "explanation": "使用动词た形＋「ことがある」表达经历。"
+        },
+        {
+          "q": "如何表达自己从未吃过某种食物？",
+          "explanation": "经历的否定形式是「たことがありません」。"
+        },
+        {
+          "q": "哪一个形式用于询问过去的经历？",
+          "explanation": "使用「たことがありますか」询问经历。"
+        }
+      ]
+    },
+    "ja.lesson.n4.prepare-in-advance": {
+      "topic": "事先准备",
+      "title": "用「ておく」表达提前准备",
+      "summary": "说明为了之后使用或需要而预先采取某个行动。",
+      "explanation": "在动词て形后加「おく」，表示为了之后的需要而提前做某事。例如「旅行の前にホテルを予約しておきます」表示“我会在旅行前先预订酒店”。在日常口语中，「ておく」有时会缩略为「とく」，但应先掌握完整形式。",
+      "points": [
+        "提前打印明天会议所需的资料。",
+        "出门前请先关好窗户。",
+        "我已经提前买好了需要的东西。"
+      ],
+      "examples": [
+        "旅行前先预订酒店。",
+        "我为明天提前买好了食物。",
+        "回家前请先关灯。"
+      ],
+      "mistakes": [
+        "「ておく」表示提前准备或预先采取行动。",
+        "「ている」表示正在进行的动作或状态；「ておく」表示为之后做准备。"
+      ],
+      "practices": [
+        {
+          "q": "「予約します」的「ておく」形式是哪一个？",
+          "explanation": "使用动词て形加「おく」表示提前准备。"
+        },
+        {
+          "q": "哪一个句子表示已经为明天提前买好了食物？",
+          "explanation": "「ておきました」表示准备工作已经完成。"
+        },
+        {
+          "q": "「ておく」的主要意思是什么？",
+          "explanation": "「ておく」表示为了之后的需要而预先做某事。"
+        }
+      ]
+    },
+    "ja.lesson.n4.not-necessary": {
+      "topic": "没有必要",
+      "title": "用「なくてもいい」表达不必做某事",
+      "summary": "说明某个动作不做也没有关系，也就是没有必要采取该行动。",
+      "explanation": "从动词ない形中去掉「ない」，再加上「なくてもいいです」，表示不做某事也可以。例如「明日は来なくてもいいです」表示“明天不来也可以”。不要与表示禁止的「てはいけません」混淆，两者含义不同。",
+      "points": [
+        "明天不必来学校。",
+        "不必把所有东西都吃完。",
+        "不必着急。"
+      ],
+      "examples": [
+        "这份文件今天不必提交。",
+        "不必脱鞋。",
+        "不必把所有内容都背下来。"
+      ],
+      "mistakes": [
+        "「なくてもいい」表示没有必要；「てはいけない」表示禁止。",
+        "先正确构成动词ない形，再变为「なくてもいい」。"
+      ],
+      "practices": [
+        {
+          "q": "「来ます」的「なくてもいい」形式是哪一个？",
+          "explanation": "「来る」的ない形是「来ない」，因此变为「来なくてもいい」。"
+        },
+        {
+          "q": "哪一个表达表示某个动作没有必要做？",
+          "explanation": "「なくてもいい」表示做不做都可以，没有必要一定要做。"
+        },
+        {
+          "q": "哪一个形式表示禁止？",
+          "explanation": "「してはいけない」表示禁止。"
+        }
+      ]
     }
   },
   "ms": {
@@ -2093,6 +2437,178 @@ const japaneseLessonOutboundBatch = {
         {
           "q": "Bagaimanakah 学生です disambungkan kepada と思います?",
           "explanation": "Bentuk positif kata nama ialah 学生だと思います."
+        }
+      ]
+    },
+    "ja.lesson.n4.reasons": {
+      "topic": "Menyatakan sebab",
+      "title": "Menerangkan sebab dengan から dan ので",
+      "summary": "Gunakan から dan ので untuk menerangkan sebab sesuatu berlaku atau sebab sesuatu pilihan dibuat.",
+      "explanation": "から sering digunakan untuk menyatakan sebab secara langsung dan jelas. ので boleh menerangkan sebab dengan lebih lembut dan kadangkala kedengaran lebih bertimbang rasa atau sopan. Sambungkan kata kerja dan kata adjektif い dalam bentuk biasa sebelum から atau ので. Bagi kata nama dan kata adjektif な, gunakan bentuk seperti だから dan なので. Pilihan yang paling semula jadi bergantung pada situasi dan nada yang ingin disampaikan.",
+      "points": [
+        "Bentuk biasa + から menyatakan sebab dengan agak langsung.",
+        "Bentuk biasa + ので menerangkan sebab dengan lebih lembut.",
+        "Kata nama dan kata adjektif な menggunakan なので.",
+        "Pilih bentuk berdasarkan situasi dan nada yang dimaksudkan."
+      ],
+      "examples": [
+        "Saya tidak keluar kerana hujan sedang turun.",
+        "Saya sibuk hari ini, jadi saya akan menelefon kemudian.",
+        "Bank tutup kerana hari ini hari Ahad."
+      ],
+      "mistakes": [
+        "Gunakan なので selepas kata nama atau kata adjektif な; jangan sambungkan ので terus kepada kata nama.",
+        "から dan ので tidak semestinya memberikan nada yang sama sepenuhnya."
+      ],
+      "practices": [
+        {
+          "q": "Bagaimanakah ので disambungkan kepada kata nama 休み?",
+          "explanation": "Gunakan なので selepas kata nama."
+        },
+        {
+          "q": "Partikel manakah menyatakan sebab secara lebih langsung?",
+          "explanation": "から lazimnya digunakan untuk menyatakan sebab dengan jelas."
+        },
+        {
+          "q": "Bentuk manakah sesuai untuk menyatakan “kerana saya sibuk”?",
+          "explanation": "Kata adjektif い disambungkan terus dalam bentuk biasa: 忙しいので."
+        }
+      ]
+    },
+    "ja.lesson.n4.prohibition": {
+      "topic": "Peringatan dan larangan sopan",
+      "title": "Meminta seseorang supaya tidak melakukan sesuatu dengan sopan",
+      "summary": "Gunakan ないでください untuk meminta seseorang mengelakkan sesuatu perbuatan dan bezakannya daripada larangan berbentuk peraturan.",
+      "explanation": "Untuk meminta seseorang supaya tidak melakukan sesuatu dengan sopan, tambahkan でください selepas kata kerja bentuk ない, seperti ここで写真を撮らないでください (sila jangan mengambil gambar di sini). Bentuk ini berbeza dari segi ketegasan dan penggunaannya daripada てはいけません, yang menyatakan peraturan atau larangan kuat. Di tempat awam, menyertakan sebab atau mencadangkan tindakan alternatif boleh menjadikan permintaan lebih jelas dan bertimbang rasa.",
+      "points": [
+        "Kata kerja bentuk ない + でください meminta seseorang supaya tidak melakukan sesuatu dengan sopan.",
+        "てはいけません menyatakan larangan atau peraturan.",
+        "Sesuaikan ketegasan permintaan atau peraturan dengan situasi.",
+        "Memberikan sebab boleh menjadikan mesej lebih mudah difahami."
+      ],
+      "examples": [
+        "Sila jangan berlari di sini.",
+        "Sila jangan masuk ke bilik ini.",
+        "Telefon bimbit tidak boleh digunakan semasa kelas."
+      ],
+      "mistakes": [
+        "Gunakan bentuk ない kata kerja sebelum でください.",
+        "Bezakan permintaan ないでください daripada larangan berbentuk peraturan てはいけません."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk ないでください bagi 話します?",
+          "explanation": "Bentuk ない bagi 話す ialah 話さない."
+        },
+        {
+          "q": "Ungkapan manakah meminta seseorang supaya tidak membuat bising dengan sopan?",
+          "explanation": "Gunakan ないでください untuk meminta seseorang mengelakkan sesuatu perbuatan dengan sopan."
+        },
+        {
+          "q": "Bentuk manakah menyatakan larangan sebagai peraturan?",
+          "explanation": "てはいけません menyatakan larangan."
+        }
+      ]
+    },
+    "ja.lesson.n4.experience": {
+      "topic": "Pengalaman lampau",
+      "title": "Menceritakan pengalaman dengan たことがある",
+      "summary": "Terangkan sesuatu yang pernah dilakukan sekurang-kurangnya sekali pada masa lalu.",
+      "explanation": "Tambahkan ことがある selepas kata kerja bentuk た untuk menerangkan pengalaman lampau, seperti 日本へ行ったことがあります (Saya pernah pergi ke Jepun). Apabila menceritakan satu peristiwa lampau yang khusus dengan terperinci, bentuk lampau biasa juga boleh digunakan secara bersendirian. Untuk menyatakan bahawa anda tidak pernah mempunyai pengalaman tersebut, gunakan たことがありません.",
+      "points": [
+        "日本へ行ったことがあります: Saya pernah pergi ke Jepun.",
+        "馬に乗ったことがありません: Saya tidak pernah menunggang kuda.",
+        "この料理を食べたことがありますか: Pernahkah anda mencuba hidangan ini?"
+      ],
+      "examples": [
+        "Saya pernah pergi ke Hokkaido.",
+        "Saya tidak pernah makan natto.",
+        "Pernahkah anda menaiki kapal terbang seorang diri?"
+      ],
+      "mistakes": [
+        "たことがある menerangkan pengalaman dan berbeza daripada menceritakan satu peristiwa lampau yang khusus.",
+        "Gunakan kata kerja bentuk た sebelum ことがある."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk pengalaman bagi 行きます?",
+          "explanation": "Gunakan kata kerja bentuk た + ことがある untuk menerangkan pengalaman."
+        },
+        {
+          "q": "Bagaimanakah hendak menyatakan bahawa anda tidak pernah makan sesuatu?",
+          "explanation": "Bentuk negatif pengalaman ialah たことがありません."
+        },
+        {
+          "q": "Bentuk manakah bertanya sama ada seseorang mempunyai pengalaman lampau?",
+          "explanation": "Tanya tentang pengalaman dengan たことがありますか."
+        }
+      ]
+    },
+    "ja.lesson.n4.prepare-in-advance": {
+      "topic": "Persediaan awal",
+      "title": "Membuat persediaan awal dengan ておく",
+      "summary": "Terangkan perbuatan yang dilakukan lebih awal kerana diperlukan kemudian.",
+      "explanation": "Tambahkan おく selepas kata kerja bentuk て untuk menerangkan perbuatan yang dilakukan lebih awal bagi kegunaan kemudian. Contohnya, 旅行の前にホテルを予約しておきます bermaksud “Saya akan menempah hotel lebih awal sebelum perjalanan”. Dalam perbualan santai, ておく kadangkala dipendekkan menjadi とく, tetapi pelajari bentuk penuh dahulu.",
+      "points": [
+        "Saya akan mencetak bahan untuk mesyuarat esok lebih awal.",
+        "Sila tutup tingkap sebelum keluar.",
+        "Saya telah membeli barang yang diperlukan lebih awal."
+      ],
+      "examples": [
+        "Saya akan menempah hotel sebelum perjalanan.",
+        "Saya membeli makanan sebagai persediaan untuk esok.",
+        "Sila padamkan lampu sebelum pulang."
+      ],
+      "mistakes": [
+        "ておく menerangkan persediaan atau perbuatan yang dilakukan lebih awal.",
+        "ている menerangkan perbuatan atau keadaan berterusan, manakala ておく menerangkan persediaan untuk kemudian."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk ておく bagi 予約します?",
+          "explanation": "Gunakan bentuk て + おく untuk menerangkan persediaan awal."
+        },
+        {
+          "q": "Ayat manakah menyatakan bahawa makanan telah dibeli sebagai persediaan untuk esok?",
+          "explanation": "ておきました menyatakan bahawa persediaan telah selesai dilakukan."
+        },
+        {
+          "q": "Apakah maksud utama ておく?",
+          "explanation": "ておく bermaksud melakukan sesuatu lebih awal untuk keperluan kemudian."
+        }
+      ]
+    },
+    "ja.lesson.n4.not-necessary": {
+      "topic": "Tidak perlu dilakukan",
+      "title": "Menyatakan sesuatu tidak perlu dengan なくてもいい",
+      "summary": "Terangkan bahawa sesuatu perbuatan tidak wajib dilakukan.",
+      "explanation": "Buang ない daripada kata kerja bentuk ない dan tambahkan なくてもいいです untuk menyatakan bahawa sesuatu perbuatan tidak perlu dilakukan. Contohnya, 明日は来なくてもいいです bermaksud “Anda tidak perlu datang esok”. Jangan kelirukan bentuk ini dengan てはいけません, yang menyatakan larangan dan bukannya ketiadaan keperluan.",
+      "points": [
+        "Anda tidak perlu datang ke sekolah esok.",
+        "Anda tidak perlu menghabiskan semuanya.",
+        "Anda tidak perlu tergesa-gesa."
+      ],
+      "examples": [
+        "Dokumen ini tidak perlu dihantar hari ini.",
+        "Anda tidak perlu menanggalkan kasut.",
+        "Anda tidak perlu menghafal semuanya."
+      ],
+      "mistakes": [
+        "なくてもいい menyatakan sesuatu tidak wajib dilakukan; てはいけない menyatakan larangan.",
+        "Bentuk kata kerja ない dengan betul sebelum menukarkannya kepada なくてもいい."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk なくてもいい bagi 来ます?",
+          "explanation": "Bentuk ない bagi 来る ialah 来ない, yang menjadi 来なくてもいい."
+        },
+        {
+          "q": "Ungkapan manakah menyatakan bahawa sesuatu perbuatan tidak perlu dilakukan?",
+          "explanation": "なくてもいい bermaksud perbuatan itu pilihan dan tidak wajib dilakukan."
+        },
+        {
+          "q": "Bentuk manakah menyatakan larangan?",
+          "explanation": "してはいけない menyatakan larangan."
         }
       ]
     }
