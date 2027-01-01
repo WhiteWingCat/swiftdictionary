@@ -55,7 +55,8 @@ test("Japanese Daily Learning is registered but remains inactive and non-runtime
 test("Japanese Daily Revision has a source-backed question pool for every adaptive topic",()=>{
  const runtime=fs.readFileSync("daily-learning.js","utf8");
  assert.match(runtime,/if\s*\(isJapaneseLearningCourse\(\)\)/);
- assert.match(runtime,/ja-topic-/);
+ const packageRuntime=fs.readFileSync("data/japanese-daily-learning.js","utf8");
+ assert.match(packageRuntime,/ja-topic-/);
  assert.match(runtime,/const id = \["revision",candidate\.topicId,source\.id,day,String\(slot \+ 1\)\]\.join\(":"\)/);
 });
 
