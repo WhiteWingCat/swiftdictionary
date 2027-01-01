@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const target = process.env.TARGET_URL || "http://127.0.0.1:4173/?swiftJapaneseLessonsPreview=1#lessons";
+const browser = await chromium.launch({ headless:true, channel:"chrome" });
+const context = await browser.newContext({ viewport:{width:1440,height:1000} });
+const page = await context.newPage();
+const supabaseWrites = [];
+const pageErrors = [];
+
+page.on("pageerror", error => pageErrors.push(error.message));
+await page.route(/https:\/\/[^/]+\.supabase\.co\//, async route => {
+  const request = route.request();
+  if (!["GET","HEAD","OPTIONS"].includes(request.method())) {
+    supabaseWrites.push({method:request.method(),url:request.url()});
+  }
+  await route.abort();
+});
+
+try {
+  const response = await page.goto(target,{waitUntil:"domcontentloaded",timeout:60000});
+  assert.equal(response?.status(),200,"Preview page should load successfully");
+  await page.locator("#lessonsPage").waitFor({state:"visible",timeout:60000});
+  await page.waitForFunction(() => window.SWIFT_JAPANESE_LESSONS_PREVIEW === true, null, {timeout:15000});
+  assert.equal(await page.locator('#courseSelect option[value="ja"]').count(),1,"Japanese course option should be exposed only in preview");
+
+  await page.evaluate(() => {
+    const select=document.getElementById("courseSelect");
+    select.value="ja";
+    select.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  await page.waitForFunction(() =>
+    window.SWIFT_ACTIVE_COURSE==="ja" &&
+    document.querySelectorAll("#lessonCards .lesson-card").length===76,
+    null,{timeout:90000}
+  );
+
+  assert.equal(await page.locator("#lessonsSignedOut").isVisible(),false,"Preview must not require sign-in");
+  assert.equal(await page.locator("#lessonLibrary").isVisible(),true,"Japanese lesson library should be visible signed out");
+  assert.equal(await page.locator("#dailyLearningPage").isVisible(),false,"Daily Learning must remain disabled");
+  assert.equal(await page.locator("#lessonJlptFilterWrap").isVisible(),true,"JLPT filter should be visible");
+  assert.match(await page.locator("#lessonProgressSummary").innerText(),/Preview only · progress is not saved/);
+  assert.match(await page.locator("#lessonAllowanceCount").innerText(),/Preview/);
+
+  const expectedCounts={N5:15,N4:15,N3:16,N2:20,N1:10};
+  for (const [level,count] of Object.entries(expectedCounts)) {
+    await page.locator("#lessonJlptFilter").selectOption(level);
+    await page.waitForFunction(expected =>
+      document.querySelectorAll("#lessonCards .lesson-card").length===expected,
+      count,{timeout:10000}
+    );
+  }
+  await page.locator("#lessonJlptFilter").selectOption("all");
+  await page.waitForFunction(() => document.querySelectorAll("#lessonCards .lesson-card").length===76);
+
+  await page.locator("#lessonCards .lesson-card").first().click();
+  await page.waitForFunction(() =>
+    !document.getElementById("lessonDetailPage").hidden &&
+    !document.getElementById("lessonReader").hidden,
+    null,{timeout:15000}
+  );
+  assert.match(await page.locator("#lessonReaderContent").innerText(),/[ぁ-んァ-ン一-龯]/,"Lesson reader should render Japanese text");
+
+  const questionCount=await page.locator(".check-lesson-answer").count();
+  assert.equal(questionCount,3,"The first Japanese lesson should expose three practice questions");
+  for(let question=0;question<questionCount;question++){
+    let answeredCorrectly=false;
+    for(let option=0;option<3;option++){
+      await page.locator(`input[name="lessonAnswer${question}"][value="${option}"]`).check({force:true});
+      await page.locator(`.check-lesson-answer[data-question="${question}"]`).click({force:true});
+      const feedback=(await page.locator(`#lessonAnswerFeedback${question}`).innerText()).trim();
+      if(feedback.startsWith("Correct")){answeredCorrectly=true;break;}
+    }
+    assert.equal(answeredCorrectly,true,`Question ${question+1} should accept one of its three choices`);
+  }
+  await page.waitForFunction(() =>
+    document.getElementById("lessonStatus")?.textContent.includes("Preview completed locally"),
+    null,{timeout:10000}
+  );
+  assert.match(await page.locator("#lessonFinishNote").innerText(),/Preview completed · progress is not saved/);
+  assert.match(await page.locator("#lessonProgressSummary").innerText(),/Preview only · progress is not saved/);
+  assert.deepEqual(supabaseWrites,[],"Japanese preview must not issue Supabase write requests");
+  assert.deepEqual(pageErrors,[],"Browser should not report uncaught JavaScript errors");
+
+  console.log(JSON.stringify({
+    passed:true,
+    lessons:76,
+    jlptCounts:expectedCounts,
+    signedOutBrowse:true,
+    localPracticeCompletion:true,
+    supabaseWrites:supabaseWrites.length,
+    uncaughtErrors:pageErrors.length
+  },null,2));
+} finally {
+  await browser.close();
+}
