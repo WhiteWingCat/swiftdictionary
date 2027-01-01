@@ -89,7 +89,11 @@ try {
   await page.waitForTimeout(1000);
   const openState=await page.evaluate(()=>({
     course:window.SWIFT_ACTIVE_COURSE,
+    courseBinding:typeof course==="undefined"?"unbound":course,
     preview:window.SWIFT_JAPANESE_LESSONS_PREVIEW,
+    lessonBusy:typeof ls==="undefined"?"unbound":ls.busy,
+    activeLessonId:typeof ls==="undefined"?null:ls.active?.id,
+    lessonDifficulty:typeof ls==="undefined"?null:ls.difficulty,
     detailHidden:document.getElementById("lessonDetailPage").hidden,
     readerHidden:document.getElementById("lessonReader").hidden,
     activeLesson:window.SwiftDictionaryLessons?.hasActiveLesson?.()||false,
