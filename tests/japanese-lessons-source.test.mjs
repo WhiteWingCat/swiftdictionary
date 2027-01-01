@@ -79,7 +79,7 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  assert.ok(runtime.includes("const availableLevels=jlptOrder.filter"));
  assert.ok(runtime.includes("item.jlpt?.level===ls.jlptLevel"));
  const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
- assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja1"));
+ assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja-preview1"));
  assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
  assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
  assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja1"));
@@ -113,4 +113,20 @@ test("Japanese source lessons preserve the corrected grammar distinctions",()=>{
  assert.ok(ue.examples[2].phrase.includes("仕事のうえで"));
  assert.ok(!ue.examples[2].phrase.includes("費用のうえで"));
  assert.ok(itaru.explanation.includes("動詞の辞書形＋「に至る」"));
+});
+
+test("Japanese Lessons preview is explicit, non-production and read-only",()=>{
+ const registry=fs.readFileSync("js/core/language-registry.js","utf8");
+ const runtime=fs.readFileSync("lessons.js","utf8");
+ const html=fs.readFileSync("index.html","utf8");
+ assert.ok(registry.includes('host.endsWith(".swiftdictionary.pages.dev") && host !== "swiftdictionary.pages.dev"'));
+ assert.ok(registry.includes('get("swiftJapaneseLessonsPreview") === "1"'));
+ assert.ok(registry.includes('status:japaneseLessonsPreview ? "active" : "inactive"'));
+ assert.ok(registry.includes('lessons:japaneseLessonsPreview'));
+ assert.ok(html.includes("日本語 · Lessons preview"));
+ assert.ok(html.includes('e.target.value==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true'));
+ assert.ok(runtime.includes("const isJapaneseLessonsPreview=()=>course==="ja""));
+ assert.ok(runtime.includes("if(isJapaneseLessonsPreview()||!currentUser||!supabaseClient){ls.progress=[];return;}"));
+ assert.ok(runtime.includes('if(isJapaneseLessonsPreview()){\n        p.status="completed";'));
+ assert.ok(runtime.includes("if(isJapaneseLessonsPreview()||ls.completing)return;"));
 });
