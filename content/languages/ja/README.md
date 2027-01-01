@@ -431,3 +431,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 07)
 - Added five N3 detail translations covering respectful/humble language, indirect quotation, cause and result, contrast, and changes in ability or habits.
 - Cumulative detailed coverage is 38/76 lessons per target (114 lesson-target records): all 15 N5 lessons, all 15 N4 lessons and eight N3 lessons. The remaining detail backlog is 38 lessons per target.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 08)
+- Added detailed translations for five further N3 lessons: regret (ばよかった), strong certainty (に違いない), expectation (はずだ), lack of necessity (ことはない), and logical conclusions (わけだ).
+- Cumulative detailed coverage is 43/76 lessons per target (129 lesson-target records): all 15 N5 lessons, all 15 N4 lessons and 13 N3 lessons. Remaining detail backlog: 33 lessons per target.
