@@ -61,12 +61,14 @@
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
   const japaneseOutbound=course==="ja"?window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
+  const japaneseCard=course==="ja"?window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
   if(japaneseOutbound&&japaneseOutbound[key]!==undefined){
     if(key==="examples"&&Array.isArray(x.examples)&&Array.isArray(japaneseOutbound.examples)){
       return x.examples.map((example,index)=>({...example,translation:japaneseOutbound.examples[index]||""}));
     }
     return japaneseOutbound[key];
   }
+  if(japaneseCard&&japaneseCard[key]!==undefined)return japaneseCard[key];
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
   if(dynamic&&dynamic[key]!==undefined){
     if(course==="ja"&&key==="examples"&&Array.isArray(x.examples)&&Array.isArray(dynamic.examples)){
