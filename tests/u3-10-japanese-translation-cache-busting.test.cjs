@@ -8,9 +8,9 @@ const cacheVersion = "3.10.0-ja55";
 const contentLoaderCacheVersion = "4.0.0-ja1";
 const dictionaryOverlayCacheVersion = "4.0.0-ja1";
 const contentPackagesCacheVersion = "3.0.1";
-const featureLoaderCacheVersion = "4.0.0-ja1";
+const featureLoaderCacheVersion = "4.0.0-ja-preview1";
 const localizationCacheVersion = "4.0.0-ja1";
-const lessonsCacheVersion = "4.0.0-ja1";
+const lessonsCacheVersion = "4.0.0-ja-preview1";
 
 test("U3.10 Japanese translation runtime modules use fresh browser cache keys", () => {
   const html = read("index.html");
@@ -20,7 +20,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
 
   for (const asset of [
     "js/core/content-packages.js",
-  "js/core/content-loader.js",
+    "js/core/content-loader.js",
     "js/core/dictionary-translation-overlay.js",
     "js/core/feature-loader.js",
     "js/core/ui-localization-loader.js"
@@ -41,7 +41,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     assert.ok(featureLoader.includes(asset + "?v=" + expectedVersion), asset + " must use the current cache key");
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + expectedVersion),
+      build.includes(sedAsset + ")([?]v=[^\\"]*)?#\\\\1?v=" + expectedVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
@@ -50,7 +50,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     const expectedVersion = asset === "content-loader.js" ? contentLoaderCacheVersion : featureLoaderCacheVersion;
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\"]*)?#\\1?v=" + expectedVersion),
+      build.includes(sedAsset + ")([?]v=[^\\"]*)?#\\\\1?v=" + expectedVersion),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
@@ -66,7 +66,7 @@ test("all three existing courses retain directed Japanese translation asset rout
     assert.match(match[1], /lessons:/);
     assert.match(match[1], /dailyLearning:/);
   }
-  assert.match(overlay, /function applyJapanese\(entries,languageCode\)/);
+  assert.match(overlay, /function applyJapanese\\(entries,languageCode\\)/);
 });
 
 
