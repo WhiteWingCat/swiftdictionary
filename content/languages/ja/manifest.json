@@ -133,7 +133,13 @@
         "allowanceConsumption": false,
         "dailyLearningEnabled": false,
         "quizEnabled": false,
-        "dictionaryEnabled": false
+        "dictionaryEnabled": false,
+        "translationsIncluded": false,
+        "translationTargetsPending": [
+          "en",
+          "zh",
+          "ms"
+        ]
       }
     },
     "dailyLearning": {
