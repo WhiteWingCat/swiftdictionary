@@ -220,9 +220,6 @@
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
-    "ja|en": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
-    "ja|zh": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
-    "ja|ms": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
     "zh|ms": Object.freeze({
       dictionary: Object.freeze([
         "data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2",
