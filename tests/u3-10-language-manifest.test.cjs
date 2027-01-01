@@ -19,7 +19,7 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].headwordProvenance,"translationProvenance.ja");
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].senseProvenance,"senses[].translationProvenance.ja");
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].status,"available-for-existing-course");
- assert.match(ja.translationPairRequirements["ja-to-en-zh-ms"].storage,/separate revision-aware Translation Bus output records/);
+ assert.match(ja.translationPairRequirements["ja-to-en-zh-ms"].storage,/separate revision-aware authored target-language content package/);
  assert.equal(ja.capabilities.learningCourse,false);
  assert.equal(ja.capabilities.translationTarget,true);
  assert.equal(ja.capabilities.translationTargetForExistingCourses,true);
@@ -27,7 +27,7 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.deepEqual(ja.translationPairs.map(pair=>pair.sourceLanguageCode+"->"+pair.targetLanguageCode).sort(),
   ["en->ja","ja->en","ja->ms","ja->zh","ms->ja","zh->ja"]);
  for(const pair of ja.translationPairs){
-  assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":"planned");
+  assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":pair.sourceLanguageCode==="ja"?"complete":"planned");
  }
  assert.equal(ja.packages.dictionary.status,"pilot-not-for-runtime");
  assert.deepEqual(ja.packages.dictionary.files,["content/languages/ja/dictionary/source-content.json"]);
