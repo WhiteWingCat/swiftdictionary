@@ -665,7 +665,7 @@ if (renderedTopicCards.some(card => card.includes("Completed · replay is free")
 }
 mockData.daily_activity_sessions = curated.topics.map(item => item.id).map(content_id => ({
   user_id:"test-user",activity_type:"daily_topic",language_code:"en",content_id,topic_id:"test-topic",
-  correct_count:null,question_count:null,completed_at:new Date().toISOString(),status:"completed"
+  correct_count:null,question_count:null,completed_at:"2026-11-10T08:00:00.000Z",status:"completed"
 }));
 // Start the second fixture render from a clean mock DOM, matching a fresh
 // Daily Learning panel after its server-backed content state changes.
