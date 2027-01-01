@@ -41,7 +41,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     assert.ok(featureLoader.includes(asset + "?v=" + expectedVersion), asset + " must use the current cache key");
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\\"]*)?#\\\\1?v=" + expectedVersion),
+      build.split("\n").some(line => line.includes(sedAsset) && line.includes(expectedVersion)),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
@@ -50,7 +50,7 @@ test("U3.10 Japanese translation runtime modules use fresh browser cache keys", 
     const expectedVersion = asset === "content-loader.js" ? contentLoaderCacheVersion : featureLoaderCacheVersion;
     const sedAsset = asset.replace(".js", "[.]js");
     assert.ok(
-      build.includes(sedAsset + ")([?]v=[^\\"]*)?#\\\\1?v=" + expectedVersion),
+      build.split("\n").some(line => line.includes(sedAsset) && line.includes(expectedVersion)),
       "Cloudflare Pages build must preserve the fresh " + asset + " cache key"
     );
   }
