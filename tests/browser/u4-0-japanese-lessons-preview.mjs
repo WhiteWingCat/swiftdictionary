@@ -11,6 +11,10 @@ async function dismissReleaseNotes(){
   const done=page.locator("#swiftReleaseBackdrop .swift-release-done");
   if(await done.count()&&await done.isVisible())await done.click();
 }
+async function dismissLearningIntro(){
+  const dismiss=page.locator("#learningIntroDismiss");
+  if(await dismiss.count()&&await dismiss.isVisible())await dismiss.click();
+}
 
 page.on("pageerror", error => pageErrors.push(error.message));
 await page.route(/https:\/\/[^/]+\.supabase\.co\//, async route => {
@@ -28,6 +32,7 @@ try {
   await page.waitForFunction(() => window.SWIFT_JAPANESE_LESSONS_PREVIEW === true, null, {timeout:15000});
   await page.waitForTimeout(1500);
   await dismissReleaseNotes();
+  await dismissLearningIntro();
   assert.equal(await page.locator('#courseSelect option[value="ja"]').count(),1,"Japanese course option should be exposed only in preview");
 
   await page.evaluate(() => {
@@ -41,6 +46,8 @@ try {
     !document.getElementById("lessonLibrary").hidden,
     null,{timeout:90000}
   );
+  await dismissReleaseNotes();
+  await dismissLearningIntro();
 
   assert.equal(await page.locator("#lessonsSignedOut").isVisible(),false,"Preview must not require sign-in");
   assert.equal(await page.locator("#lessonLibrary").isVisible(),true,"Japanese lesson library should be visible signed out");
@@ -52,6 +59,7 @@ try {
   const expectedCounts={beginner:{N5:15,N4:15,total:30},intermediate:{N3:16,total:16},advanced:{N2:20,N1:10,total:30}};
   for (const [difficulty,levels] of Object.entries(expectedCounts)) {
     await dismissReleaseNotes();
+    await dismissLearningIntro();
     if(difficulty!=="beginner"){
       await page.locator(`button[data-difficulty="${difficulty}"]`).click();
       await page.waitForFunction(expected =>
