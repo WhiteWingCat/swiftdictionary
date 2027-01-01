@@ -8,6 +8,8 @@ on:
       - lessons.js
       - js/core/**
       - data/japanese-lessons-u4.0.js
+      - data/japanese-lessons-u4.0-translations.js
+      - data/languages/japanese-lessons-outbound-translations.js
       - content/languages/ja/lessons/**
       - tests/browser/u4-0-japanese-lessons-preview.mjs
       - .github/workflows/u4.0-japanese-lessons-preview-browser.yml
