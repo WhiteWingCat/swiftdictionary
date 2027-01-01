@@ -91,6 +91,8 @@ try {
     const style=getComputedStyle(el);
     window.__swiftPreviewCard=el;
     window.__swiftPreviewClickTrace=[];
+    window.addEventListener("click",event=>window.__swiftPreviewClickTrace.push({type:"window-capture-click",target:event.target?.tagName}),true);
+    document.addEventListener("click",event=>window.__swiftPreviewClickTrace.push({type:"document-capture-click",target:event.target?.tagName}),true);
     ["pointerdown","mousedown","pointerup","mouseup","pointercancel","click"].forEach(type=>{
       el.addEventListener(type,event=>window.__swiftPreviewClickTrace.push({type,defaultPrevented:event.defaultPrevented}),true);
       document.addEventListener(type,event=>{if(el.contains(event.target))window.__swiftPreviewClickTrace.push({type:"document-"+type,defaultPrevented:event.defaultPrevented});},false);
