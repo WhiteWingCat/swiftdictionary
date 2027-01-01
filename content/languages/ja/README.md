@@ -451,3 +451,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 12)
 - Added five N2 detail translations covering limitation (にすぎない), strong identification (にほかならない), preparation before an event (に先立って), steps and perspective (うえで), and evidence-based reasons (ことから).
 - Cumulative detailed coverage is 63/76 lessons per target (189 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and 17 N2 lessons. Remaining detail backlog: 13 lessons per target.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 13)
+- Completed all 20 N2 detailed lesson translations across English, Simplified Chinese and Malaysian Standard Malay. Began N1 with two lessons covering に至る and を余儀なくされる.
+- Cumulative detailed coverage is 68/76 lessons per target (204 lesson-target records): all 15 N5, all 15 N4, all 16 N3, all 20 N2 and two N1 lessons. Remaining detail backlog: eight lessons per target.
