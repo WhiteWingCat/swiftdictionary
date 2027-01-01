@@ -873,15 +873,12 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
     const usedToday = new Set((completedToday || [])
       .filter(row => row.activity_type === "daily_revision")
       .map(row => row.topic_id).filter(Boolean));
-    const chineseCourse = typeof isChineseLearningCourse === "function" && isChineseLearningCourse();
     const applicationPool = typeof dailyApplicationPool === "function" ? dailyApplicationPool() : dailyApplications;
-    const topics = (chineseCourse || isMalayLearningCourse())
-      ? [...new Set(applicationPool.map(item => item.topicId).filter(Boolean))]
-      : [...new Set([...dailyApplications.map(item => item.topicId),
-        "sentence-basics","verb-tenses","nouns-and-articles","everyday-vocabulary",
-        "nouns-and-quantity","phrasal-verbs","collocations","word-formation",
-        "conditional-sentences","advanced-grammar","idioms-fixed-expressions",
-        "academic-professional-english","precise-vocabulary"])];
+    if (!applicationPool.length) return [];
+    // Every adaptive revision must be backed by an approved application row
+    // with the same topic ID; static topics without a matching catalogue row
+    // produce sessions that the server correctly rejects.
+    const topics = [...new Set(applicationPool.map(item => item.topicId).filter(Boolean))];
     const now = Date.now();
     const candidates = topics.filter(topicId => !usedToday.has(topicId)).map(topicId => {
       const evidence = evidenceByTopic.get(topicId);
@@ -957,17 +954,17 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
     const pools = {daily_topic:dailyTopicPool(),daily_application:dailyApplicationPool()};
     if (pools[activityType]) {
       const pool = pools[activityType];
-      const completedIds = new Set((snapshot.dailyResults || [])
-        .filter(row => row.activity_type === activityType)
+      const completedTodayIds = new Set((snapshot.completedToday || [])
+        .filter(row => row.activity_type === activityType && row.status === "completed")
         .map(row => row.content_id));
-      const available = pool.filter(item => !completedIds.has(item.id));
-      // Selection is completion-driven, not date-driven. The caller passes a
-      // zero-based position within the currently uncompleted daily slots.
-      // Once a learner completes an item it leaves this pool; otherwise the
-      // same assignment remains first after midnight.
-      return available.length
-        ? available[(slot + accountOffset) % available.length]
-        : {...pool[accountOffset % pool.length],__freeReplay:true};
+      const available = pool.filter(item => !completedTodayIds.has(item.id));
+      // Daily Topic and Application rotate at the learner's local midnight.
+      // Only today's completed content is excluded; historical completion
+      // remains in the record but must not permanently remove catalogue items.
+      const selectionPool = available.length ? available : pool;
+      return selectionPool.length
+        ? selectionPool[(baseIndex + slot + accountOffset) % selectionPool.length]
+        : null;
     }
     const candidates = revisionCandidates(snapshot.lessonResults, snapshot.dailyResults, snapshot.completedToday);
     const best = candidates[0];
@@ -981,7 +978,8 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
     const candidate = slot === 0 || !alternatives.length
       ? preferred
       : alternatives[(accountOffset + slot - 1) % alternatives.length];
-    const topicPool = dailyApplicationPool().filter(item => item.topicId === candidate.topicId);
+    const topicPool = applicationPool.filter(item => item.topicId === candidate.topicId);
+    if (!topicPool.length) return null;
     const previouslyUsedSources = new Set((snapshot.dailyResults || [])
       .filter(row => row.activity_type === "daily_revision" && row.topic_id === candidate.topicId)
       .map(row => {
@@ -990,11 +988,12 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
       }).filter(Boolean));
     const unusedSources = topicPool.filter(item => !previouslyUsedSources.has(item.id));
     const sourcePool = unusedSources.length ? unusedSources : topicPool;
-    const source = sourcePool[(dayOrdinal(day) + slot + accountOffset) % sourcePool.length] || dailyApplicationPool()[0];
-    // Do not encode the calendar date or daily slot in the assignment ID.
-    // With unchanged learning evidence, an uncompleted revision remains the
-    // same across resets; completion updates the evidence and unlocks another.
-    const id = ["revision",candidate.topicId,source.id].join(":");
+    const source = sourcePool[(dayOrdinal(day) + slot + accountOffset) % sourcePool.length];
+    if (!source) return null;
+    // The database approval contract requires topic, approved source, local
+    // date and a one-based daily slot. This also gives a fresh session identity
+    // when the same revision source is selected on a later day.
+    const id = ["revision",candidate.topicId,source.id,day,String(slot + 1)].join(":");
     return makeRevisionContent(candidate.topicId,id,candidate.reason);
   }
   function resolveSessionContent(activityType, session, fallback) {
