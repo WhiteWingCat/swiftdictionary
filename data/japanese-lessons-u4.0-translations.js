@@ -1726,6 +1726,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "It introduces a result or discovery."
         }
       ]
+    },
+    "ja.lesson.n2.risk": {
+      "topic": "Risk and warning",
+      "title": "Use かねない to warn about a bad outcome",
+      "summary": "Warn that an action or situation could lead to an undesirable result.",
+      "explanation": "かねない expresses the possibility of an undesirable result caused by an action or situation. It is often used for warnings. Attach it to the verb stem after removing ます.",
+      "points": [
+        "That wording could cause a misunderstanding.",
+        "If you overwork, you could damage your health.",
+        "Without checking the information, you could make a wrong decision."
+      ],
+      "examples": [
+        "Without checking carefully, this could lead to a serious mistake.",
+        "This expression could hurt the other person, so be careful.",
+        "Using old information could lead to a mistaken judgement."
+      ],
+      "mistakes": [
+        "かねない is mainly used for undesirable possible outcomes.",
+        "Attach it to the verb stem, not the dictionary form."
+      ],
+      "practices": [
+        {
+          "q": "Which expression warns about a possible bad result?",
+          "explanation": "かねない warns that an undesirable result may occur."
+        },
+        {
+          "q": "What is the correct form for 招く + かねない?",
+          "explanation": "Remove ます from 招きます to form 招きかねない."
+        },
+        {
+          "q": "What kind of result does かねない usually express?",
+          "explanation": "It usually expresses a possible negative outcome."
+        }
+      ]
+    },
+    "ja.lesson.n2.after-long-effort": {
+      "topic": "A result after a long process",
+      "title": "Use 末に to describe an eventual outcome",
+      "summary": "Explain the result reached after a long period of time, effort or discussion.",
+      "explanation": "末に describes the final result after a lengthy process such as effort, research or discussion. It can introduce either a positive or negative outcome. Attach の末に to a noun and the た-form + 末に to a verb.",
+      "points": [
+        "After a long discussion, we reached a conclusion.",
+        "After much effort, I achieved my goal.",
+        "After repeated consideration, we cancelled the plan."
+      ],
+      "examples": [
+        "After many discussions, we decided on a new rule.",
+        "After years of research, a new medicine was developed.",
+        "After careful consideration, I decided not to participate this time."
+      ],
+      "mistakes": [
+        "末に describes a conclusion after a long process, not an immediate event.",
+        "Use の末に after a noun and た-form + 末に after a verb."
+      ],
+      "practices": [
+        {
+          "q": "Which sentence describes success after long effort?",
+          "explanation": "Use the た-form + 末に for a result after a process."
+        },
+        {
+          "q": "How does the noun 話し合い connect?",
+          "explanation": "A noun connects with の末に."
+        },
+        {
+          "q": "What does 末に mean?",
+          "explanation": "It describes an outcome reached after a long process."
+        }
+      ]
+    },
+    "ja.lesson.n2.based-on": {
+      "topic": "Evidence and foundations",
+      "title": "Use に基づいて to state what a decision is based on",
+      "summary": "Explain which information, facts or rules provide the basis for an action or judgement.",
+      "explanation": "に基づいて means that an action or judgement is based on information, facts, rules or experience. It connects to a noun and can also modify another noun as に基づく + noun.",
+      "points": [
+        "We will make a plan based on the research results.",
+        "A procedure based on the law is required.",
+        "Please make your judgement based on the facts."
+      ],
+      "examples": [
+        "I prepared the report based on the data collected.",
+        "This judgement is based on sufficient evidence.",
+        "Please respond according to the rules."
+      ],
+      "mistakes": [
+        "に基づいて identifies a basis or evidence, unlike に関して, which identifies a topic.",
+        "Use に基づく + noun to modify a noun."
+      ],
+      "practices": [
+        {
+          "q": "Which expression says a plan is based on documents?",
+          "explanation": "に基づいて identifies the basis for an action or judgement."
+        },
+        {
+          "q": "How do you say “a procedure based on the law”?",
+          "explanation": "Use に基づく before a noun."
+        },
+        {
+          "q": "What does に基づいて mean?",
+          "explanation": "It means “based on”."
+        }
+      ]
+    },
+    "ja.lesson.n2.not-only": {
+      "topic": "Addition and emphasis",
+      "title": "Use ばかりか to add an unexpected point",
+      "summary": "Emphasise that more than one thing is true, often beyond what was expected.",
+      "explanation": "ばかりか is similar to “not only ... but also”. It adds another point to the first statement, often one that is surprising or stronger. It can connect to nouns, verbs and adjectives.",
+      "points": [
+        "He speaks not only English but also Chinese.",
+        "The food is delicious, and the prices are reasonable too.",
+        "It not only rained, but the wind also became strong."
+      ],
+      "examples": [
+        "She speaks not only Japanese but also Korean.",
+        "This app is not only convenient but also easy to use.",
+        "He was not only late but also failed to contact us."
+      ],
+      "mistakes": [
+        "ばかりか adds emphasis beyond the first statement; it is not the same as ばかり alone.",
+        "A な-adjective uses な before ばかりか, as in 便利なばかりか."
+      ],
+      "practices": [
+        {
+          "q": "Which sentence says someone speaks Chinese as well as English?",
+          "explanation": "ばかりか adds another point to the first statement."
+        },
+        {
+          "q": "What extra fact is added after 遅刻したばかりか?",
+          "explanation": "Use 便利なばかりか for a な-adjective."
+        },
+        {
+          "q": "What is the closest meaning of ばかりか?",
+          "explanation": "It means “not only that, but also”."
+        }
+      ]
+    },
+    "ja.lesson.n2.far-from": {
+      "topic": "Strong contrast",
+      "title": "Use どころか to show the opposite of expectations",
+      "summary": "Emphasise a reality that is very different from what someone expected.",
+      "explanation": "どころか presents a fact that is far from the expected situation. It can reject the preceding idea and show that reality is the opposite or even more extreme. It connects to nouns and plain forms.",
+      "points": [
+        "Far from resting, my workload increased.",
+        "He is not tired at all; he is still running.",
+        "Far from being unable to read kanji, she can speak Japanese well."
+      ],
+      "examples": [
+        "Instead of getting a day off, I ended up with more work.",
+        "Far from being tired, he kept running.",
+        "She can speak Japanese well, far beyond what I expected."
+      ],
+      "mistakes": [
+        "どころか emphasises a large gap from expectations, not just a mild contrast.",
+        "Depending on context, it can reject the first idea or introduce an even stronger fact."
+      ],
+      "practices": [
+        {
+          "q": "Which sentence says that work increased instead of resting?",
+          "explanation": "どころか highlights a result opposite to expectations."
+        },
+        {
+          "q": "Which expression shows someone is much more energetic than expected?",
+          "explanation": "It can emphasise a state far beyond what was expected."
+        },
+        {
+          "q": "What is the main function of どころか?",
+          "explanation": "It expresses strong contrast."
+        }
+      ]
     }
   },
   "zh": {
@@ -3454,6 +3624,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "它用于引出结果或发现。"
         }
       ]
+    },
+    "ja.lesson.n2.risk": {
+      "topic": "风险与警告",
+      "title": "用「かねない」警告可能出现的坏结果",
+      "summary": "提醒某个行动或情况可能导致不理想的结果。",
+      "explanation": "「かねない」表示某个行动或情况可能引发不理想的结果，常用于提醒或警告。它接在去掉「ます」后的动词词干后面。",
+      "points": [
+        "这种说法可能引起误解。",
+        "如果过度勉强，可能会损害健康。",
+        "不确认信息就可能作出错误判断。"
+      ],
+      "examples": [
+        "如果没有充分确认，可能会导致重大失误。",
+        "这种表达可能伤害对方，请注意。",
+        "使用旧信息可能导致错误判断。"
+      ],
+      "mistakes": [
+        "「かねない」主要用于表示不理想结果的可能性。",
+        "它接在动词词干后，不是辞书形。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达用于警告可能出现的坏结果？",
+          "explanation": "「かねない」警告不理想的结果可能发生。"
+        },
+        {
+          "q": "「招く」如何变成「かねない」形式？",
+          "explanation": "从「招きます」去掉「ます」，变成「招きかねない」。"
+        },
+        {
+          "q": "「かねない」通常表示哪种结果？",
+          "explanation": "它通常表示负面结果的可能性。"
+        }
+      ]
+    },
+    "ja.lesson.n2.after-long-effort": {
+      "topic": "经过过程后的结果",
+      "title": "用「末に」说明长期过程后的结论",
+      "summary": "说明经过长时间、努力或讨论后最终得到的结果。",
+      "explanation": "「末に」表示经过长时间的努力、研究或讨论等过程后，最终得到了某个结果。结果可以是好的，也可以是不理想的。名词后接「の末に」，动词使用た形＋「末に」。",
+      "points": [
+        "经过长时间讨论，终于得出了结论。",
+        "经过努力，终于实现了目标。",
+        "经过反复研究，最终取消了计划。"
+      ],
+      "examples": [
+        "经过多次讨论，制定了新规则。",
+        "经过长期研究，开发出了新药。",
+        "经过充分考虑，我决定这次不参加。"
+      ],
+      "mistakes": [
+        "「末に」表示长期过程后的结论，不用于紧接着发生的单一事件。",
+        "名词后使用「の末に」，动词后使用た形＋「末に」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个句子表示经过长期努力后成功？",
+          "explanation": "过程后的结果使用た形＋「末に」。"
+        },
+        {
+          "q": "名词「話し合い」如何连接？",
+          "explanation": "名词后接「の末に」。"
+        },
+        {
+          "q": "「末に」是什么意思？",
+          "explanation": "它表示经过长期过程后得出的结果。"
+        }
+      ]
+    },
+    "ja.lesson.n2.based-on": {
+      "topic": "依据与资料",
+      "title": "用「に基づいて」说明判断依据",
+      "summary": "说明某项判断或行动是以哪些资料、事实或规则为依据。",
+      "explanation": "「に基づいて」表示以某项资料、事实、规则或经验作为行动或判断的依据。它接在名词后，也可以使用「に基づく＋名词」修饰后面的名词。",
+      "points": [
+        "根据调查结果制定计划。",
+        "需要依法办理的手续。",
+        "请根据事实作出判断。"
+      ],
+      "examples": [
+        "我根据收集到的数据制作了报告。",
+        "这个判断是以充分证据为依据的。",
+        "请按照规定处理。"
+      ],
+      "mistakes": [
+        "「に基づいて」表示依据，与用于指出话题的「に関して」不同。",
+        "修饰名词时使用「に基づく＋名词」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示根据资料制定计划？",
+          "explanation": "「に基づいて」指出行动或判断的依据。"
+        },
+        {
+          "q": "如何表达“以法律为依据的手续”？",
+          "explanation": "修饰名词时使用「に基づく」。"
+        },
+        {
+          "q": "「に基づいて」是什么意思？",
+          "explanation": "它表示“根据、基于”。"
+        }
+      ]
+    },
+    "ja.lesson.n2.not-only": {
+      "topic": "追加与强调",
+      "title": "用「ばかりか」补充超出预期的内容",
+      "summary": "强调不仅有前面所说的情况，还存在更多甚至更令人意外的内容。",
+      "explanation": "「ばかりか」接近“不仅……而且……”，用于在前面的内容之外，再补充一个更进一步或出乎意料的事实。它可以接名词、动词和形容词。",
+      "points": [
+        "他不仅会说英语，还会说中文。",
+        "这家店不仅料理好吃，价格也很实惠。",
+        "不仅下雨了，风也变大了。"
+      ],
+      "examples": [
+        "她不仅会说日语，还会说韩语。",
+        "这个应用不仅方便，而且容易使用。",
+        "他不仅迟到，还没有联系我们。"
+      ],
+      "mistakes": [
+        "「ばかりか」用于加强并补充前面的内容，与单独的「ばかり」不同。",
+        "な形容词前使用「な」，例如「便利なばかりか」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个句子表示除了英语还会说中文？",
+          "explanation": "「ばかりか」在前面的内容上增加另一项事实。"
+        },
+        {
+          "q": "「遅刻したばかりか」后面补充了什么事实？",
+          "explanation": "な形容词使用「便利なばかりか」。"
+        },
+        {
+          "q": "「ばかりか」最接近什么含义？",
+          "explanation": "它表示“不仅如此，而且还”。"
+        }
+      ]
+    },
+    "ja.lesson.n2.far-from": {
+      "topic": "强烈对比",
+      "title": "用「どころか」强调实际情况恰好相反",
+      "summary": "强调现实情况与原本预期有很大差异，甚至完全相反。",
+      "explanation": "「どころか」用于说明事实与预期相差很大。它可以否定前面的设想，指出现实恰好相反，或程度更加极端。它可以接名词或普通形。",
+      "points": [
+        "别说休息了，工作反而增加了。",
+        "他一点也不累，反而还在继续跑。",
+        "她不仅会读汉字，还能很好地说日语。"
+      ],
+      "examples": [
+        "原本以为能休假，结果工作反而更多了。",
+        "他不但不累，还继续跑步。",
+        "她的日语能力远超我的预期。"
+      ],
+      "mistakes": [
+        "「どころか」强调与预期有很大差距，不只是轻微转折。",
+        "根据语境，它可以否定前面的设想，也可以补充更强烈的事实。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个句子表示没有休息，工作反而增加？",
+          "explanation": "「どころか」强调与预期相反的结果。"
+        },
+        {
+          "q": "哪一个表达表示某人比预期更有精神？",
+          "explanation": "它可以强调实际情况远远超出预期。"
+        },
+        {
+          "q": "「どころか」的主要作用是什么？",
+          "explanation": "它表示强烈对比。"
+        }
+      ]
     }
   },
   "ms": {
@@ -5180,6 +5520,176 @@ const japaneseLessonOutboundBatch = {
         {
           "q": "Apakah maksud たところ?",
           "explanation": "Ia memperkenalkan hasil atau penemuan."
+        }
+      ]
+    },
+    "ja.lesson.n2.risk": {
+      "topic": "Risiko dan amaran",
+      "title": "Menggunakan かねない untuk memberi amaran tentang hasil buruk",
+      "summary": "Berikan amaran bahawa sesuatu tindakan atau keadaan mungkin membawa hasil yang tidak diingini.",
+      "explanation": "かねない menyatakan kemungkinan hasil yang tidak diingini akibat sesuatu tindakan atau keadaan. Bentuk ini sering digunakan untuk memberi amaran. Sambungkannya kepada pangkal kata kerja selepas ます digugurkan.",
+      "points": [
+        "Cara bercakap itu boleh menyebabkan salah faham.",
+        "Jika terlalu memaksa diri, kesihatan boleh terjejas.",
+        "Tanpa menyemak maklumat, keputusan yang salah mungkin dibuat."
+      ],
+      "examples": [
+        "Jika tidak diperiksa dengan teliti, kesilapan besar mungkin berlaku.",
+        "Ungkapan ini boleh menyakiti orang lain, jadi berhati-hati.",
+        "Menggunakan maklumat lama boleh membawa kepada keputusan yang salah."
+      ],
+      "mistakes": [
+        "かねない biasanya digunakan bagi kemungkinan hasil yang tidak diingini.",
+        "Sambungkannya kepada pangkal kata kerja, bukan bentuk kamus."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah memberi amaran tentang kemungkinan hasil buruk?",
+          "explanation": "かねない memberi amaran bahawa hasil yang tidak diingini mungkin berlaku."
+        },
+        {
+          "q": "Apakah bentuk yang betul bagi 招く + かねない?",
+          "explanation": "Buang ます daripada 招きます untuk membentuk 招きかねない."
+        },
+        {
+          "q": "Apakah jenis hasil yang biasanya dinyatakan oleh かねない?",
+          "explanation": "Ia biasanya menyatakan kemungkinan hasil negatif."
+        }
+      ]
+    },
+    "ja.lesson.n2.after-long-effort": {
+      "topic": "Hasil selepas proses yang panjang",
+      "title": "Menggunakan 末に untuk menerangkan hasil akhir",
+      "summary": "Terangkan hasil yang dicapai selepas tempoh masa, usaha atau perbincangan yang panjang.",
+      "explanation": "末に menerangkan hasil akhir selepas proses yang panjang seperti usaha, penyelidikan atau perbincangan. Hasilnya boleh positif atau negatif. Sambungkan の末に kepada kata nama dan bentuk た + 末に kepada kata kerja.",
+      "points": [
+        "Selepas perbincangan panjang, kami mencapai kesimpulan.",
+        "Selepas banyak berusaha, saya mencapai matlamat.",
+        "Selepas pertimbangan berulang kali, kami membatalkan rancangan."
+      ],
+      "examples": [
+        "Selepas banyak perbincangan, kami menetapkan peraturan baharu.",
+        "Selepas penyelidikan bertahun-tahun, ubat baharu dibangunkan.",
+        "Selepas pertimbangan teliti, saya memutuskan untuk tidak menyertai kali ini."
+      ],
+      "mistakes": [
+        "末に menerangkan kesimpulan selepas proses panjang, bukan peristiwa serta-merta.",
+        "Gunakan の末に selepas kata nama dan bentuk た + 末に selepas kata kerja."
+      ],
+      "practices": [
+        {
+          "q": "Ayat manakah menerangkan kejayaan selepas usaha panjang?",
+          "explanation": "Gunakan bentuk た + 末に bagi hasil selepas sesuatu proses."
+        },
+        {
+          "q": "Bagaimanakah kata nama 話し合い disambungkan?",
+          "explanation": "Kata nama disambungkan dengan の末に."
+        },
+        {
+          "q": "Apakah maksud 末に?",
+          "explanation": "Ia menerangkan hasil yang dicapai selepas proses yang panjang."
+        }
+      ]
+    },
+    "ja.lesson.n2.based-on": {
+      "topic": "Bukti dan asas",
+      "title": "Menggunakan に基づいて untuk menyatakan asas keputusan",
+      "summary": "Terangkan maklumat, fakta atau peraturan yang menjadi asas sesuatu tindakan atau penilaian.",
+      "explanation": "に基づいて bermaksud sesuatu tindakan atau penilaian dibuat berdasarkan maklumat, fakta, peraturan atau pengalaman. Bentuk ini disambungkan kepada kata nama dan boleh menerangkan kata nama lain sebagai に基づく + kata nama.",
+      "points": [
+        "Kami akan membuat rancangan berdasarkan hasil kajian.",
+        "Prosedur berdasarkan undang-undang diperlukan.",
+        "Sila buat penilaian berdasarkan fakta."
+      ],
+      "examples": [
+        "Saya menyediakan laporan berdasarkan data yang dikumpulkan.",
+        "Penilaian ini berdasarkan bukti yang mencukupi.",
+        "Sila ambil tindakan mengikut peraturan."
+      ],
+      "mistakes": [
+        "に基づいて menyatakan asas atau bukti, berbeza daripada に関して yang menandakan topik.",
+        "Gunakan に基づく + kata nama untuk menerangkan kata nama lain."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menyatakan rancangan berdasarkan dokumen?",
+          "explanation": "に基づいて menyatakan asas bagi tindakan atau penilaian."
+        },
+        {
+          "q": "Bagaimanakah hendak menyatakan “prosedur berdasarkan undang-undang”?",
+          "explanation": "Gunakan に基づく sebelum kata nama."
+        },
+        {
+          "q": "Apakah maksud に基づいて?",
+          "explanation": "Maksudnya “berdasarkan”."
+        }
+      ]
+    },
+    "ja.lesson.n2.not-only": {
+      "topic": "Penambahan dan penegasan",
+      "title": "Menggunakan ばかりか untuk menambah perkara yang tidak dijangka",
+      "summary": "Tekankan bahawa lebih daripada satu perkara benar, selalunya melebihi jangkaan.",
+      "explanation": "ばかりか hampir sama maksudnya dengan “bukan sahaja ... malah”. Bentuk ini menambah satu lagi perkara kepada kenyataan pertama, selalunya sesuatu yang mengejutkan atau lebih kuat. Ia boleh disambungkan kepada kata nama, kata kerja dan kata adjektif.",
+      "points": [
+        "Dia bukan sahaja bertutur bahasa Inggeris, malah bahasa Cina juga.",
+        "Makanan di kedai ini sedap dan harganya berpatutan.",
+        "Bukan sahaja hujan turun, malah angin menjadi kuat."
+      ],
+      "examples": [
+        "Dia bukan sahaja bertutur bahasa Jepun, malah bahasa Korea juga.",
+        "Aplikasi ini bukan sahaja mudah, malah senang digunakan.",
+        "Dia bukan sahaja lewat, malah tidak menghubungi kami."
+      ],
+      "mistakes": [
+        "ばかりか menambah penekanan selepas kenyataan pertama dan berbeza daripada ばかり sahaja.",
+        "Kata adjektif な menggunakan な sebelum ばかりか, seperti 便利なばかりか."
+      ],
+      "practices": [
+        {
+          "q": "Ayat manakah menyatakan seseorang bertutur bahasa Cina selain bahasa Inggeris?",
+          "explanation": "ばかりか menambah satu lagi perkara kepada kenyataan pertama."
+        },
+        {
+          "q": "Apakah fakta tambahan selepas 遅刻したばかりか?",
+          "explanation": "Gunakan 便利なばかりか bagi kata adjektif な."
+        },
+        {
+          "q": "Apakah maksud paling hampir bagi ばかりか?",
+          "explanation": "Maksudnya “bukan sahaja, malah”."
+        }
+      ]
+    },
+    "ja.lesson.n2.far-from": {
+      "topic": "Pertentangan yang kuat",
+      "title": "Menggunakan どころか untuk menunjukkan keadaan yang bertentangan dengan jangkaan",
+      "summary": "Tekankan keadaan sebenar yang sangat berbeza daripada jangkaan seseorang.",
+      "explanation": "どころか memperkenalkan fakta yang jauh berbeza daripada keadaan yang dijangka. Bentuk ini boleh menolak idea sebelumnya dan menunjukkan bahawa realitinya bertentangan atau lebih keterlaluan. Ia disambungkan kepada kata nama dan bentuk biasa.",
+      "points": [
+        "Bukannya berehat, beban kerja saya bertambah.",
+        "Dia langsung tidak letih; dia masih berlari.",
+        "Bukannya tidak boleh membaca kanji, dia sebenarnya fasih berbahasa Jepun."
+      ],
+      "examples": [
+        "Bukannya mendapat cuti, saya akhirnya menerima lebih banyak kerja.",
+        "Bukannya letih, dia terus berlari.",
+        "Dia boleh bertutur bahasa Jepun jauh lebih baik daripada jangkaan saya."
+      ],
+      "mistakes": [
+        "どころか menekankan jurang besar daripada jangkaan, bukan sekadar pertentangan ringan.",
+        "Bergantung pada konteks, ia boleh menolak idea awal atau menambah fakta yang lebih kuat."
+      ],
+      "practices": [
+        {
+          "q": "Ayat manakah menyatakan kerja bertambah dan bukannya berehat?",
+          "explanation": "どころか menonjolkan hasil yang bertentangan dengan jangkaan."
+        },
+        {
+          "q": "Ungkapan manakah menunjukkan seseorang lebih bertenaga daripada jangkaan?",
+          "explanation": "Ia boleh menekankan keadaan yang jauh melebihi jangkaan."
+        },
+        {
+          "q": "Apakah fungsi utama どころか?",
+          "explanation": "Ia menyatakan pertentangan yang kuat."
         }
       ]
     }
