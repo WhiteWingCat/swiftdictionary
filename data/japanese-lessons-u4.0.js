@@ -2364,9 +2364,9 @@ window.SWIFT_JAPANESE_LESSONS = {
           "answer": 1
         },
         {
-          "q": "出身地を伝える文はどれですか。",
+          "q": "出身地を直接伝える文はどれですか。",
           "options": [
-            "マレーシアから来ました。",
+            "マレーシア出身です。",
             "マレーシアを来ました。",
             "マレーシアで来ました。"
           ],
@@ -2390,9 +2390,9 @@ window.SWIFT_JAPANESE_LESSONS = {
         "level": "N5"
       },
       "category_id": "people",
-      "revision": 2,
+      "revision": 3,
       "sourceMetadata": {
-        "revision": 2,
+        "revision": 3,
         "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
         "languageCode": "ja",
         "sourceType": "model-assisted",
