@@ -89,7 +89,7 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  assert.ok(loader.includes('code === "ja" ? window.SWIFT_JAPANESE_LESSONS'));
  assert.ok(runtime.includes('course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"'));
  assert.ok(runtime.includes('return x.examples.map((example,index)=>'));
- assert.ok(registry.includes('learningCourse:false, translationTarget:true'));
+ assert.ok(registry.includes('learningCourse:japaneseLessonsPreview, translationTarget:true'));
  assert.ok(registry.includes('lessons:false, dailyLearning:false, quiz:false, flashcards:false'));
 });
 
