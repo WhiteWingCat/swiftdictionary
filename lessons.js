@@ -60,6 +60,13 @@
     };
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
+  const japaneseOutbound=course==="ja"?window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
+  if(japaneseOutbound&&japaneseOutbound[key]!==undefined){
+    if(key==="examples"&&Array.isArray(x.examples)&&Array.isArray(japaneseOutbound.examples)){
+      return x.examples.map((example,index)=>({...example,translation:japaneseOutbound.examples[index]||""}));
+    }
+    return japaneseOutbound[key];
+  }
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
   if(dynamic&&dynamic[key]!==undefined){
     if(course==="ja"&&key==="examples"&&Array.isArray(x.examples)&&Array.isArray(dynamic.examples)){
@@ -85,11 +92,12 @@ function lessonField(x,key){
 function lessonPractice(x){
   const src=x.practices||[x.practice];
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
+  const japaneseOutbound=course==="ja"?window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
   // English lessons have a legacy Simplified Chinese practice pack. Keep its
   // prompt/options aligned by source index while applying the shuffled order.
   // Malay target practice is selected only when an explicit per-question
   // translation pack exists; otherwise retain the source-language prompt.
-  const support=dynamic?.practices||(translationLanguage==="ja"
+  const support=dynamic?.practices||japaneseOutbound?.practices||(translationLanguage==="ja"
     ? lessonJaRecord(x)?.practices
     :translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
       ?lessonZh[x.id]?.practices
@@ -303,7 +311,7 @@ function lessonTopicKey(x){
         return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'"><p class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">'+(i+qs.length+1)+'. '+promptHtml+'</p><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+lessonTypingCopy("Check answer","检查答案","Semak jawapan")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
       }).join("");
       const practiceBox='<div class="lesson-practice-box"><h3>'+(zh?"练习":"Practice")+'</h3><p class="lesson-practice-intro">'+(zh?"完成所有题目并答对，才能结束本课。":"Answer each question correctly. You can retry a question at any time.")+'</p><div class="lesson-practice-progress"><span>'+(zh?"练习进度":"Practice progress")+'</span><strong id="lessonPracticeProgress">0 / '+practiceTotal+' correct</strong></div>'+qs.map((q,i)=>{const compactAnswers=q.options.every(o=>String(o&&typeof o==="object"?(o.zh||o.en||""):o).length<=24);return '<div class="lesson-question" role="group" aria-labelledby="lessonQuestionTitle'+i+'"><h4 class="lesson-question-title" id="lessonQuestionTitle'+i+'">'+(i+1)+'. '+lessonRenderText(q.q)+'</h4><div class="lesson-answer-options'+(compactAnswers?' compact':'')+'">'+q.options.map((o,j)=>'<label><input type="radio" name="lessonAnswer'+i+'" value="'+j+'"> '+lessonRenderText(o)+'</label>').join("")+'</div><button class="secondary-button check-lesson-answer" type="button" data-question="'+i+'">'+(zh?"检查答案":"Check answer")+'</button><p class="lesson-question-feedback" id="lessonAnswerFeedback'+i+'" role="status"></p></div>';}).join("")+typedPracticeHtml+'</div>';
-      const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
+      const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices&&!(course==="ja"&&window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.ms?.[x.id]?.practices)?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
        el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2 id="lessonDetailHeading">'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(isJapaneseLessonsPreview()?"Preview completed · progress is not saved.":zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
       document.querySelectorAll("#lessonReaderContent [data-lesson-list-toggle]").forEach(button=>button.addEventListener("click",()=>{
         const expanded=button.getAttribute("aria-expanded")==="true";
