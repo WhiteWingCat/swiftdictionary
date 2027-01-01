@@ -109,7 +109,7 @@
       "files": [
         "content/languages/ja/lessons/source-content.json"
       ],
-      "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-11",
+      "contentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
       "curriculum": "JLPT-aligned everyday Japanese; N5–N1 bands are estimated curriculum placements, not official exhaustive lists",
       "lessonCounts": {
         "N5": 15,
@@ -122,19 +122,29 @@
       "releaseStatus": "in-progress",
       "runtimeEnabled": false,
       "translationOwnership": "Japanese lesson source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
-      "editorialStatus": "Original model-assisted instructional drafts; deterministic source and answer-key validation applies; independent human linguistic review remains post-release follow-up",
+      "editorialStatus": "Original model-assisted instructional content; source-level linguistic accuracy review and deterministic source/answer-key validation applied; independent native-speaker review remains a follow-up.",
       "runtimeAsset": "data/japanese-lessons-u4.0.js",
       "runtimeAdapter": "scripts/japanese/export-japanese-lessons.mjs"
     },
     "dailyLearning": {
-      "status": "not-started",
-      "files": [],
+      "status": "in-progress-not-runtime",
+      "files": [
+        "content/languages/ja/daily-learning/source-content.json"
+      ],
+      "contentVersion": "u4.0-ja-daily-n5-n1-batch-01",
       "catalogueCounts": {
-        "dailyTopic": 0,
-        "dailyApplication": 0,
-        "dailyDiscovery": 0,
-        "dailyRevision": "not-started"
-      }
+        "dailyTopic": 20,
+        "dailyApplication": 20,
+        "dailyDiscovery": 93,
+        "dailyRevision": 20
+      },
+      "releaseStatus": "in-progress",
+      "runtimeEnabled": false,
+      "runtimeAsset": "data/japanese-daily-learning.js",
+      "runtimeAdapter": "scripts/japanese/export-japanese-daily-learning.mjs",
+      "revisionModel": "adaptive-from-application-catalogue",
+      "translationOwnership": "Japanese Daily Learning source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
+      "editorialStatus": "Model-assisted original Japanese source content; source-level linguistic review and deterministic validation applied; independent native-speaker review remains a follow-up."
     },
     "quiz": {
       "status": "not-started",
