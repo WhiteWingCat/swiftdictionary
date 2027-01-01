@@ -2236,6 +2236,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "A voluntary decision is better expressed with ことにした."
         }
       ]
+    },
+    "ja.lesson.n1.taking-into-account": {
+      "topic": "Consideration and judgement",
+      "title": "Use を踏まえて to base decisions on facts",
+      "summary": "Show that experience, data or opinions are considered before deciding a policy or action.",
+      "explanation": "を踏まえて means taking facts, experience or opinions into account as the foundation for a decision or action. It is common in workplace and public explanations. It differs from に関して, which only identifies a topic.",
+      "points": [
+        "We will revise the plan based on the survey results.",
+        "Improvements based on users' opinions are needed.",
+        "Please make your judgement based on past experience."
+      ],
+      "mistakes": [
+        "を踏まえて uses information as the basis for a decision, not merely as a topic.",
+        "Distinguish it from に関して."
+      ],
+      "practices": [
+        {
+          "q": "Which expression means deciding a policy after considering survey results?",
+          "explanation": "を踏まえて makes information the basis for a decision."
+        },
+        {
+          "q": "Which form modifies “measures based on previous lessons”?",
+          "explanation": "Use を踏まえた before a noun."
+        },
+        {
+          "q": "What does を踏まえて express?",
+          "explanation": "It means taking information or experience into account."
+        }
+      ],
+      "examples": [
+        "We reviewed the work procedure based on the actual site conditions.",
+        "We are planning measures based on lessons from last time.",
+        "We will prepare the final proposal based on expert opinions."
+      ]
+    },
+    "ja.lesson.n1.combined-with": {
+      "topic": "Combined factors",
+      "title": "Use と相まって to describe combined effects",
+      "summary": "Explain how multiple factors work together to strengthen an outcome.",
+      "explanation": "と相まって describes two or more factors combining and influencing one another to produce a result. It is common in formal explanations and writing. It is not simply a marker that two activities happen at the same time.",
+      "points": [
+        "Experience combined with effort led to good results.",
+        "Good weather combined with the holiday brought crowds to the tourist area.",
+        "New technology combined with creative ideas improved efficiency."
+      ],
+      "mistakes": [
+        "と相まって means factors combine and influence the result.",
+        "It differs from simply describing two simultaneous activities."
+      ],
+      "practices": [
+        {
+          "q": "Which expression says that effort and support together led to success?",
+          "explanation": "と相まって describes combined factors."
+        },
+        {
+          "q": "What does と相まって mean?",
+          "explanation": "It means that multiple elements influence one another."
+        },
+        {
+          "q": "Which sentence shows two conditions combining to increase crowds?",
+          "explanation": "Good weather and a holiday combine to create a busy park."
+        }
+      ],
+      "examples": [
+        "The person's effort combined with support from others helped achieve the goal.",
+        "The holiday and good weather brought many people to the park.",
+        "Experience combined with new knowledge improved the accuracy of the decision."
+      ]
+    },
+    "ja.lesson.n1.in-line-with": {
+      "topic": "Alignment with standards",
+      "title": "Use に即して to act in line with facts or rules",
+      "summary": "Explain that a decision or action is adapted to actual conditions, rules or policy.",
+      "explanation": "に即して means acting or making a judgement in close accordance with actual conditions, facts, rules or policy. It is common in formal writing and workplace explanations. It can modify a noun as に即した + noun.",
+      "points": [
+        "We will respond in line with the actual conditions at the site.",
+        "Please follow procedures based on the rules.",
+        "Choose a method that fits the purpose."
+      ],
+      "mistakes": [
+        "に即して means adapting to real conditions or standards, not merely discussing a topic.",
+        "Use に即した + noun to modify a noun."
+      ],
+      "practices": [
+        {
+          "q": "Which expression means responding in line with actual conditions?",
+          "explanation": "に即して means in accordance with the actual situation or standard."
+        },
+        {
+          "q": "How do you say “a procedure in accordance with the law”?",
+          "explanation": "Use に即した before a noun."
+        },
+        {
+          "q": "What is the meaning of に即して?",
+          "explanation": "It expresses alignment with a condition or rule."
+        }
+      ],
+      "examples": [
+        "We will decide the support method according to local conditions.",
+        "The procedure must comply with the law.",
+        "We will provide information suited to users' purposes."
+      ]
+    },
+    "ja.lesson.n1.regardless": {
+      "topic": "Unconditional scope",
+      "title": "Use にかかわらず to show that conditions do not matter",
+      "summary": "Explain that the same result or treatment applies regardless of a condition.",
+      "explanation": "にかかわらず means that a result or rule applies without being affected by a particular condition or difference. It connects to nouns and forms such as かどうか.",
+      "points": [
+        "Anyone may apply regardless of nationality.",
+        "The event will be held regardless of the weather.",
+        "Please reply whether or not you plan to attend."
+      ],
+      "mistakes": [
+        "にかかわらず means that a condition does not affect the result or treatment.",
+        "Do not confuse it with に応じて, which means adjusting according to a condition."
+      ],
+      "practices": [
+        {
+          "q": "Which expression allows participation regardless of age?",
+          "explanation": "にかかわらず means regardless of a condition."
+        },
+        {
+          "q": "Which form means “whether there is experience or not”?",
+          "explanation": "有無にかかわらず means whether something exists or not."
+        },
+        {
+          "q": "What does にかかわらず mean?",
+          "explanation": "It expresses an outcome unaffected by a condition."
+        }
+      ],
+      "examples": [
+        "You can apply regardless of experience.",
+        "Please attend the training whether or not you have prior experience.",
+        "I will keep trying regardless of the result."
+      ]
+    },
+    "ja.lesson.n1.nevertheless": {
+      "topic": "Concession and qualification",
+      "title": "Use とはいえ to acknowledge a fact and add a qualification",
+      "summary": "Accept a preceding fact while adding another perspective or limitation.",
+      "explanation": "とはいえ acknowledges the preceding statement but adds a qualification, limitation or contrasting perspective. It can be used in conversation and writing, with a somewhat formal tone.",
+      "points": [
+        "Although it is convenient, you still need to use it carefully.",
+        "Although I have experience, I still have much to learn.",
+        "Although it is spring, mornings and evenings are cold."
+      ],
+      "mistakes": [
+        "とはいえ accepts the preceding fact and then adds a qualification.",
+        "It differs from とは限らない, which means “not necessarily”."
+      ],
+      "practices": [
+        {
+          "q": "Which expression acknowledges convenience but adds a caution?",
+          "explanation": "とはいえ acknowledges a fact while adding another point."
+        },
+        {
+          "q": "How do you say “although he is an expert, he does not know everything”?",
+          "explanation": "It is used to qualify a statement."
+        },
+        {
+          "q": "What is the function of とはいえ?",
+          "explanation": "It expresses concession and additional context."
+        }
+      ],
+      "examples": [
+        "Although it is nearby, it is still a little far to walk.",
+        "Although he is an expert, he does not know everything.",
+        "Although you can choose freely, you still need to consider the budget."
+      ]
     }
   },
   "zh": {
@@ -4474,6 +4644,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "自愿决定可以使用「ことにした」。"
         }
       ]
+    },
+    "ja.lesson.n1.taking-into-account": {
+      "topic": "考虑与判断依据",
+      "title": "用「を踏まえて」表示考虑事实后作出判断",
+      "summary": "说明在决定方针或行动前，充分考虑经验、数据或意见。",
+      "explanation": "「を踏まえて」表示充分考虑某项事实、经验或意见，并将其作为判断或行动的基础。它常用于工作和正式说明。它与只指出话题的「に関して」不同。",
+      "points": [
+        "根据调查结果修改计划。",
+        "需要根据用户意见进行改善。",
+        "请根据以往经验作出判断。"
+      ],
+      "mistakes": [
+        "「を踏まえて」表示把信息作为判断依据，而不只是谈论某个话题。",
+        "要与「に関して」区分。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示考虑调查结果后决定方针？",
+          "explanation": "「を踏まえて」把信息作为判断依据。"
+        },
+        {
+          "q": "哪一个形式修饰“基于上次反省的对策”？",
+          "explanation": "修饰名词时使用「を踏まえた」。"
+        },
+        {
+          "q": "「を踏まえて」表达什么？",
+          "explanation": "它表示考虑事实或经验后采取行动。"
+        }
+      ],
+      "examples": [
+        "我们根据现场情况重新审视了作业流程。",
+        "我们正在考虑根据上次的反省制定对策。",
+        "我们会参考专家意见制作最终方案。"
+      ]
+    },
+    "ja.lesson.n1.combined-with": {
+      "topic": "多种因素的共同影响",
+      "title": "用「と相まって」说明多个因素共同产生的影响",
+      "summary": "说明两个或多个因素相互结合，从而增强某种结果。",
+      "explanation": "「と相まって」表示一个因素与另一个因素结合、相互影响并产生结果。它常用于正式说明和文章，不只是表示两个活动同时发生。",
+      "points": [
+        "经验与努力相结合，带来了成果。",
+        "晴天与假日相结合，旅游景点变得拥挤。",
+        "新技术与创意结合，提高了工作效率。"
+      ],
+      "mistakes": [
+        "「と相まって」表示多个因素结合并相互影响。",
+        "它不同于单纯说明两个活动同时发生。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示努力和支持共同带来了成功？",
+          "explanation": "「と相まって」表示多个因素共同作用。"
+        },
+        {
+          "q": "「と相まって」是什么意思？",
+          "explanation": "它表示多个要素相互影响。"
+        },
+        {
+          "q": "哪一个句子表示两个条件共同造成了人群聚集？",
+          "explanation": "好天气与假日结合，使公园变得热闹。"
+        }
+      ],
+      "examples": [
+        "本人努力与周围人的支持相结合，最终实现了目标。",
+        "假日与好天气相结合，公园里聚集了很多人。",
+        "经验与新知识相结合，提高了判断的准确性。"
+      ]
+    },
+    "ja.lesson.n1.in-line-with": {
+      "topic": "符合实际与标准",
+      "title": "用「に即して」表示按照实际情况或标准",
+      "summary": "说明行动或判断要符合现实状况、规则或方针。",
+      "explanation": "「に即して」表示严格按照实际情况、事实、规则或方针采取行动或作出判断。它常用于正式文章和工作说明。修饰名词时使用「に即した＋名词」。",
+      "points": [
+        "根据现场实际情况作出应对。",
+        "请按照规定办理手续。",
+        "根据目的选择方法。"
+      ],
+      "mistakes": [
+        "「に即して」表示符合实际情况或标准，不只是讨论某个话题。",
+        "修饰名词时使用「に即した＋名词」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示按照实际情况作出应对？",
+          "explanation": "「に即して」表示按照实际情况或标准。"
+        },
+        {
+          "q": "如何表达“符合法律的手续”？",
+          "explanation": "修饰名词时使用「に即した」。"
+        },
+        {
+          "q": "「に即して」是什么意思？",
+          "explanation": "它表示与条件或规则相符合。"
+        }
+      ],
+      "examples": [
+        "我们会根据当地实际情况决定支援方式。",
+        "必须办理符合法律规定的手续。",
+        "我们会提供符合用户目的的信息。"
+      ]
+    },
+    "ja.lesson.n1.regardless": {
+      "topic": "不受条件限制",
+      "title": "用「にかかわらず」表示不受条件影响",
+      "summary": "说明即使条件不同，结果或处理方式也不会改变。",
+      "explanation": "「にかかわらず」表示结果或规则不受某个条件或差异影响。它可以接名词，也可以接「かどうか」等形式。",
+      "points": [
+        "不论国籍，任何人都可以申请。",
+        "不论天气如何，活动都会举行。",
+        "无论是否参加，请都回复。"
+      ],
+      "mistakes": [
+        "「にかかわらず」表示某个条件不会影响结果或处理方式。",
+        "不要与表示根据条件调整的「に応じて」混淆。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示不受年龄限制也可以参加？",
+          "explanation": "「にかかわらず」表示不受条件影响。"
+        },
+        {
+          "q": "哪一个形式表示“无论有没有经验”？",
+          "explanation": "「有無にかかわらず」表示无论有或没有。"
+        },
+        {
+          "q": "「にかかわらず」是什么意思？",
+          "explanation": "它表示结果不受某个条件影响。"
+        }
+      ],
+      "examples": [
+        "不论有没有经验，都可以申请。",
+        "无论有没有经验，请参加培训。",
+        "不论结果如何，我都会继续努力。"
+      ]
+    },
+    "ja.lesson.n1.nevertheless": {
+      "topic": "让步与补充说明",
+      "title": "用「とはいえ」承认事实后补充限制",
+      "summary": "承认前面所述的事实，同时补充另一种看法或限制。",
+      "explanation": "「とはいえ」用于承认前面的事实，同时补充限制、条件或不同的观点。它既可用于会话，也可用于文章，语气略显正式。",
+      "points": [
+        "虽然方便，但使用时仍需注意。",
+        "虽然有经验，但仍有很多需要学习的地方。",
+        "虽然已经是春天，早晚还是很冷。"
+      ],
+      "mistakes": [
+        "「とはいえ」先承认前面的事实，再补充其他情况。",
+        "它与表示“不一定”的「とは限らない」不同。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达承认方便，同时补充注意事项？",
+          "explanation": "「とはいえ」承认事实后补充另一点。"
+        },
+        {
+          "q": "如何表达“虽然他是专家，但也不是无所不知”？",
+          "explanation": "它用于为前面的说法添加限制。"
+        },
+        {
+          "q": "「とはいえ」有什么作用？",
+          "explanation": "它表示让步和补充背景。"
+        }
+      ],
+      "examples": [
+        "虽然距离近，但走路过去还是有点远。",
+        "虽然是专家，也不代表什么都知道。",
+        "虽然可以自由选择，但仍需要考虑预算。"
+      ]
     }
   },
   "ms": {
@@ -6711,6 +7051,176 @@ const japaneseLessonOutboundBatch = {
           "q": "Bentuk manakah sesuai bagi perubahan yang dibuat secara sukarela?",
           "explanation": "Keputusan sukarela lebih sesuai dinyatakan dengan ことにした."
         }
+      ]
+    },
+    "ja.lesson.n1.taking-into-account": {
+      "topic": "Pertimbangan dan penilaian",
+      "title": "Menggunakan を踏まえて untuk membuat keputusan berdasarkan fakta",
+      "summary": "Tunjukkan bahawa pengalaman, data atau pendapat dipertimbangkan sebelum sesuatu dasar atau tindakan diputuskan.",
+      "explanation": "を踏まえて bermaksud mengambil kira fakta, pengalaman atau pendapat sebagai asas keputusan atau tindakan. Bentuk ini lazim dalam penerangan kerja dan rasmi. Ia berbeza daripada に関して yang hanya menandakan topik.",
+      "points": [
+        "Kami akan menyemak rancangan berdasarkan hasil kajian.",
+        "Penambahbaikan berdasarkan pendapat pengguna diperlukan.",
+        "Sila buat penilaian berdasarkan pengalaman lalu."
+      ],
+      "mistakes": [
+        "を踏まえて menggunakan maklumat sebagai asas keputusan, bukan sekadar topik.",
+        "Bezakan bentuk ini daripada に関して."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah bermaksud membuat keputusan selepas mempertimbangkan hasil kajian?",
+          "explanation": "を踏まえて menjadikan maklumat sebagai asas keputusan."
+        },
+        {
+          "q": "Bentuk manakah menerangkan “langkah berdasarkan pengajaran lalu”?",
+          "explanation": "Gunakan を踏まえた sebelum kata nama."
+        },
+        {
+          "q": "Apakah maksud を踏まえて?",
+          "explanation": "Maksudnya mengambil kira maklumat atau pengalaman."
+        }
+      ],
+      "examples": [
+        "Kami menyemak prosedur kerja berdasarkan keadaan sebenar di lokasi.",
+        "Kami merancang langkah berdasarkan pengajaran daripada kali sebelumnya.",
+        "Kami akan menyediakan cadangan akhir berdasarkan pendapat pakar."
+      ]
+    },
+    "ja.lesson.n1.combined-with": {
+      "topic": "Gabungan faktor",
+      "title": "Menggunakan と相まって untuk menerangkan kesan gabungan",
+      "summary": "Terangkan bagaimana beberapa faktor bekerjasama untuk menguatkan sesuatu hasil.",
+      "explanation": "と相まって menerangkan dua atau lebih faktor yang bergabung dan saling mempengaruhi untuk menghasilkan sesuatu kesan. Bentuk ini lazim dalam penerangan dan penulisan formal. Ia bukan sekadar penanda dua aktiviti berlaku serentak.",
+      "points": [
+        "Pengalaman yang digabungkan dengan usaha membawa hasil yang baik.",
+        "Cuaca baik bersama cuti menyebabkan kawasan pelancongan sesak.",
+        "Teknologi baharu bersama idea kreatif meningkatkan kecekapan."
+      ],
+      "mistakes": [
+        "と相まって bermaksud beberapa faktor bergabung dan saling mempengaruhi hasil.",
+        "Ia berbeza daripada sekadar menerangkan dua aktiviti yang berlaku serentak."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menyatakan usaha dan sokongan bersama-sama membawa kejayaan?",
+          "explanation": "と相まって menerangkan gabungan faktor."
+        },
+        {
+          "q": "Apakah maksud と相まって?",
+          "explanation": "Maksudnya beberapa unsur saling mempengaruhi."
+        },
+        {
+          "q": "Ayat manakah menunjukkan dua keadaan bergabung sehingga menarik ramai orang?",
+          "explanation": "Cuaca baik dan cuti bergabung menjadikan taman sesak."
+        }
+      ],
+      "examples": [
+        "Usaha seseorang bersama sokongan orang sekeliling membantu mencapai matlamat.",
+        "Cuti dan cuaca baik menarik ramai orang ke taman.",
+        "Pengalaman bersama pengetahuan baharu meningkatkan ketepatan keputusan."
+      ]
+    },
+    "ja.lesson.n1.in-line-with": {
+      "topic": "Selaras dengan piawaian",
+      "title": "Menggunakan に即して untuk bertindak mengikut fakta atau peraturan",
+      "summary": "Terangkan bahawa keputusan atau tindakan disesuaikan dengan keadaan sebenar, peraturan atau dasar.",
+      "explanation": "に即して bermaksud bertindak atau membuat penilaian selaras dengan keadaan sebenar, fakta, peraturan atau dasar. Bentuk ini lazim dalam penulisan formal dan penerangan kerja. Ia boleh menerangkan kata nama sebagai に即した + kata nama.",
+      "points": [
+        "Kami akan bertindak mengikut keadaan sebenar di lokasi.",
+        "Sila ikuti prosedur berdasarkan peraturan.",
+        "Pilih kaedah yang sesuai dengan tujuan."
+      ],
+      "mistakes": [
+        "に即して bermaksud menyesuaikan tindakan dengan keadaan sebenar atau piawaian, bukan sekadar membincangkan topik.",
+        "Gunakan に即した + kata nama untuk menerangkan kata nama."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah bermaksud bertindak mengikut keadaan sebenar?",
+          "explanation": "に即して bermaksud selaras dengan keadaan atau piawaian sebenar."
+        },
+        {
+          "q": "Bagaimanakah hendak menyatakan “prosedur yang mematuhi undang-undang”?",
+          "explanation": "Gunakan に即した sebelum kata nama."
+        },
+        {
+          "q": "Apakah maksud に即して?",
+          "explanation": "Ia menyatakan keselarasan dengan syarat atau peraturan."
+        }
+      ],
+      "examples": [
+        "Kami akan menentukan bentuk bantuan mengikut keadaan setempat.",
+        "Prosedur itu mesti mematuhi undang-undang.",
+        "Kami akan menyediakan maklumat yang sesuai dengan tujuan pengguna."
+      ]
+    },
+    "ja.lesson.n1.regardless": {
+      "topic": "Skop tanpa syarat",
+      "title": "Menggunakan にかかわらず untuk menunjukkan keadaan tidak mempengaruhi hasil",
+      "summary": "Terangkan bahawa hasil atau layanan yang sama terpakai tanpa mengira sesuatu syarat.",
+      "explanation": "にかかわらず bermaksud hasil atau peraturan tidak dipengaruhi oleh syarat atau perbezaan tertentu. Bentuk ini disambungkan kepada kata nama dan bentuk seperti かどうか.",
+      "points": [
+        "Sesiapa sahaja boleh memohon tanpa mengira kewarganegaraan.",
+        "Acara akan diadakan tanpa mengira cuaca.",
+        "Sila balas sama ada anda bercadang untuk hadir atau tidak."
+      ],
+      "mistakes": [
+        "にかかわらず bermaksud sesuatu syarat tidak mempengaruhi hasil atau layanan.",
+        "Jangan kelirukannya dengan に応じて yang bermaksud menyesuaikan tindakan mengikut syarat."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah membenarkan penyertaan tanpa mengira umur?",
+          "explanation": "にかかわらず bermaksud tanpa mengira sesuatu syarat."
+        },
+        {
+          "q": "Bentuk manakah bermaksud “sama ada mempunyai pengalaman atau tidak”?",
+          "explanation": "有無にかかわらず bermaksud sama ada sesuatu wujud atau tidak."
+        },
+        {
+          "q": "Apakah maksud にかかわらず?",
+          "explanation": "Ia menyatakan hasil yang tidak dipengaruhi oleh syarat."
+        }
+      ],
+      "examples": [
+        "Anda boleh memohon tanpa mengira pengalaman.",
+        "Sila hadiri latihan sama ada anda mempunyai pengalaman terdahulu atau tidak.",
+        "Saya akan terus berusaha tanpa mengira hasilnya."
+      ]
+    },
+    "ja.lesson.n1.nevertheless": {
+      "topic": "Konsesi dan penjelasan tambahan",
+      "title": "Menggunakan とはいえ untuk mengakui fakta dan menambah syarat",
+      "summary": "Terima fakta yang dinyatakan sebelumnya sambil menambah sudut pandangan atau batasan lain.",
+      "explanation": "とはいえ mengakui kenyataan sebelumnya tetapi menambah kelayakan, batasan atau sudut pandangan yang berbeza. Bentuk ini boleh digunakan dalam perbualan dan penulisan, dengan nada yang agak formal.",
+      "points": [
+        "Walaupun mudah digunakan, anda tetap perlu berhati-hati.",
+        "Walaupun berpengalaman, saya masih banyak perlu belajar.",
+        "Walaupun musim bunga, pagi dan malam masih sejuk."
+      ],
+      "mistakes": [
+        "とはいえ menerima fakta sebelumnya dan kemudian menambah penjelasan.",
+        "Ia berbeza daripada とは限らない yang bermaksud “tidak semestinya”."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah mengakui sesuatu mudah tetapi menambah peringatan?",
+          "explanation": "とはいえ mengakui fakta sambil menambah perkara lain."
+        },
+        {
+          "q": "Bagaimanakah hendak menyatakan “walaupun dia pakar, dia tidak mengetahui segala-galanya”?",
+          "explanation": "Ia digunakan untuk memberikan batasan kepada kenyataan."
+        },
+        {
+          "q": "Apakah fungsi とはいえ?",
+          "explanation": "Ia menyatakan konsesi dan konteks tambahan."
+        }
+      ],
+      "examples": [
+        "Walaupun dekat, tempat itu masih agak jauh untuk berjalan kaki.",
+        "Walaupun dia pakar, dia tidak mengetahui segala-galanya.",
+        "Walaupun anda boleh memilih dengan bebas, anda masih perlu mempertimbangkan bajet."
       ]
     }
   }
