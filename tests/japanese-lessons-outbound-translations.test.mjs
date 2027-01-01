@@ -15,6 +15,7 @@ const targets=["en","zh","ms"];
 
 test("Japanese lesson card translations cover every canonical lesson in all three target languages",()=>{
   assert.equal(translations.sourceContentVersion,source.contentVersion);
+  assert.deepEqual(translations.sourceRevisions,Object.fromEntries(source.lessons.map(lesson=>[lesson.id,lesson.revision])));
   assert.deepEqual(translations.targets,targets);
   assert.equal(translations.lessons && Object.keys(translations.lessons).length,source.lessons.length);
   for(const lesson of source.lessons){
@@ -41,6 +42,8 @@ test("card translation package does not mutate the Japanese source or practice a
   }
   assert.equal(translations.coverage.translatedLessonCards,source.lessons.length*targets.length);
   assert.equal(details.sourceContentVersion,source.contentVersion);
+  assert.deepEqual(details.sourceRevisions,Object.fromEntries(source.lessons.map(lesson=>[lesson.id,lesson.revision])));
+  assert.ok(details.coverage.fields.includes("examples.translation"));
   assert.deepEqual(details.targets,targets);
   assert.equal(details.coverage.translatedLessonDetails,219);
   assert.equal(Object.keys(details.lessons).length,73);
@@ -51,6 +54,7 @@ test("card translation package does not mutate the Japanese source or practice a
       assert.notEqual(translated.title,lesson.title);
       assert.equal(translated.points.length,lesson.points.length);
       assert.equal(translated.examples.length,lesson.examples.length);
+      translated.examples.forEach((value,index)=>assert.notEqual(value,lesson.examples[index].phrase,`Untranslated ${target} example: ${lesson.id} #${index+1}`));
       assert.equal(translated.mistakes.length,lesson.mistakes.length);
       assert.equal(translated.practices.length,lesson.practices.length);
       translated.examples.forEach(value=>assert.ok(value.trim()));
@@ -58,6 +62,8 @@ test("card translation package does not mutate the Japanese source or practice a
         assert.ok(practice.q.trim());
         assert.ok(practice.explanation.trim());
         assert.equal(lesson.practices[index].options.length>=3,true);
+        assert.equal(Object.hasOwn(practice,"options"),false);
+        assert.equal(Object.hasOwn(practice,"answerIndex"),false);
       });
     }
   }
@@ -92,6 +98,13 @@ test("Japanese outbound runtime combines existing and new detail translations wi
   for(const target of targets){
     for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives","ja.lesson.n5.requests","ja.lesson.n5.plans","ja.lesson.n5.existence","ja.lesson.n5.object-particle","ja.lesson.n5.desire","ja.lesson.n5.ongoing-action","ja.lesson.n5.from-until","ja.lesson.n4.past-events","ja.lesson.n4.plain-forms","ja.lesson.n4.comparisons","ja.lesson.n4.counters","ja.lesson.n4.giving-receiving","ja.lesson.n4.tari-tari","ja.lesson.n4.ability","ja.lesson.n4.opinions","ja.lesson.n4.reasons","ja.lesson.n4.prohibition","ja.lesson.n4.experience","ja.lesson.n4.prepare-in-advance","ja.lesson.n4.not-necessary","ja.lesson.n4.advice","ja.lesson.n4.only-left","ja.lesson.n3.conditionals","ja.lesson.n3.causative","ja.lesson.n3.causative-passive","ja.lesson.n3.honorifics","ja.lesson.n3.indirect-quotation","ja.lesson.n3.purpose-result","ja.lesson.n3.contrast","ja.lesson.n3.tendency","ja.lesson.n3.regret","ja.lesson.n3.certainty","ja.lesson.n3.expectation","ja.lesson.n3.no-need","ja.lesson.n3.logical-conclusion","ja.lesson.n3.even-if","ja.lesson.n3.proportional-change","ja.lesson.n3.in-other-words","ja.lesson.n2.although","ja.lesson.n2.not-necessarily","ja.lesson.n2.no-choice","ja.lesson.n2.according-to","ja.lesson.n2.regarding","ja.lesson.n2.accompanying","ja.lesson.n2.when-tried","ja.lesson.n2.risk","ja.lesson.n2.after-long-effort","ja.lesson.n2.based-on","ja.lesson.n2.not-only","ja.lesson.n2.far-from","ja.lesson.n2.merely","ja.lesson.n2.nothing-but","ja.lesson.n2.prior-to","ja.lesson.n2.in-doing","ja.lesson.n2.based-on-fact","ja.lesson.n2.unless","ja.lesson.n2.as-expected","ja.lesson.n2.if-possible","ja.lesson.n1.to-the-point","ja.lesson.n1.forced-to","ja.lesson.n1.taking-into-account","ja.lesson.n1.combined-with","ja.lesson.n1.in-line-with","ja.lesson.n1.regardless","ja.lesson.n1.nevertheless","ja.lesson.n1.alongside","ja.lesson.n1.cannot-help","ja.lesson.n1.inevitable-reaction"]){
       assert.ok(detailed[target][id],"Missing runtime detail overlay "+target+" "+id);
+    }
+    for(const lesson of source.lessons){
+      const translated=detailed[target][lesson.id];
+      assert.ok(translated,`Missing combined detail overlay ${target} ${lesson.id}`);
+      for(const field of ["topic","title","summary","explanation"])assert.ok(translated[field]?.trim(),`Missing combined ${target} ${field}: ${lesson.id}`);
+      for(const [field,values] of [["points",translated.points],["examples",translated.examples],["mistakes",translated.mistakes],["practices",translated.practices]])assert.equal(values?.length,field==="examples"?lesson.examples.length:field==="practices"?lesson.practices.length:lesson[field].length,`Combined ${target} ${field} count mismatch: ${lesson.id}`);
+      for(const practice of translated.practices){assert.ok(practice.q?.trim());assert.ok(practice.explanation?.trim());assert.equal(Object.hasOwn(practice,"options"),false);assert.equal(Object.hasOwn(practice,"answerIndex"),false);}
     }
     assert.equal(Object.keys(cards[target]).length,76);
     for(const lesson of source.lessons)assert.ok(cards[target][lesson.id]?.title&&cards[target][lesson.id]?.summary);
