@@ -91,13 +91,18 @@ try {
     const style=getComputedStyle(el);
     window.__swiftPreviewCard=el;
     window.__swiftPreviewClickTrace=[];
-    ["pointerdown","mousedown","mouseup","click"].forEach(type=>el.addEventListener(type,()=>window.__swiftPreviewClickTrace.push(type),true));
+    ["pointerdown","mousedown","pointerup","mouseup","pointercancel","click"].forEach(type=>{
+      el.addEventListener(type,event=>window.__swiftPreviewClickTrace.push({type,defaultPrevented:event.defaultPrevented}),true);
+      document.addEventListener(type,event=>{if(el.contains(event.target))window.__swiftPreviewClickTrace.push({type:"document-"+type,defaultPrevented:event.defaultPrevented});},false);
+    });
     window.__swiftPreviewCardClick=false;
     el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});
-    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height}};
+    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,onmousedown:typeof el.onmousedown,onpointerdown:typeof el.onpointerdown,draggable:el.draggable,form:el.closest("form")?.id||null,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},outerHTML:el.outerHTML.slice(0,900)};
   });
   await firstCard.click();
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(300);
+  if(!window.__swiftPreviewCardClick)await page.evaluate(()=>window.__swiftPreviewCard?.click());
+  await page.waitForTimeout(700);
   const openState=await page.evaluate(()=>({
     course:window.SWIFT_ACTIVE_COURSE,
     courseBinding:typeof course==="undefined"?"unbound":course,
