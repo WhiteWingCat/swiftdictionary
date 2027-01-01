@@ -1474,3 +1474,12 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Final feature head `8724b735979a1630a68e8db73a22a61a949db8c7`: Japanese Lessons source validation run `53140805296` passed (source regression 15/15; outbound translation regression 5/5); Chrome signed-out preview run `53140805292` passed with all JLPT bands, translated card/detail switching and local practice completion, zero Supabase writes and zero uncaught JavaScript errors; Cloudflare build-routing guard run `53140808493` passed; Cloudflare Pages deployment succeeded and returned the verified branch preview URL `https://u4-0-japanese-expansion.swiftdictionary.pages.dev/?swiftJapaneseLessonsPreview=1#lessons`.
 - No Staging or Production database writes/migrations, Translation Bus queue actions, paid translation service activation, main merge, Production deployment or production activation occurred.
 - Japanese Lessons outbound translations are complete. Japanese Dictionary, Quiz and Games remain separate U4.0 roadmap work.
+
+
+### Japanese Lessons outbound translation follow-up — 2027-01-01
+
+- Pinned both the complete card catalogue and detailed supplement to all 76 exact Japanese lesson source revisions; the manifest declares `sourceRevisions` and the 76-record pin count. Corrected the detail metadata to identify translated example sentences as `examples.translation`.
+- Strengthened the outbound regression for source revision parity, translated examples, merged legacy/new detail coverage and source-owned practice options/answer indexes. Exact-head Japanese Lessons validation run `53142272576` passed on `076082ee7eb2cc88d3d65cb9c92a0ffc0940befe` (15/15 source tests; 5/5 outbound translation tests).
+- Corrected stale cross-feature cache/manifest/preview test expectations and the legacy test fixture for the Japanese course predicate. Follow-up branch head: `121a66f414ecd81838958c9d7f14a6a2b5e1660a`; broad affected regressions were rerun after the signed-out preview route assertion was corrected.
+- Latest Cloudflare Pages branch deployment succeeded. The signed-out preview remains read-only and non-production. No main merge, Production deployment/activation, Staging or Production database write, or Translation Bus queue action occurred. Japanese Dictionary, Quiz and Games remain separate U4.0 roadmap work.
+- See [Japanese Lessons outbound translation archive](conversation-archive/2027-01-01-u4-0-japanese-lessons-outbound-translations.md).
