@@ -53,3 +53,10 @@ All results below are on the final feature-branch head `8724b735979a1630a68e8db7
 - Exact-head Japanese Lessons validation run `53142272576` passed on `076082ee7eb2cc88d3d65cb9c92a0ffc0940befe`: source validation 15/15 and outbound translation regression 5/5.
 - Updated stale cross-feature regression expectations for the current Japanese content/feature/Lessons cache keys, authored translation ownership, confirmation-dialog cache r5, and the signed-out Japanese preview route. The latest follow-up feature head is `121a66f414ecd81838958c9d7f14a6a2b5e1660a`; its broad affected regressions were rerun after the final route-test correction.
 - Latest Cloudflare Pages branch deployment succeeded. The preview remains read-only and non-production. The previously passing Chrome preview smoke covered the unchanged runtime code path; no Production merge, activation, deployment, database write, or Translation Bus queue action was performed.
+
+
+### Final legacy regression fixture correction — 2027-01-01
+
+- The broader U2.7 PostgreSQL lesson-start workflow exposed a stale Daily Learning test fixture: its completed-session timestamp was from the prior day while the fixture's mocked local day remained 2026-11-10. Aligned the fixture timestamp with its mocked local day; no application behavior or database migration was changed.
+- On follow-up feature head `d0fc194e58b35ad5b282aa4e180e05bb32922ffe`, the U2.7 lesson-start allowance regression passed, as did focused regression, quiz database foundation, English dictionary runtime integration, Cloudflare build-routing and Pages deployment checks. The affected-browser and remaining broad integration checks were still running at this checkpoint.
+- The obsolete `Workers Builds: swiftdictionary-testing` check remains failed because that disconnected Workers Builds integration is not used; Cloudflare Pages is the verified deployment target and its branch deployment succeeded.
