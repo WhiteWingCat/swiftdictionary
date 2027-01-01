@@ -5,12 +5,12 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.resolve(__dirname, "..", relative), "utf8");
 const cacheVersion = "3.10.0-ja55";
-const contentLoaderCacheVersion = "4.0.0-ja1";
+const contentLoaderCacheVersion = "4.0.0-ja3";
 const dictionaryOverlayCacheVersion = "4.0.0-ja1";
 const contentPackagesCacheVersion = "3.0.1";
-const featureLoaderCacheVersion = "4.0.0-ja-preview1";
+const featureLoaderCacheVersion = "4.0.0-ja-preview2";
 const localizationCacheVersion = "4.0.0-ja1";
-const lessonsCacheVersion = "4.0.0-ja-preview1";
+const lessonsCacheVersion = "4.0.0-ja-preview2";
 
 test("U3.10 Japanese translation runtime modules use fresh browser cache keys", () => {
   const html = read("index.html");
