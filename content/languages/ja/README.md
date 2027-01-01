@@ -414,3 +414,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Completed detailed translations for the final two N5 lessons (ongoing actions/habits and から/まで ranges) and began the N4 curriculum with past events, plain forms and comparisons.
 - Cumulative detail coverage is now 18/76 lessons per target (54 lesson-target records), including all 15 N5 lessons and the first three N4 lessons. The remaining detail backlog is 58 lessons per target. All 76 card titles/summaries remain complete across English, Simplified Chinese and Malaysian Standard Malay.
 - The detailed overlay continues to preserve the source Japanese examples, kana readings, romaji, practice choices and answer indexes while translating the explanatory and practice-support text.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 04)
+- Added detailed translations for five N4 lessons covering counters and quantities, giving/receiving verbs, たり～たり activity examples, ability/possibility, and expressing opinions with と思います.
+- Cumulative detail coverage is 23/76 lessons per target (69 lesson-target records): all 15 N5 lessons and eight N4 lessons are now translated. The remaining backlog is 53 lessons per target. All 76 lesson cards remain translated in all three targets.
