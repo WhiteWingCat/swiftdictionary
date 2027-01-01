@@ -42,8 +42,8 @@ test("card translation package does not mutate the Japanese source or practice a
   assert.equal(translations.coverage.translatedLessonCards,source.lessons.length*targets.length);
   assert.equal(details.sourceContentVersion,source.contentVersion);
   assert.deepEqual(details.targets,targets);
-  assert.equal(details.coverage.translatedLessonDetails,30);
-  assert.equal(Object.keys(details.lessons).length,10);
+  assert.equal(details.coverage.translatedLessonDetails,45);
+  assert.equal(Object.keys(details.lessons).length,15);
   for(const lesson of source.lessons.filter(item=>Object.hasOwn(details.lessons,item.id))){
     for(const target of targets){
       const translated=details.lessons[lesson.id][target];
@@ -88,7 +88,7 @@ test("Japanese outbound runtime combines existing and new detail translations wi
   const detailed=sandbox.window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET;
   const cards=sandbox.window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET;
   for(const target of targets){
-    for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives","ja.lesson.n5.requests","ja.lesson.n5.plans","ja.lesson.n5.existence","ja.lesson.n5.object-particle","ja.lesson.n5.desire"]){
+    for(const id of ["ja.lesson.n5.greetings","ja.lesson.n5.self-introduction","ja.lesson.n5.copula","ja.lesson.n5.kore-sore","ja.lesson.n5.particles-ni-de","ja.lesson.n5.time","ja.lesson.n5.mas-form","ja.lesson.n5.adjectives","ja.lesson.n5.requests","ja.lesson.n5.plans","ja.lesson.n5.existence","ja.lesson.n5.object-particle","ja.lesson.n5.desire","ja.lesson.n5.ongoing-action","ja.lesson.n5.from-until","ja.lesson.n4.past-events","ja.lesson.n4.plain-forms","ja.lesson.n4.comparisons"]){
       assert.ok(detailed[target][id],"Missing runtime detail overlay "+target+" "+id);
     }
     assert.equal(Object.keys(cards[target]).length,76);
