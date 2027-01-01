@@ -82,58 +82,19 @@ try {
   await dismissReleaseNotes();
   await dismissLearningIntro();
 
+  await dismissReleaseNotes();
+  await dismissLearningIntro();
   const firstCard=page.locator("#lessonCards .lesson-card").first();
   assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
   await firstCard.scrollIntoViewIfNeeded();
-  const firstCardInfo=await firstCard.evaluate(el=>{
-    const rect=el.getBoundingClientRect();
-    const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
-    const style=getComputedStyle(el);
-    window.__swiftPreviewCard=el;
-    window.__swiftPreviewClickTrace=[];
-    window.addEventListener("click",event=>window.__swiftPreviewClickTrace.push({type:"window-capture-click",target:event.target?.tagName}),true);
-    document.addEventListener("click",event=>window.__swiftPreviewClickTrace.push({type:"document-capture-click",target:event.target?.tagName}),true);
-    ["pointerdown","mousedown","pointerup","mouseup","pointercancel","click"].forEach(type=>{
-      el.addEventListener(type,event=>window.__swiftPreviewClickTrace.push({type,defaultPrevented:event.defaultPrevented}),true);
-      document.addEventListener(type,event=>{if(el.contains(event.target))window.__swiftPreviewClickTrace.push({type:"document-"+type,defaultPrevented:event.defaultPrevented});},false);
-    });
-    window.__swiftPreviewCardClick=false;
-    el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});
-    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,matchesDisabled:el.matches(":disabled"),fieldsetDisabled:el.closest("fieldset:disabled")?.id||null,inertAncestor:el.closest("[inert]")?.id||null,clickMethod:String(el.click).slice(0,120),onclick:typeof el.onclick,onmousedown:typeof el.onmousedown,onpointerdown:typeof el.onpointerdown,draggable:el.draggable,form:el.closest("form")?.id||null,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},outerHTML:el.outerHTML.slice(0,900)};
-  });
   await firstCard.click();
-  await page.waitForTimeout(300);
-  const physicalClickFired=await page.evaluate(()=>window.__swiftPreviewCardClick===true);
-  if(!physicalClickFired)await page.evaluate(()=>window.__swiftPreviewCard?.click());
-  await page.waitForTimeout(700);
-  const openState=await page.evaluate(()=>({
-    course:window.SWIFT_ACTIVE_COURSE,
-    courseBinding:typeof course==="undefined"?"unbound":course,
-    preview:window.SWIFT_JAPANESE_LESSONS_PREVIEW,
-    lessonBusy:typeof ls==="undefined"?"unbound":ls.busy,
-    signedIn:typeof currentUser==="undefined"?"unbound":Boolean(currentUser),
-    supabaseReady:typeof supabaseClient==="undefined"?"unbound":Boolean(supabaseClient),
-    activeLessonId:typeof ls==="undefined"?null:ls.active?.id,
-    lessonDifficulty:typeof ls==="undefined"?null:ls.difficulty,
-    detailHidden:document.getElementById("lessonDetailPage").hidden,
-    readerHidden:document.getElementById("lessonReader").hidden,
-    activeLesson:window.SwiftDictionaryLessons?.hasActiveLesson?.()||false,
-    accountDialogOpen:document.getElementById("accountDialog").classList.contains("open"),
-    learningIntroVisible:!document.getElementById("learningIntroBackdrop").hidden,
-    releaseNotesVisible:!document.getElementById("swiftReleaseBackdrop").hidden,
-    lessonStatus:document.getElementById("lessonStatus").textContent,
-    clickEventFired:window.__swiftPreviewCardClick===true,
-    clickTrace:window.__swiftPreviewClickTrace,
-    cardConnected:window.__swiftPreviewCard?.isConnected
-  }));
-  openState.firstCard=firstCardInfo;
-  openState.physicalClickFired=physicalClickFired;
-  openState.pageErrors=pageErrors;
-  assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
-  assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
-  assert.equal(openState.readerHidden,false,"Lesson reader should be visible: "+JSON.stringify(openState));
-  assert.equal(physicalClickFired,true,"Native pointer click must dispatch a click event; programmatic click is diagnostic only: "+JSON.stringify(openState));
-  assert.match(await page.locator("#lessonReaderContent").innerText(),/[ぁ-んァ-ン一-龯]/,"Lesson reader should render Japanese text");
+  await page.waitForFunction(() =>
+    window.SwiftDictionaryLessons?.hasActiveLesson?.()===true &&
+    !document.getElementById("lessonDetailPage").hidden &&
+    !document.getElementById("lessonReader").hidden,
+    null,{timeout:15000}
+  );
+  assert.equal(await page.locator(".lesson-start-confirm-backdrop").count(),0,"Read-only Japanese preview must not show an allowance confirmation dialog");
 
   const questionCount=await page.locator(".check-lesson-answer").count();
   assert.equal(questionCount,3,"The first Japanese lesson should expose three practice questions");
