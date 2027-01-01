@@ -6,6 +6,7 @@ const browser = await chromium.launch({ headless:true, channel:"chrome" });
 const context = await browser.newContext({ viewport:{width:1440,height:1000} });
 const page = await context.newPage();
 const supabaseWrites = [];
+const supabaseReadRpcCalls = [];
 const pageErrors = [];
 async function dismissReleaseNotes(){
   const done=page.locator("#swiftReleaseBackdrop .swift-release-done");
@@ -19,9 +20,11 @@ async function dismissLearningIntro(){
 page.on("pageerror", error => pageErrors.push(error.message));
 await page.route(/https:\/\/[^/]+\.supabase\.co\//, async route => {
   const request = route.request();
-  if (!["GET","HEAD","OPTIONS"].includes(request.method())) {
-    supabaseWrites.push({method:request.method(),url:request.url()});
-  }
+  const url=request.url();
+  const readOnlyTranslationLookup=url.includes("/rest/v1/rpc/u311_get_published_translations");
+  if(readOnlyTranslationLookup)supabaseReadRpcCalls.push({method:request.method(),url});
+  else if(!["GET","HEAD","OPTIONS"].includes(request.method()))supabaseWrites.push({method:request.method(),url});
+  // Abort every request so this browser smoke never touches either database.
   await route.abort();
 });
 
@@ -142,6 +145,7 @@ try {
     signedOutBrowse:true,
     localPracticeCompletion:true,
     supabaseWrites:supabaseWrites.length,
+    readOnlyTranslationLookups:supabaseReadRpcCalls.length,
     uncaughtErrors:pageErrors.length
   },null,2));
 } finally {
