@@ -79,13 +79,27 @@ try {
   await page.locator('button[data-difficulty="beginner"]').click();
   await page.waitForFunction(() => document.querySelectorAll("#lessonCards .lesson-card").length===30);
   await page.locator("#lessonJlptFilter").selectOption("all");
+  await dismissReleaseNotes();
+  await dismissLearningIntro();
 
-  await page.locator("#lessonCards .lesson-card").first().click();
-  await page.waitForFunction(() =>
-    !document.getElementById("lessonDetailPage").hidden &&
-    !document.getElementById("lessonReader").hidden,
-    null,{timeout:15000}
-  );
+  const firstCard=page.locator("#lessonCards .lesson-card").first();
+  assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
+  await firstCard.click();
+  await page.waitForTimeout(1000);
+  const openState=await page.evaluate(()=>({
+    course:window.SWIFT_ACTIVE_COURSE,
+    preview:window.SWIFT_JAPANESE_LESSONS_PREVIEW,
+    detailHidden:document.getElementById("lessonDetailPage").hidden,
+    readerHidden:document.getElementById("lessonReader").hidden,
+    activeLesson:window.SwiftDictionaryLessons?.hasActiveLesson?.()||false,
+    accountDialogOpen:document.getElementById("accountDialog").classList.contains("open"),
+    learningIntroVisible:!document.getElementById("learningIntroBackdrop").hidden,
+    releaseNotesVisible:!document.getElementById("swiftReleaseBackdrop").hidden,
+    lessonStatus:document.getElementById("lessonStatus").textContent
+  }));
+  assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
+  assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
+  assert.equal(openState.readerHidden,false,"Lesson reader should be visible: "+JSON.stringify(openState));
   assert.match(await page.locator("#lessonReaderContent").innerText(),/[ぁ-んァ-ン一-龯]/,"Lesson reader should render Japanese text");
 
   const questionCount=await page.locator(".check-lesson-answer").count();
