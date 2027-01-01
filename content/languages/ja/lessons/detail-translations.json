@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 5,
+    "lessons": 10,
     "targets": 3,
-    "translatedLessonDetails": 15,
+    "translatedLessonDetails": 30,
     "fields": [
       "topic",
       "title",
@@ -566,6 +566,535 @@
           {
             "q": "Ayat manakah mengandungi kata adjektif い?",
             "explanation": "広い ialah kata adjektif い; きれい dan 静か ialah kata adjektif な."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.requests": {
+      "en": {
+        "topic": "Requests and permission",
+        "title": "Make polite requests and ask for permission",
+        "summary": "Use ください, てもいいですか and てはいけません to request, ask permission and express prohibition.",
+        "explanation": "To ask someone to do something, attach ください to the verb's て form, as in 見てください (please look) and 待ってください (please wait). Ask for permission with ～てもいいですか. Express a prohibition with ～てはいけません. A request is generally softer and more polite than a direct command, but choose wording that suits the person and situation.",
+        "points": [
+          "Request: verb て-form + ください.",
+          "Permission: verb て-form + もいいですか.",
+          "Prohibition: verb て-form + はいけません.",
+          "ください makes a polite request; choose an appropriate level of politeness for the situation."
+        ],
+        "examples": [
+          "Please say it one more time.",
+          "Ask whether you may sit here.",
+          "Tell someone that taking photos here is prohibited."
+        ],
+        "mistakes": [
+          "Use the verb て-form before ください; do not say 言いますください.",
+          "Distinguish てもいいですか (asking permission) from てはいけません (prohibition)."
+        ],
+        "practices": [
+          {
+            "q": "Which expression politely means “Please wait”?",
+            "explanation": "A request uses the て-form followed by ください."
+          },
+          {
+            "q": "Which expression asks for permission?",
+            "explanation": "Use てもいいですか when asking whether an action is allowed."
+          },
+          {
+            "q": "Which sentence expresses a prohibition?",
+            "explanation": "てはいけません expresses that an action is not allowed."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "请求与许可",
+        "title": "礼貌地提出请求并询问许可",
+        "summary": "使用「ください」「てもいいですか」和「てはいけません」提出请求、询问许可及表达禁止。",
+        "explanation": "请求别人做某事时，在动词て形后加「ください」，例如「見てください」（请看）和「待ってください」（请等一下）。询问许可时使用「～てもいいですか」。表达禁止时使用「～てはいけません」。请求通常比直接命令更委婉、更礼貌，但仍要根据对象和场合选择合适的说法。",
+        "points": [
+          "请求：动词て形＋「ください」。",
+          "许可：动词て形＋「もいいですか」。",
+          "禁止：动词て形＋「はいけません」。",
+          "「ください」用于礼貌地提出请求，表达方式应符合对象和场合。"
+        ],
+        "examples": [
+          "请对方再说一次。",
+          "询问是否可以坐在这里。",
+          "告知对方这里禁止拍照。"
+        ],
+        "mistakes": [
+          "「ください」前要使用动词て形，不能说「言いますください」。",
+          "要区分「てもいいですか」（询问许可）和「てはいけません」（禁止）。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达礼貌地表示“请等一下”？",
+            "explanation": "提出请求时，使用动词て形加「ください」。"
+          },
+          {
+            "q": "哪一个表达是在询问许可？",
+            "explanation": "询问某个动作是否被允许时，使用「てもいいですか」。"
+          },
+          {
+            "q": "哪一个句子表达禁止？",
+            "explanation": "「てはいけません」表示某个动作不被允许。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Permintaan dan kebenaran",
+        "title": "Membuat permintaan sopan dan meminta kebenaran",
+        "summary": "Gunakan ください, てもいいですか dan てはいけません untuk membuat permintaan, meminta kebenaran dan menyatakan larangan.",
+        "explanation": "Untuk meminta seseorang melakukan sesuatu, tambahkan ください selepas kata kerja bentuk て, seperti 見てください (sila lihat) dan 待ってください (sila tunggu). Minta kebenaran dengan ～てもいいですか. Nyatakan larangan dengan ～てはいけません. Permintaan biasanya lebih lembut dan sopan berbanding arahan langsung, tetapi pilih ungkapan yang sesuai dengan orang dan situasi.",
+        "points": [
+          "Permintaan: kata kerja bentuk て + ください.",
+          "Kebenaran: kata kerja bentuk て + もいいですか.",
+          "Larangan: kata kerja bentuk て + はいけません.",
+          "ください digunakan untuk permintaan sopan; sesuaikan ungkapan dengan keadaan."
+        ],
+        "examples": [
+          "Meminta seseorang mengulang kata-kata sekali lagi.",
+          "Bertanya sama ada anda boleh duduk di sini.",
+          "Memberitahu bahawa mengambil gambar di sini dilarang."
+        ],
+        "mistakes": [
+          "Gunakan kata kerja bentuk て sebelum ください; jangan sebut 言いますください.",
+          "Bezakan てもいいですか (meminta kebenaran) daripada てはいけません (larangan)."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud “Sila tunggu” dengan sopan?",
+            "explanation": "Permintaan dibentuk dengan kata kerja bentuk て diikuti ください."
+          },
+          {
+            "q": "Ungkapan manakah digunakan untuk meminta kebenaran?",
+            "explanation": "Gunakan てもいいですか untuk bertanya sama ada sesuatu perbuatan dibenarkan."
+          },
+          {
+            "q": "Ayat manakah menyatakan larangan?",
+            "explanation": "てはいけません menyatakan bahawa sesuatu perbuatan tidak dibenarkan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.plans": {
+      "en": {
+        "topic": "Plans and intentions",
+        "title": "Talk about plans with つもりです and 予定です",
+        "summary": "Distinguish your own intention from a schedule or plan that has already been arranged.",
+        "explanation": "To express your own intention or decision, add つもりです to the dictionary form of a verb, as in 来年、日本へ留学するつもりです (I intend to study in Japan next year). Use 予定です for a schedule or plan that has already been arranged, as in 会議は午後三時の予定です (the meeting is scheduled for 3 p.m.). A negative question such as 一緒に行きませんか is a natural, polite way to invite someone.",
+        "points": [
+          "Intention: verb dictionary form + つもりです.",
+          "A fixed schedule: noun + の予定です or verb dictionary form + 予定です.",
+          "Invitation: 一緒に～ませんか.",
+          "つもりです focuses on the speaker's intention; 予定です focuses on an arranged plan or schedule."
+        ],
+        "examples": [
+          "Express your intention to study abroad in Japan next year.",
+          "Tell someone that a meeting is scheduled for next Tuesday.",
+          "Describe your intention to book a hotel before travelling."
+        ],
+        "mistakes": [
+          "つもりです expresses personal intention and is not interchangeable with 予定です for a confirmed schedule.",
+          "Use the verb dictionary form before つもりです.",
+          "ませんか can be a polite invitation, not only a negative statement."
+        ],
+        "practices": [
+          {
+            "q": "Which sentence expresses your own intention to start exercising next month?",
+            "explanation": "つもりです expresses the speaker's own intention or decision."
+          },
+          {
+            "q": "Which sentence gives an already arranged exam date?",
+            "explanation": "予定です is used for a schedule or plan that has already been arranged."
+          },
+          {
+            "q": "Which explanation correctly distinguishes つもりです and 予定です?",
+            "explanation": "つもり focuses on intention, while 予定 commonly focuses on a planned schedule."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "计划与打算",
+        "title": "用「つもりです」和「予定です」表达计划",
+        "summary": "区分个人的意图与已经安排好的日程或计划。",
+        "explanation": "表达自己的意图或决心时，在动词辞书形后加「つもりです」，例如「来年、日本へ留学するつもりです」（我打算明年去日本留学）。表达已经安排好的日程或计划时使用「予定です」，例如「会議は午後三時の予定です」（会议预定在下午三点举行）。邀请别人时，可以使用「一緒に行きませんか」这样的否定疑问句，语气自然且礼貌。",
+        "points": [
+          "个人意图：动词辞书形＋「つもりです」。",
+          "已确定的日程：名词＋「の予定です」，或动词辞书形＋「予定です」。",
+          "邀请：「一緒に～ませんか」。",
+          "「つもりです」侧重说话者的意图；「予定です」侧重已经安排的计划或日程。"
+        ],
+        "examples": [
+          "表达自己打算明年去日本留学。",
+          "告知对方会议安排在下周二。",
+          "表达自己打算在旅行前预订酒店。"
+        ],
+        "mistakes": [
+          "「つもりです」表达个人意图，不能与表示已确定日程的「予定です」随意互换。",
+          "「つもりです」前基本使用动词辞书形。",
+          "「ませんか」不仅能表达否定，也可以用作礼貌邀请。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个句子表达自己打算从下个月开始运动？",
+            "explanation": "「つもりです」表达说话者自己的意图或决心。"
+          },
+          {
+            "q": "哪一个句子说明已经确定的考试日期？",
+            "explanation": "「予定です」用于说明已经安排好的日程或计划。"
+          },
+          {
+            "q": "哪一个解释正确区分了「つもりです」和「予定です」？",
+            "explanation": "「つもり」侧重意图，「予定」通常侧重计划好的日程。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Rancangan dan niat",
+        "title": "Menyatakan rancangan dengan つもりです dan 予定です",
+        "summary": "Bezakan niat sendiri daripada jadual atau rancangan yang telah ditetapkan.",
+        "explanation": "Untuk menyatakan niat atau keputusan sendiri, tambahkan つもりです selepas kata kerja bentuk kamus, seperti 来年、日本へ留学するつもりです (Saya berniat untuk belajar di Jepun pada tahun hadapan). Gunakan 予定です untuk jadual atau rancangan yang sudah ditetapkan, seperti 会議は午後三時の予定です (Mesyuarat dijadualkan pada pukul tiga petang). Soalan negatif seperti 一緒に行きませんか ialah cara yang semula jadi dan sopan untuk mengajak seseorang.",
+        "points": [
+          "Niat: kata kerja bentuk kamus + つもりです.",
+          "Jadual yang telah ditetapkan: kata nama + の予定です atau kata kerja bentuk kamus + 予定です.",
+          "Pelawaan: 一緒に～ませんか.",
+          "つもりです menekankan niat penutur; 予定です menekankan rancangan atau jadual yang telah diatur."
+        ],
+        "examples": [
+          "Menyatakan niat untuk belajar di Jepun pada tahun hadapan.",
+          "Memberitahu seseorang bahawa mesyuarat dijadualkan pada hari Selasa minggu hadapan.",
+          "Menerangkan niat untuk menempah hotel sebelum perjalanan."
+        ],
+        "mistakes": [
+          "つもりです menyatakan niat peribadi dan tidak boleh disamakan begitu sahaja dengan 予定です untuk jadual yang telah disahkan.",
+          "Gunakan kata kerja bentuk kamus sebelum つもりです.",
+          "ませんか juga boleh menjadi pelawaan sopan, bukan hanya ayat negatif."
+        ],
+        "practices": [
+          {
+            "q": "Ayat manakah menyatakan niat sendiri untuk mula bersenam pada bulan hadapan?",
+            "explanation": "つもりです menyatakan niat atau keputusan penutur sendiri."
+          },
+          {
+            "q": "Ayat manakah menyatakan tarikh peperiksaan yang telah ditetapkan?",
+            "explanation": "予定です digunakan untuk jadual atau rancangan yang telah diatur."
+          },
+          {
+            "q": "Penjelasan manakah membezakan つもりです dengan 予定です secara tepat?",
+            "explanation": "つもり menekankan niat, manakala 予定 biasanya menekankan jadual yang dirancang."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.existence": {
+      "en": {
+        "topic": "Existence and location",
+        "title": "Use あります and います to say where things are",
+        "summary": "Describe the location of objects and plants as well as people and animals.",
+        "explanation": "Use あります for the existence of objects and plants, and います for people and animals. These verbs commonly appear with に to mark the location: 机の上に本があります (there is a book on the desk) and 公園に子どもがいます (there are children in the park). You can also use は when making the existing person or thing the topic of the sentence.",
+        "points": [
+          "本は机の上にあります: the book is on the desk.",
+          "猫は部屋にいます: the cat is in the room.",
+          "公園に木があります: there is a tree in the park."
+        ],
+        "examples": [
+          "There are a desk and a chair in the room.",
+          "There are children in the park.",
+          "There is a convenience store in front of the station."
+        ],
+        "mistakes": [
+          "Use います for people and animals, and あります for objects and plants in ordinary existence statements.",
+          "Use に for the location where something exists; distinguish it from で, which marks where an action occurs."
+        ],
+        "practices": [
+          {
+            "q": "Which sentence says that a cat is present?",
+            "explanation": "Use います to describe the existence of an animal."
+          },
+          {
+            "q": "Which sentence says that there is a book on the desk?",
+            "explanation": "Use あります to describe the existence of an object."
+          },
+          {
+            "q": "Which particle marks the location where something exists?",
+            "explanation": "に marks the place where a person or thing exists."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "存在与地点",
+        "title": "用「あります」和「います」表达存在",
+        "summary": "说明物品、植物以及人和动物所在的位置。",
+        "explanation": "表示物品和植物的存在时使用「あります」，表示人和动物的存在时使用「います」。这两个动词常与表示地点的助词「に」搭配，例如「机の上に本があります」（桌子上有一本书）和「公園に子どもがいます」（公园里有孩子）。也可以使用「は」将已经存在的人或物作为句子的主题。",
+        "points": [
+          "「本は机の上にあります」：书在桌子上。",
+          "「猫は部屋にいます」：猫在房间里。",
+          "「公園に木があります」：公园里有一棵树。"
+        ],
+        "examples": [
+          "房间里有桌子和椅子。",
+          "公园里有孩子。",
+          "车站前面有一家便利店。"
+        ],
+        "mistakes": [
+          "一般表示存在时，人和动物使用「います」，物品和植物使用「あります」。",
+          "存在地点使用「に」；要与表示动作发生地点的「で」区分。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个句子表示有一只猫？",
+            "explanation": "描述动物的存在时使用「います」。"
+          },
+          {
+            "q": "哪一个句子表示桌子上有一本书？",
+            "explanation": "描述物品的存在时使用「あります」。"
+          },
+          {
+            "q": "表示存在地点的助词是哪一个？",
+            "explanation": "「に」表示人或物存在的地点。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Kewujudan dan lokasi",
+        "title": "Menggunakan あります dan います untuk menyatakan lokasi",
+        "summary": "Terangkan lokasi benda dan tumbuhan serta manusia dan haiwan.",
+        "explanation": "Gunakan あります untuk menyatakan kewujudan benda dan tumbuhan, manakala います digunakan untuk manusia dan haiwan. Kata kerja ini lazimnya digunakan bersama に untuk menandakan lokasi: 机の上に本があります (ada sebuah buku di atas meja) dan 公園に子どもがいます (ada kanak-kanak di taman). Partikel は juga boleh digunakan apabila orang atau benda yang wujud itu dijadikan topik ayat.",
+        "points": [
+          "本は机の上にあります: buku itu berada di atas meja.",
+          "猫は部屋にいます: kucing itu berada di dalam bilik.",
+          "公園に木があります: terdapat sebatang pokok di taman."
+        ],
+        "examples": [
+          "Terdapat sebuah meja dan sebuah kerusi di dalam bilik.",
+          "Terdapat kanak-kanak di taman.",
+          "Terdapat sebuah kedai serbaneka di hadapan stesen."
+        ],
+        "mistakes": [
+          "Gunakan います untuk manusia dan haiwan, serta あります untuk benda dan tumbuhan dalam ayat kewujudan biasa.",
+          "Gunakan に untuk lokasi sesuatu benda berada; bezakannya daripada で yang menandakan tempat sesuatu perbuatan berlaku."
+        ],
+        "practices": [
+          {
+            "q": "Ayat manakah menyatakan bahawa seekor kucing berada di situ?",
+            "explanation": "Gunakan います untuk menyatakan kewujudan haiwan."
+          },
+          {
+            "q": "Ayat manakah menyatakan bahawa terdapat sebuah buku di atas meja?",
+            "explanation": "Gunakan あります untuk menyatakan kewujudan benda."
+          },
+          {
+            "q": "Partikel manakah menandakan lokasi sesuatu benda berada?",
+            "explanation": "に menandakan tempat seseorang atau sesuatu benda berada."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.object-particle": {
+      "en": {
+        "topic": "Object particle",
+        "title": "Use を to mark the object of an action",
+        "summary": "Identify what an action is directed at with verbs such as eat, read and watch.",
+        "explanation": "The particle を commonly marks the object that a verb acts on, as in 水を飲みます (drink water) and 本を読みます (read a book). It is pronounced “o” but written を in hiragana. It can also mark a place or route through which someone moves, as in 公園を歩きます (walk through the park).",
+        "points": [
+          "水を飲みます: drink water.",
+          "新聞を読みます: read a newspaper.",
+          "公園を散歩します: take a walk through the park."
+        ],
+        "examples": [
+          "I eat bread every morning.",
+          "I read a book at the library.",
+          "I walk through the park at the weekend."
+        ],
+        "mistakes": [
+          "を often marks the object of an action, but it can also mark a place or route of movement.",
+          "を is pronounced “o”, but its written hiragana form is を."
+        ],
+        "practices": [
+          {
+            "q": "Which particle marks the object in 水を飲みます?",
+            "explanation": "を follows 水, the object being drunk."
+          },
+          {
+            "q": "Choose the natural form for “read a book”.",
+            "explanation": "を marks the object being read."
+          },
+          {
+            "q": "Which sentence describes walking through a park?",
+            "explanation": "を can mark a place or route through which someone moves."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "宾语助词",
+        "title": "用「を」标记动作的对象",
+        "summary": "用「を」表示吃、读、看等动作所作用的对象。",
+        "explanation": "助词「を」通常标记动词动作所指向的对象，例如「水を飲みます」（喝水）和「本を読みます」（读书）。它的发音是「お」，但平假名写作「を」。在「公園を歩きます」（在公园里步行）这样的表达中，「を」也可以标记移动经过的地点或路线。",
+        "points": [
+          "「水を飲みます」：喝水。",
+          "「新聞を読みます」：读报纸。",
+          "「公園を散歩します」：在公园里散步。"
+        ],
+        "examples": [
+          "我每天早上吃面包。",
+          "我在图书馆读书。",
+          "我周末在公园里步行。"
+        ],
+        "mistakes": [
+          "「を」常用于标记动作对象，但也可以表示移动经过的地点或路线。",
+          "「を」读作「お」，但书写时使用平假名「を」。"
+        ],
+        "practices": [
+          {
+            "q": "「水を飲みます」中哪个助词标记动作对象？",
+            "explanation": "「を」放在被喝的对象「水」之后。"
+          },
+          {
+            "q": "“读一本书”的自然表达是哪一个？",
+            "explanation": "「を」标记阅读的对象。"
+          },
+          {
+            "q": "哪一个句子表示在公园里步行？",
+            "explanation": "「を」也可以标记移动经过的地点或路线。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Partikel objek",
+        "title": "Menggunakan を untuk menandakan objek perbuatan",
+        "summary": "Kenal pasti sasaran sesuatu perbuatan dengan kata kerja seperti makan, membaca dan menonton.",
+        "explanation": "Partikel を lazimnya menandakan objek yang dikenakan sesuatu perbuatan, seperti 水を飲みます (minum air) dan 本を読みます (membaca buku). Partikel ini disebut “o” tetapi ditulis sebagai を dalam hiragana. Ia juga boleh menandakan tempat atau laluan yang dilalui seseorang, seperti 公園を歩きます (berjalan melalui taman).",
+        "points": [
+          "水を飲みます: minum air.",
+          "新聞を読みます: membaca surat khabar.",
+          "公園を散歩します: berjalan-jalan di taman."
+        ],
+        "examples": [
+          "Saya makan roti setiap pagi.",
+          "Saya membaca buku di perpustakaan.",
+          "Saya berjalan melalui taman pada hujung minggu."
+        ],
+        "mistakes": [
+          "を sering menandakan objek sesuatu perbuatan, tetapi juga boleh menandakan tempat atau laluan pergerakan.",
+          "を disebut “o”, tetapi bentuk hiragana yang ditulis ialah を."
+        ],
+        "practices": [
+          {
+            "q": "Partikel manakah menandakan objek dalam 水を飲みます?",
+            "explanation": "を diletakkan selepas 水, iaitu objek yang diminum."
+          },
+          {
+            "q": "Pilih bentuk semula jadi bagi maksud “membaca buku”.",
+            "explanation": "を menandakan objek yang dibaca."
+          },
+          {
+            "q": "Ayat manakah menerangkan perbuatan berjalan melalui taman?",
+            "explanation": "を boleh menandakan tempat atau laluan yang dilalui seseorang."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.desire": {
+      "en": {
+        "topic": "Wants and desires",
+        "title": "Express what you want to do with たいです",
+        "summary": "Politely describe an action you would like to do or prefer to do.",
+        "explanation": "To say that you want to do something, remove ます from the polite verb form and add たいです. For example, 食べます becomes 食べたいです, and 行きます becomes 行きたいです. The negative form is たくないです. Be careful when stating another person's wishes directly; context or a form such as たがっています may be more appropriate.",
+        "points": [
+          "日本へ行きたいです: I want to go to Japan.",
+          "水を飲みたいです: I want to drink water.",
+          "今日は外へ出たくないです: I do not want to go outside today."
+        ],
+        "examples": [
+          "I want to read a new book.",
+          "I want to buy a new bicycle.",
+          "I do not want to eat anything today."
+        ],
+        "mistakes": [
+          "たいです is added to the verb stem after removing ます.",
+          "The negative is たくないです, not たいません."
+        ],
+        "practices": [
+          {
+            "q": "What is the desire form of 飲みます?",
+            "explanation": "Remove ます from 飲みます and add たいです: 飲みたいです."
+          },
+          {
+            "q": "How do you politely say “I do not want to go”?",
+            "explanation": "The negative form of the desire expression is たくないです."
+          },
+          {
+            "q": "What does たいです express?",
+            "explanation": "たいです expresses an action the speaker wants to do."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "愿望与想做的事",
+        "title": "用「たいです」表达想做的事情",
+        "summary": "礼貌地表达自己想做的动作或希望采取的行动。",
+        "explanation": "表达自己想做某事时，从动词ます形中去掉「ます」，再加上「たいです」。例如，「食べます」变为「食べたいです」，「行きます」变为「行きたいです」。否定形式是「たくないです」。直接断定别人的愿望时要注意语境，也可以根据情况使用「たがっています」等表达。",
+        "points": [
+          "「日本へ行きたいです」：我想去日本。",
+          "「水を飲みたいです」：我想喝水。",
+          "「今日は外へ出たくないです」：我今天不想出门。"
+        ],
+        "examples": [
+          "我想读一本新书。",
+          "我想买一辆新自行车。",
+          "我今天什么都不想吃。"
+        ],
+        "mistakes": [
+          "「たいです」接在去掉「ます」后的动词词干后面。",
+          "否定形式是「たくないです」，不是「たいません」。"
+        ],
+        "practices": [
+          {
+            "q": "「飲みます」的愿望形是哪一个？",
+            "explanation": "从「飲みます」中去掉「ます」，再加「たいです」：「飲みたいです」。"
+          },
+          {
+            "q": "如何礼貌地表达“我不想去”？",
+            "explanation": "愿望表达的否定形式是「たくないです」。"
+          },
+          {
+            "q": "「たいです」表达什么？",
+            "explanation": "「たいです」表示说话者想做的动作。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Keinginan dan hasrat",
+        "title": "Menyatakan perkara yang ingin dilakukan dengan たいです",
+        "summary": "Terangkan secara sopan perbuatan yang ingin atau diharapkan untuk dilakukan.",
+        "explanation": "Untuk menyatakan keinginan melakukan sesuatu, buang ます daripada bentuk kata kerja sopan dan tambahkan たいです. Contohnya, 食べます menjadi 食べたいです dan 行きます menjadi 行きたいです. Bentuk negatifnya ialah たくないです. Berhati-hati apabila menyatakan keinginan orang lain secara langsung; konteks atau bentuk seperti たがっています mungkin lebih sesuai.",
+        "points": [
+          "日本へ行きたいです: Saya ingin pergi ke Jepun.",
+          "水を飲みたいです: Saya ingin minum air.",
+          "今日は外へ出たくないです: Saya tidak mahu keluar hari ini."
+        ],
+        "examples": [
+          "Saya ingin membaca buku baharu.",
+          "Saya ingin membeli basikal baharu.",
+          "Saya tidak mahu makan apa-apa hari ini."
+        ],
+        "mistakes": [
+          "たいです ditambahkan pada pangkal kata kerja selepas ます digugurkan.",
+          "Bentuk negatifnya ialah たくないです, bukannya たいません."
+        ],
+        "practices": [
+          {
+            "q": "Apakah bentuk keinginan bagi 飲みます?",
+            "explanation": "Buang ます daripada 飲みます dan tambahkan たいです: 飲みたいです."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan “Saya tidak mahu pergi” dengan sopan?",
+            "explanation": "Bentuk negatif bagi ungkapan keinginan ialah たくないです."
+          },
+          {
+            "q": "Apakah maksud たいです?",
+            "explanation": "たいです menyatakan perbuatan yang ingin dilakukan oleh penutur."
           }
         ]
       }
