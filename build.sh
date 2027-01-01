@@ -40,7 +40,7 @@ if [[ -f index.html ]]; then
     sed -i -E 's#(quiz[.]js)([?]v=[^"]*)?#\1?v=3.10.0-ja55#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p5#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p4#g' js/core/feature-loader.js
-    sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r4#g' js/core/feature-loader.js
+    sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r5#g' js/core/feature-loader.js
     sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=4.0.0-ja-preview1#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-topic-highlights[.]js)([?]v=[^"]*)?#\1?v=2.7.0-r7#g' js/core/feature-loader.js
     sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=4.0.0-ja1#g' js/core/feature-loader.js
