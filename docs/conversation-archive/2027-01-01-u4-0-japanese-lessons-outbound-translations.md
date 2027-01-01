@@ -43,3 +43,13 @@ All results below are on the final feature-branch head `8724b735979a1630a68e8db7
 - Preview remains branch/query-gated, signed-out and read-only. Practice completion is local preview state only.
 - No Supabase Production or Staging writes or migrations, Translation Bus claim/retry/publish actions, paid translation services, main merge, Production deployment or production activation occurred.
 - The Japanese Lessons outbound translation package is complete. Japanese Dictionary, Quiz and Games remain separate U4.0 work and are not claimed complete by this checkpoint.
+
+
+## Follow-up metadata and regression alignment — 2027-01-01
+
+- Added an explicit `sourceRevisions` map to both the 76-card catalogue and the detailed-translation supplement, pinning all 76 target-language packages to the exact source lesson revisions. The Japanese manifest now declares the revision field and 76 pinned lessons.
+- Corrected the detail-catalogue field descriptor to `examples.translation`, matching the runtime contract: translated example sentences are shown beneath the preserved Japanese phrase and kana reading.
+- Strengthened outbound regressions to verify source-revision parity, translated example counts, all 76 merged detail overlays per target, and source-owned practice options/answer indexes (including the three legacy detailed records).
+- Exact-head Japanese Lessons validation run `53142272576` passed on `076082ee7eb2cc88d3d65cb9c92a0ffc0940befe`: source validation 15/15 and outbound translation regression 5/5.
+- Updated stale cross-feature regression expectations for the current Japanese content/feature/Lessons cache keys, authored translation ownership, confirmation-dialog cache r5, and the signed-out Japanese preview route. The latest follow-up feature head is `121a66f414ecd81838958c9d7f14a6a2b5e1660a`; its broad affected regressions were rerun after the final route-test correction.
+- Latest Cloudflare Pages branch deployment succeeded. The preview remains read-only and non-production. The previously passing Chrome preview smoke covered the unchanged runtime code path; no Production merge, activation, deployment, database write, or Translation Bus queue action was performed.
