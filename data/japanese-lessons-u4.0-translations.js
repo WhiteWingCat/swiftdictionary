@@ -2066,6 +2066,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "It introduces a reason or basis."
         }
       ]
+    },
+    "ja.lesson.n2.unless": {
+      "topic": "Necessary conditions",
+      "title": "Use ないことには to state a necessary condition",
+      "summary": "Explain that something cannot happen unless a required condition is met.",
+      "explanation": "ないことには means that unless the preceding condition is satisfied, the following action or result cannot happen. It often appears with expressions such as 分からない, 判断できない or 受け付けられない.",
+      "points": [
+        "Unless I check the site, I cannot make a proper judgement.",
+        "Unless we meet in person, I cannot understand the person well.",
+        "Unless the required documents are ready, the application cannot be accepted."
+      ],
+      "examples": [
+        "Unless I try it, I cannot know whether it is good.",
+        "Unless I ask the person, I cannot know the reason.",
+        "Unless preparation is complete, we cannot leave."
+      ],
+      "mistakes": [
+        "ないことには expresses a necessary condition, not just a negative statement.",
+        "The following clause often describes something that is impossible until the condition is met."
+      ],
+      "practices": [
+        {
+          "q": "Which form says that you cannot judge without checking?",
+          "explanation": "ないことには expresses a necessary condition."
+        },
+        {
+          "q": "Which sentence says an application cannot be accepted without documents?",
+          "explanation": "It shows that the next action is impossible unless the condition is met."
+        },
+        {
+          "q": "What does ないことには express?",
+          "explanation": "It means “unless ...”."
+        }
+      ]
+    },
+    "ja.lesson.n2.as-expected": {
+      "topic": "Results that meet expectations",
+      "title": "Use だけあって to evaluate a fitting result",
+      "summary": "Explain that a result is appropriate given someone's experience, reputation or ability.",
+      "explanation": "だけあって evaluates a result as fitting the preceding quality, experience or reputation. It can express praise or, depending on context, a negative but unsurprising outcome.",
+      "points": [
+        "The restaurant is famous, and the food is excellent.",
+        "He has practised for years, so his performance is impressive.",
+        "With so much experience, her explanation is easy to understand."
+      ],
+      "examples": [
+        "The hotel is expensive, and the service is very attentive.",
+        "As an expert, he gives accurate explanations.",
+        "The popular restaurant has a queue at lunchtime."
+      ],
+      "mistakes": [
+        "だけあって connects a characteristic with a fitting result.",
+        "It carries an evaluative sense that is different from a simple cause marked by ので."
+      ],
+      "practices": [
+        {
+          "q": "Which expression praises an expert's accurate explanation?",
+          "explanation": "だけあって evaluates a result as appropriate for a characteristic."
+        },
+        {
+          "q": "Which sentence links popularity with a long queue?",
+          "explanation": "It links popularity with an expected busy restaurant."
+        },
+        {
+          "q": "What does だけあって express?",
+          "explanation": "It expresses a fitting result or evaluation."
+        }
+      ]
+    },
+    "ja.lesson.n2.if-possible": {
+      "topic": "Difficult hypothetical wishes",
+      "title": "Use ものなら for unlikely wishes or warnings",
+      "summary": "Express a difficult hypothetical wish or warn about the result of an action.",
+      "explanation": "ものなら can introduce a wish that is difficult to realise, as in できるものならやり直したい. With the volitional form + ものなら, it can warn that a particular action would lead to a serious result.",
+      "points": [
+        "If I could, I would travel around the world.",
+        "If I could go back, I would return to that day.",
+        "If you were to say that, everyone would be surprised."
+      ],
+      "examples": [
+        "If possible, I would like to return to my childhood.",
+        "If I could take a day off, I would sleep all day.",
+        "If I were to shout here, I would disturb everyone."
+      ],
+      "mistakes": [
+        "Distinguish できるものなら for a difficult wish from volitional + ものなら for a warning.",
+        "The pattern does not simply mean an ordinary possible condition."
+      ],
+      "practices": [
+        {
+          "q": "Which form expresses a difficult wish?",
+          "explanation": "できるものなら expresses a wish that may be difficult to realise."
+        },
+        {
+          "q": "Which form warns about the result of saying something?",
+          "explanation": "意志形 + ものなら warns about a possible consequence."
+        },
+        {
+          "q": "What are the two common uses of ものなら?",
+          "explanation": "It expresses a difficult hypothetical wish or warning."
+        }
+      ]
+    },
+    "ja.lesson.n1.to-the-point": {
+      "topic": "Reaching an outcome",
+      "title": "Use に至る to describe an eventual result",
+      "summary": "Explain reaching a stage or conclusion after a series of developments.",
+      "explanation": "に至る describes reaching a particular state, stage or conclusion after a process of time, discussion or consideration. It is common in formal reports and explanations.",
+      "points": [
+        "After repeated discussions, we reached an agreement.",
+        "The investigation led to a review of the plan.",
+        "There is a risk that the situation could lead to an accident."
+      ],
+      "examples": [
+        "After careful consideration, the plan was cancelled.",
+        "After continued discussion, both sides reached an agreement.",
+        "The debate eventually became prolonged."
+      ],
+      "mistakes": [
+        "に至る describes an outcome reached through a process, not merely a future plan.",
+        "に至って can mark a stage reached; に至るまで can indicate a range or extent."
+      ],
+      "practices": [
+        {
+          "q": "Which expression formally states that an agreement was reached?",
+          "explanation": "合意に至る describes reaching an agreement after a process."
+        },
+        {
+          "q": "What is the closest meaning of に至る?",
+          "explanation": "に至る means reaching a state or conclusion."
+        },
+        {
+          "q": "Which form describes a possible outcome of an accident?",
+          "explanation": "事故に至る可能性 describes the possibility of leading to an accident."
+        }
+      ]
+    },
+    "ja.lesson.n1.forced-to": {
+      "topic": "Unavoidable changes",
+      "title": "Use を余儀なくされる for forced changes",
+      "summary": "Describe an unwanted action or change forced by external circumstances.",
+      "explanation": "を余儀なくされる is a formal expression for being forced to take an action or make a change because of external circumstances. It commonly connects to nouns and appears in reports and news.",
+      "points": [
+        "Bad weather forced the cancellation of the match.",
+        "A shortage of materials forced us to change the plan.",
+        "The company was forced to review its policy."
+      ],
+      "examples": [
+        "Heavy rain forced the event to be postponed.",
+        "A parts shortage forced production to stop.",
+        "Falling customer numbers forced the shop to shorten its opening hours."
+      ],
+      "mistakes": [
+        "を余儀なくされる expresses external pressure, not a voluntary decision.",
+        "For a decision made willingly, use ことにする instead."
+      ],
+      "practices": [
+        {
+          "q": "Which expression describes a match being cancelled because of bad weather?",
+          "explanation": "を余儀なくされる describes an unavoidable change due to external circumstances."
+        },
+        {
+          "q": "What is the closest meaning of を余儀なくされる?",
+          "explanation": "It means being forced to do something against one's preference."
+        },
+        {
+          "q": "Which form suits a change made voluntarily?",
+          "explanation": "A voluntary decision is better expressed with ことにした."
+        }
+      ]
     }
   },
   "zh": {
@@ -4134,6 +4304,176 @@ const japaneseLessonOutboundBatch = {
           "explanation": "它用于引出理由或依据。"
         }
       ]
+    },
+    "ja.lesson.n2.unless": {
+      "topic": "必要条件",
+      "title": "用「ないことには」说明必要条件",
+      "summary": "说明如果前面的条件没有满足，后面的事情就无法成立。",
+      "explanation": "「ないことには」表示如果前面的条件不满足，后面的行动或结果就无法实现。后句常搭配「分からない」「判断できない」「受け付けられない」等表达。",
+      "points": [
+        "不确认现场，就无法作出正确判断。",
+        "不实际见面，就无法了解那个人。",
+        "必要文件不齐全，就无法受理申请。"
+      ],
+      "examples": [
+        "不实际试用，就不知道好不好。",
+        "不询问本人，就无法知道理由。",
+        "没有做好准备，就不能出发。"
+      ],
+      "mistakes": [
+        "「ないことには」表示必要条件，不只是普通否定。",
+        "后句常说明条件未满足时无法完成的事情。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个形式表示不检查就无法判断？",
+          "explanation": "「ないことには」表示必要条件。"
+        },
+        {
+          "q": "哪一个句子表示没有文件就不能受理申请？",
+          "explanation": "它说明如果条件不满足，后面的行动就无法实现。"
+        },
+        {
+          "q": "「ないことには」表达什么？",
+          "explanation": "它表示“如果不……就无法……”。"
+        }
+      ]
+    },
+    "ja.lesson.n2.as-expected": {
+      "topic": "符合预期的结果",
+      "title": "用「だけあって」评价与特征相称的结果",
+      "summary": "说明某个结果符合一个人的经验、名声或能力。",
+      "explanation": "「だけあって」用于评价后面的结果与前面的特征、经验或名声相称。它可以表达赞赏，也可以根据语境说明某种不理想但意料之中的结果。",
+      "points": [
+        "这家店很有名，料理果然很好吃。",
+        "他练习多年，演奏确实很出色。",
+        "她经验丰富，说明也很容易理解。"
+      ],
+      "examples": [
+        "这家酒店价格高，服务果然很周到。",
+        "不愧是专家，他的说明很准确。",
+        "这家店很受欢迎，中午总是排队。"
+      ],
+      "mistakes": [
+        "「だけあって」连接某种特征与相称的结果。",
+        "它带有评价意味，与单纯表示原因的「ので」不同。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达赞赏专家说明准确？",
+          "explanation": "「だけあって」评价结果与某个特征相称。"
+        },
+        {
+          "q": "哪一个句子把人气与排队联系起来？",
+          "explanation": "它把店铺的人气与预期的繁忙联系起来。"
+        },
+        {
+          "q": "「だけあって」表达什么？",
+          "explanation": "它表达相称的结果或评价。"
+        }
+      ]
+    },
+    "ja.lesson.n2.if-possible": {
+      "topic": "难以实现的假设与愿望",
+      "title": "用「ものなら」表达难以实现的愿望或警告",
+      "summary": "表达难以实现的假设愿望，或警告某个行动可能带来的后果。",
+      "explanation": "「ものなら」可以引出难以实现的愿望，例如「できるものならやり直したい」。意志形＋「ものなら」则可以警告如果采取某个行动，可能会带来严重后果。",
+      "points": [
+        "如果可以，我想环游世界。",
+        "如果能回去，我想回到那一天。",
+        "如果你真的那样说，大家都会很惊讶。"
+      ],
+      "examples": [
+        "如果可以，我想回到童年。",
+        "如果能休假，我想睡上一整天。",
+        "如果在这里大声喊叫，会打扰到周围的人。"
+      ],
+      "mistakes": [
+        "要区分表示难以实现愿望的「できるものなら」和表示警告的意志形＋「ものなら」。",
+        "这个句型不只是普通的可能条件。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个形式表达难以实现的愿望？",
+          "explanation": "「できるものなら」表达难以实现的愿望。"
+        },
+        {
+          "q": "哪一个形式警告说出某句话的后果？",
+          "explanation": "意志形＋「ものなら」用于警告可能出现的后果。"
+        },
+        {
+          "q": "「ものなら」有哪些常见用法？",
+          "explanation": "它表达难以实现的假设愿望或警告。"
+        }
+      ]
+    },
+    "ja.lesson.n1.to-the-point": {
+      "topic": "达到某个结果",
+      "title": "用「に至る」说明经过过程后达到的结果",
+      "summary": "说明经过一系列发展、讨论或考虑后，最终达到某个阶段或结论。",
+      "explanation": "「に至る」表示经过时间、讨论或考虑等过程，最终达到某个状态、阶段或结论。它常用于正式报告和说明。",
+      "points": [
+        "经过多次讨论，最终达成了协议。",
+        "调查结果使我们决定重新审视计划。",
+        "存在可能导致事故的风险。"
+      ],
+      "examples": [
+        "经过慎重考虑，最终取消了计划。",
+        "经过持续协商，双方达成了协议。",
+        "讨论最终变得越来越漫长。"
+      ],
+      "mistakes": [
+        "「に至る」表示经过过程后达到的结果，不只是未来计划。",
+        "「に至って」可以表示达到的阶段；「に至るまで」可以表示范围或程度。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达正式说明双方达成了协议？",
+          "explanation": "「合意に至る」表示经过过程后达成协议。"
+        },
+        {
+          "q": "「に至る」最接近什么含义？",
+          "explanation": "「に至る」表示达到某个状态或结论。"
+        },
+        {
+          "q": "哪一个形式表示可能导致事故的结果？",
+          "explanation": "「事故に至る可能性」表示可能导致事故。"
+        }
+      ]
+    },
+    "ja.lesson.n1.forced-to": {
+      "topic": "被迫改变与不可避免",
+      "title": "用「を余儀なくされる」表达被迫改变",
+      "summary": "说明由于外部情况，被迫采取不情愿的行动或作出改变。",
+      "explanation": "「を余儀なくされる」是较正式的表达，表示受到外部情况影响，不得不采取某个行动或改变。它通常接名词，常见于报告和新闻。",
+      "points": [
+        "由于天气恶劣，比赛被迫取消。",
+        "由于材料不足，我们不得不更改计划。",
+        "公司被迫重新审视方针。"
+      ],
+      "examples": [
+        "因为大雨，活动被迫延期。",
+        "由于零件短缺，生产被迫停止。",
+        "因为顾客减少，店铺不得不缩短营业时间。"
+      ],
+      "mistakes": [
+        "「を余儀なくされる」表示外部压力，不是自愿决定。",
+        "如果是自愿作出的决定，应使用「ことにする」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示比赛因天气恶劣而被迫取消？",
+          "explanation": "「を余儀なくされる」表示由于外部情况而被迫改变。"
+        },
+        {
+          "q": "「を余儀なくされる」最接近什么含义？",
+          "explanation": "它表示违背意愿也不得不采取行动。"
+        },
+        {
+          "q": "自愿作出的改变应该使用哪一个形式？",
+          "explanation": "自愿决定可以使用「ことにした」。"
+        }
+      ]
     }
   },
   "ms": {
@@ -6200,6 +6540,176 @@ const japaneseLessonOutboundBatch = {
         {
           "q": "Apakah fungsi utama ことから?",
           "explanation": "Ia memperkenalkan sebab atau asas."
+        }
+      ]
+    },
+    "ja.lesson.n2.unless": {
+      "topic": "Syarat yang diperlukan",
+      "title": "Menggunakan ないことには untuk menyatakan syarat perlu",
+      "summary": "Terangkan bahawa sesuatu tidak dapat berlaku melainkan syarat yang diperlukan dipenuhi.",
+      "explanation": "ないことには bermaksud tindakan atau hasil seterusnya tidak dapat berlaku melainkan syarat sebelumnya dipenuhi. Ia sering digunakan bersama ungkapan seperti 分からない, 判断できない atau 受け付けられない.",
+      "points": [
+        "Tanpa memeriksa lokasi, saya tidak dapat membuat penilaian yang betul.",
+        "Tanpa berjumpa sendiri, saya tidak dapat memahami orang itu.",
+        "Tanpa dokumen yang diperlukan, permohonan tidak dapat diterima."
+      ],
+      "examples": [
+        "Tanpa mencubanya, saya tidak dapat tahu sama ada ia baik.",
+        "Tanpa bertanya kepada orang itu, saya tidak dapat tahu sebabnya.",
+        "Tanpa persediaan yang lengkap, kami tidak boleh bertolak."
+      ],
+      "mistakes": [
+        "ないことには menyatakan syarat yang diperlukan, bukan sekadar penafian.",
+        "Ayat selepasnya sering menerangkan perkara yang mustahil dilakukan sebelum syarat dipenuhi."
+      ],
+      "practices": [
+        {
+          "q": "Bentuk manakah menyatakan bahawa penilaian tidak dapat dibuat tanpa pemeriksaan?",
+          "explanation": "ないことには menyatakan syarat yang diperlukan."
+        },
+        {
+          "q": "Ayat manakah menyatakan permohonan tidak boleh diterima tanpa dokumen?",
+          "explanation": "Ia menunjukkan tindakan seterusnya mustahil dilakukan jika syarat tidak dipenuhi."
+        },
+        {
+          "q": "Apakah maksud ないことには?",
+          "explanation": "Maksudnya “melainkan ...”."
+        }
+      ]
+    },
+    "ja.lesson.n2.as-expected": {
+      "topic": "Hasil yang menepati jangkaan",
+      "title": "Menggunakan だけあって untuk menilai hasil yang sepadan",
+      "summary": "Terangkan bahawa sesuatu hasil sesuai dengan pengalaman, reputasi atau keupayaan seseorang.",
+      "explanation": "だけあって menilai sesuatu hasil sebagai sesuai dengan ciri, pengalaman atau reputasi yang disebut sebelumnya. Ia boleh menyatakan pujian atau, mengikut konteks, hasil negatif yang tidak menghairankan.",
+      "points": [
+        "Restoran itu terkenal dan makanannya memang sedap.",
+        "Dia berlatih selama bertahun-tahun, jadi persembahannya mengagumkan.",
+        "Dengan pengalamannya, penerangannya mudah difahami."
+      ],
+      "examples": [
+        "Hotel itu mahal dan perkhidmatannya sangat teliti.",
+        "Sebagai pakar, dia memberikan penerangan yang tepat.",
+        "Restoran popular itu mempunyai barisan pelanggan pada waktu tengah hari."
+      ],
+      "mistakes": [
+        "だけあって menghubungkan sesuatu ciri dengan hasil yang sepadan.",
+        "Ia membawa maksud penilaian yang berbeza daripada sebab biasa dengan ので."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah memuji penerangan tepat seorang pakar?",
+          "explanation": "だけあって menilai hasil sebagai sepadan dengan sesuatu ciri."
+        },
+        {
+          "q": "Ayat manakah menghubungkan populariti dengan barisan panjang?",
+          "explanation": "Ia menghubungkan populariti dengan restoran yang dijangka sibuk."
+        },
+        {
+          "q": "Apakah maksud だけあって?",
+          "explanation": "Ia menyatakan hasil atau penilaian yang sepadan."
+        }
+      ]
+    },
+    "ja.lesson.n2.if-possible": {
+      "topic": "Harapan andaian yang sukar dicapai",
+      "title": "Menggunakan ものなら bagi harapan atau amaran yang sukar",
+      "summary": "Nyatakan harapan andaian yang sukar dicapai atau beri amaran tentang akibat sesuatu tindakan.",
+      "explanation": "ものなら boleh memperkenalkan harapan yang sukar direalisasikan, seperti できるものならやり直したい. Dengan bentuk kehendak + ものなら, ia boleh memberi amaran bahawa sesuatu tindakan akan membawa akibat yang serius.",
+      "points": [
+        "Jika boleh, saya ingin mengembara ke seluruh dunia.",
+        "Jika boleh kembali, saya ingin kembali ke hari itu.",
+        "Jika anda berkata begitu, semua orang tentu terkejut."
+      ],
+      "examples": [
+        "Jika boleh, saya ingin kembali ke zaman kanak-kanak.",
+        "Jika boleh bercuti, saya mahu tidur sepanjang hari.",
+        "Jika saya menjerit di sini, saya akan mengganggu orang sekeliling."
+      ],
+      "mistakes": [
+        "Bezakan できるものなら bagi harapan yang sukar daripada bentuk kehendak + ものなら bagi amaran.",
+        "Pola ini bukan sekadar syarat biasa yang mungkin berlaku."
+      ],
+      "practices": [
+        {
+          "q": "Bentuk manakah menyatakan harapan yang sukar dicapai?",
+          "explanation": "できるものなら menyatakan harapan yang sukar direalisasikan."
+        },
+        {
+          "q": "Bentuk manakah memberi amaran tentang akibat sesuatu kata-kata?",
+          "explanation": "Bentuk kehendak + ものなら memberi amaran tentang akibat yang mungkin berlaku."
+        },
+        {
+          "q": "Apakah dua penggunaan lazim ものなら?",
+          "explanation": "Ia menyatakan harapan andaian yang sukar atau amaran."
+        }
+      ]
+    },
+    "ja.lesson.n1.to-the-point": {
+      "topic": "Mencapai sesuatu hasil",
+      "title": "Menggunakan に至る untuk menerangkan hasil akhir",
+      "summary": "Terangkan pencapaian sesuatu tahap atau kesimpulan selepas beberapa perkembangan.",
+      "explanation": "に至る menerangkan keadaan, tahap atau kesimpulan yang dicapai selepas proses masa, perbincangan atau pertimbangan. Bentuk ini lazim dalam laporan dan penerangan formal.",
+      "points": [
+        "Selepas perbincangan berulang kali, kami mencapai persetujuan.",
+        "Hasil siasatan membawa kepada semakan rancangan.",
+        "Terdapat risiko keadaan itu boleh membawa kepada kemalangan."
+      ],
+      "examples": [
+        "Selepas pertimbangan teliti, rancangan itu dibatalkan.",
+        "Selepas perbincangan berterusan, kedua-dua pihak mencapai persetujuan.",
+        "Perbahasan akhirnya berlarutan."
+      ],
+      "mistakes": [
+        "に至る menerangkan hasil yang dicapai melalui sesuatu proses, bukan sekadar rancangan masa hadapan.",
+        "に至って boleh menandakan tahap yang dicapai; に至るまで boleh menunjukkan julat atau tahap."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menyatakan secara formal bahawa persetujuan telah dicapai?",
+          "explanation": "合意に至る menerangkan persetujuan yang dicapai selepas proses."
+        },
+        {
+          "q": "Apakah maksud paling hampir bagi に至る?",
+          "explanation": "に至る bermaksud mencapai sesuatu keadaan atau kesimpulan."
+        },
+        {
+          "q": "Bentuk manakah menerangkan kemungkinan berlakunya kemalangan?",
+          "explanation": "事故に至る可能性 menerangkan kemungkinan membawa kepada kemalangan."
+        }
+      ]
+    },
+    "ja.lesson.n1.forced-to": {
+      "topic": "Perubahan yang terpaksa",
+      "title": "Menggunakan を余儀なくされる bagi perubahan terpaksa",
+      "summary": "Terangkan tindakan atau perubahan yang tidak diingini akibat keadaan luaran.",
+      "explanation": "を余儀なくされる ialah ungkapan formal bagi keadaan terpaksa mengambil tindakan atau membuat perubahan akibat keadaan luaran. Bentuk ini lazimnya disambungkan kepada kata nama dan digunakan dalam laporan serta berita.",
+      "points": [
+        "Cuaca buruk memaksa perlawanan dibatalkan.",
+        "Kekurangan bahan memaksa kami mengubah rancangan.",
+        "Syarikat terpaksa menyemak semula dasarnya."
+      ],
+      "examples": [
+        "Hujan lebat memaksa acara ditangguhkan.",
+        "Kekurangan alat ganti memaksa pengeluaran dihentikan.",
+        "Pengurangan pelanggan memaksa kedai memendekkan waktu operasi."
+      ],
+      "mistakes": [
+        "を余儀なくされる menyatakan tekanan luaran, bukan keputusan sukarela.",
+        "Bagi keputusan yang dibuat secara sukarela, gunakan ことにする."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menerangkan perlawanan dibatalkan kerana cuaca buruk?",
+          "explanation": "を余儀なくされる menerangkan perubahan yang tidak dapat dielakkan akibat keadaan luaran."
+        },
+        {
+          "q": "Apakah maksud paling hampir bagi を余儀なくされる?",
+          "explanation": "Maksudnya terpaksa melakukan sesuatu walaupun tidak mahu."
+        },
+        {
+          "q": "Bentuk manakah sesuai bagi perubahan yang dibuat secara sukarela?",
+          "explanation": "Keputusan sukarela lebih sesuai dinyatakan dengan ことにした."
         }
       ]
     }
