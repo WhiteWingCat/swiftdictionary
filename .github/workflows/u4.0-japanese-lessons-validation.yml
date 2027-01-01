@@ -23,6 +23,8 @@ on:
       - "js/core/language-registry.js"
       - "tests/japanese-lessons-source.test.mjs"
       - "tests/japanese-lessons-outbound-translations.test.mjs"
+      - "tests/browser/u4-0-japanese-lessons-preview.mjs"
+      - ".github/workflows/u4.0-japanese-lessons-preview-browser.yml"
       - ".github/workflows/u4.0-japanese-lessons-validation.yml"
   pull_request:
     branches:
