@@ -351,7 +351,9 @@
         translations: lessonTranslations(code, translationCode)
       };
     } else if (feature === "dailyLearning" && code !== "en") {
-      const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING : window.SWIFT_MALAY_DAILY_LEARNING;
+      const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING
+        : code === "ja" ? window.SWIFT_JAPANESE_DAILY_LEARNING
+        : window.SWIFT_MALAY_DAILY_LEARNING;
       content.dailyLearning = {
         topics: source?.topics || [],
         applications: source?.applications || [],
