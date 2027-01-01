@@ -41,6 +41,11 @@ test("Japanese lesson manifest accurately records card and detail translation st
   const packageInfo=manifest.packages.lessons;
   assert.equal(packageInfo.translationCatalogue.translatedLessonCards,228);
   assert.deepEqual(packageInfo.translationCatalogue.targets,targets);
+  for(const target of targets){
+    const pair=manifest.translationPairs.find(item=>item.sourceLanguageCode==="ja"&&item.targetLanguageCode===target);
+    assert.equal(pair.status,"in-progress-card-catalogue");
+  }
+  assert.match(packageInfo.translationOwnership,/authored separately in revision-aware repository content/);
   assert.equal(packageInfo.stagingPreview.translationsIncluded,false);
   assert.deepEqual(packageInfo.stagingPreview.translationTargetsPending,targets);
 });
