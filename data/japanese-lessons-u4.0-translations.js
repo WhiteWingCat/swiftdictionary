@@ -13,9 +13,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Use この・その・あの directly before a noun."
       ],
       "examples": [
-        "Ask what a nearby object is.",
-        "Point to a bag near the listener.",
-        "Identify a building at a distance from both people."
+        "What is this?",
+        "Is that bag yours?",
+        "That building over there is a library."
       ],
       "mistakes": [
         "Say この本, not これ本; use この・その・あの before nouns.",
@@ -48,9 +48,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Place the particle after the location noun."
       ],
       "examples": [
-        "Use に to show where a person is.",
-        "Use で to show where studying takes place.",
-        "Use に to show where an object exists."
+        "My friend is at school.",
+        "I study Japanese at the library.",
+        "There is a book on the desk."
       ],
       "mistakes": [
         "Do not automatically use に for every location; use で for the place where an action is performed.",
@@ -83,9 +83,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Describe routines with polite verbs such as 起きます, 食べます and 行きます."
       ],
       "examples": [
-        "Describe a daily habit and its specific time.",
-        "七時半 means half past seven, or 7:30.",
-        "Use に after the clock time, not after 明日."
+        "I get up at six every morning.",
+        "I eat breakfast at 7:30.",
+        "I will go to school at eight tomorrow."
       ],
       "mistakes": [
         "毎日 is a time expression, but it is not normally followed by に.",
@@ -119,9 +119,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Japanese verbs do not change for the person performing the action."
       ],
       "examples": [
-        "Use the ます form to describe a regular habit.",
-        "Use ました for a completed past action.",
-        "Use ません for a non-past negative action."
+        "I read a book every evening.",
+        "I watched a film yesterday.",
+        "I will not drink coffee today."
       ],
       "mistakes": [
         "ませんでした is the past negative; do not confuse it with the non-past ません.",
@@ -154,9 +154,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "A な-adjective can use ～ではありません for the negative."
       ],
       "examples": [
-        "Use an い-adjective to describe the taste of food.",
-        "Use な between a な-adjective and the noun it describes.",
-        "Use ～くないです to make an い-adjective negative."
+        "The food at this restaurant is delicious.",
+        "There is a quiet park near the station.",
+        "This bag is not very big."
       ],
       "mistakes": [
         "Say 静かな公園, not 静か公園; a な-adjective needs な before a noun.",
@@ -191,9 +191,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "名词前使用「この・その・あの」。"
       ],
       "examples": [
-        "询问身边物品的名称。",
-        "指向听话者身边的包。",
-        "说明一栋离双方都较远的建筑。"
+        "这是什么？",
+        "那个包是你的吗？",
+        "那栋建筑是图书馆。"
       ],
       "mistakes": [
         "应说「この本」，不能说「これ本」；名词前要用「この・その・あの」。",
@@ -226,9 +226,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "助词放在地点名词之后。"
       ],
       "examples": [
-        "用「に」说明某人所在的位置。",
-        "用「で」说明学习动作发生的地点。",
-        "用「に」说明物品所在的位置。"
+        "朋友在学校。",
+        "我在图书馆学习日语。",
+        "桌子上有一本书。"
       ],
       "mistakes": [
         "不要在所有地点句中都使用「に」；动作发生的地点要用「で」。",
@@ -261,9 +261,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "可以用「起きます」「食べます」「行きます」等礼貌形动词描述日常安排。"
       ],
       "examples": [
-        "描述每天的习惯及其具体时间。",
-        "「七時半」表示七点三十分。",
-        "「に」放在具体钟点之后，而不是放在「明日」之后。"
+        "我每天早上六点起床。",
+        "我七点半吃早餐。",
+        "我明天八点去学校。"
       ],
       "mistakes": [
         "「毎日」虽然表示时间，但通常不说「毎日に」。",
@@ -297,9 +297,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "日语动词不会因动作执行者的人称而改变。"
       ],
       "examples": [
-        "用「ます形」描述日常习惯。",
-        "用「ました」表示已经完成的过去动作。",
-        "用「ません」表示非过去的否定动作。"
+        "我每天晚上读书。",
+        "我昨天看了电影。",
+        "我今天不喝咖啡。"
       ],
       "mistakes": [
         "「ませんでした」是过去否定形，不要与非过去否定形「ません」混淆。",
@@ -332,9 +332,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "な形容词可以用「～ではありません」表示否定。"
       ],
       "examples": [
-        "用い形容词描述食物的味道。",
-        "在な形容词与其修饰的名词之间加「な」。",
-        "用「～くないです」构成い形容词的否定形式。"
+        "这家店的菜很好吃。",
+        "车站附近有一个安静的公园。",
+        "这个包不太大。"
       ],
       "mistakes": [
         "应说「静かな公園」，不能说「静か公園」；な形容词修饰名词时需要「な」。",
@@ -369,9 +369,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Gunakan この・その・あの terus sebelum kata nama."
       ],
       "examples": [
-        "Bertanya nama benda yang berada berdekatan.",
-        "Menunjukkan beg yang berada dekat dengan pendengar.",
-        "Mengenal pasti bangunan yang jauh daripada kedua-dua orang."
+        "Apakah benda ini?",
+        "Adakah beg itu milik anda?",
+        "Bangunan di sana ialah perpustakaan."
       ],
       "mistakes": [
         "Gunakan この本, bukannya これ本; この・その・あの digunakan sebelum kata nama.",
@@ -404,9 +404,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Letakkan partikel selepas kata nama tempat."
       ],
       "examples": [
-        "Gunakan に untuk menunjukkan tempat seseorang berada.",
-        "Gunakan で untuk menunjukkan tempat aktiviti belajar dilakukan.",
-        "Gunakan に untuk menunjukkan lokasi sesuatu benda."
+        "Rakan saya berada di sekolah.",
+        "Saya belajar bahasa Jepun di perpustakaan.",
+        "Ada sebuah buku di atas meja."
       ],
       "mistakes": [
         "Jangan gunakan に secara automatik bagi semua ayat tempat; gunakan で untuk lokasi sesuatu perbuatan.",
@@ -439,9 +439,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Terangkan rutin dengan kata kerja sopan seperti 起きます, 食べます dan 行きます."
       ],
       "examples": [
-        "Menerangkan tabiat harian dan waktu khususnya.",
-        "七時半 bermaksud pukul tujuh setengah, iaitu 7.30.",
-        "Gunakan に selepas waktu pada jam, bukan selepas 明日."
+        "Saya bangun pada pukul enam setiap pagi.",
+        "Saya bersarapan pada pukul 7.30.",
+        "Esok saya akan pergi ke sekolah pada pukul lapan."
       ],
       "mistakes": [
         "毎日 ialah ungkapan masa tetapi biasanya tidak diikuti に.",
@@ -475,9 +475,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Kata kerja bahasa Jepun tidak berubah mengikut orang yang melakukan perbuatan."
       ],
       "examples": [
-        "Gunakan bentuk ます untuk menerangkan tabiat biasa.",
-        "Gunakan ました untuk perbuatan lampau yang telah selesai.",
-        "Gunakan ません untuk perbuatan negatif bukan lampau."
+        "Saya membaca buku setiap malam.",
+        "Saya menonton filem semalam.",
+        "Saya tidak akan minum kopi hari ini."
       ],
       "mistakes": [
         "ませんでした ialah bentuk negatif lampau; jangan kelirukannya dengan ません yang bukan lampau.",
@@ -510,9 +510,9 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
         "Kata adjektif な boleh menggunakan ～ではありません untuk bentuk negatif."
       ],
       "examples": [
-        "Gunakan kata adjektif い untuk menerangkan rasa makanan.",
-        "Gunakan な di antara kata adjektif な dengan kata nama yang diterangkannya.",
-        "Gunakan ～くないです untuk menafikan kata adjektif い."
+        "Makanan di kedai ini sedap.",
+        "Terdapat sebuah taman yang tenang berhampiran stesen.",
+        "Beg ini tidak begitu besar."
       ],
       "mistakes": [
         "Katakan 静かな公園, bukannya 静か公園; kata adjektif な memerlukan な sebelum kata nama.",
