@@ -12,7 +12,7 @@ const DEFAULT_OUTPUT=path.resolve(here,"../../data/japanese-daily-learning.js");
 export function buildJapaneseDailyLearning(pkg){
  const result=validateJapaneseDailyLearning(pkg);
  if(!result.valid)throw new Error("Japanese Daily Learning source package is invalid: "+result.errors.join(" | "));
- return {contentVersion:pkg.contentVersion,topics:pkg.topics.map(x=>({...x})),
+ return {contentVersion:pkg.contentVersion,revision:{...pkg.revision},topics:pkg.topics.map(x=>({...x})),
   applications:pkg.applications.map(x=>({...x,questions:x.questions.map(q=>({...q,options:q.options.slice()}))})),
   discovery:pkg.discovery.map(x=>({...x,examples:x.examples.slice()}))};
 }
