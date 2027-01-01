@@ -180,7 +180,9 @@
           "practices.options",
           "practices.answerIndex"
         ],
-        "note": "All 76 Japanese Lessons now have complete English, Simplified Chinese and Malaysian Standard Malay card and detailed translations. The original three detail records remain in the legacy outbound catalogue; the remaining 73 are stored in the revision-pinned detail package. The runtime merges both catalogues and retains the full card catalogue as fallback."
+        "note": "All 76 Japanese Lessons now have complete English, Simplified Chinese and Malaysian Standard Malay card and detailed translations. The original three detail records remain in the legacy outbound catalogue; the remaining 73 are stored in the revision-pinned detail package. The runtime merges both catalogues and retains the full card catalogue as fallback.",
+        "sourceRevisionField": "sourceRevisions",
+        "revisionPinnedLessons": 76
       }
     },
     "dailyLearning": {
