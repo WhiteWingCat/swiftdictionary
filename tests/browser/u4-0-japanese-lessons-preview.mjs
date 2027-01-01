@@ -97,7 +97,7 @@ try {
 
   await dismissReleaseNotes();
   await dismissLearningIntro();
-  const firstCard=page.locator("#lessonCards .lesson-card").first();
+  const firstCard=page.locator('#lessonCards .lesson-card[data-lesson-id="ja.lesson.n4.ability"]');
   assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
   await firstCard.scrollIntoViewIfNeeded();
   await firstCard.click();
