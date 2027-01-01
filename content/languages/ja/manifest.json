@@ -140,6 +140,31 @@
           "zh",
           "ms"
         ]
+      },
+      "translationCatalogue": {
+        "status": "card-translations-complete-detail-translations-pending",
+        "file": "content/languages/ja/lessons/card-translations.json",
+        "sourceContentVersion": "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12",
+        "targets": [
+          "en",
+          "zh",
+          "ms"
+        ],
+        "translatedLessonCards": 228,
+        "translatedFields": [
+          "title",
+          "summary"
+        ],
+        "detailFieldsPending": [
+          "topic",
+          "explanation",
+          "points",
+          "examples.usageNote",
+          "mistakes",
+          "practices.question",
+          "practices.explanation"
+        ],
+        "note": "Card translations are authored separately from immutable Japanese source lessons. Japanese examples and answer options remain study material."
       }
     },
     "dailyLearning": {
