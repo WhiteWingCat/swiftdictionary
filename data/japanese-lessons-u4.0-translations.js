@@ -2406,6 +2406,108 @@ const japaneseLessonOutboundBatch = {
         "Although he is an expert, he does not know everything.",
         "Although you can choose freely, you still need to consider the budget."
       ]
+    },
+    "ja.lesson.n1.alongside": {
+      "topic": "Parallel activities",
+      "title": "Use かたわら for ongoing parallel activities",
+      "summary": "Describe another activity maintained alongside a main role.",
+      "explanation": "かたわら describes continuing a second activity while carrying out a main job or role. Use dictionary form + かたわら for verbs and のかたわら after nouns. It is formal and describes ongoing activities.",
+      "points": [
+        "She studies at graduate school while working at a company.",
+        "He takes part in community activities alongside housework.",
+        "She works as a teacher while also writing."
+      ],
+      "examples": [
+        "She works as a doctor while continuing research.",
+        "My father runs a small shop alongside farming.",
+        "She studies for a qualification while raising children."
+      ],
+      "mistakes": [
+        "かたわら describes ongoing parallel activities, not a one-time action.",
+        "Use dictionary form + かたわら for verbs and noun + のかたわら for nouns."
+      ],
+      "practices": [
+        {
+          "q": "Which expression describes working while studying over a long period?",
+          "explanation": "Use かたわら for continuing parallel activities."
+        },
+        {
+          "q": "How does 農業 connect?",
+          "explanation": "A noun connects as 農業のかたわら."
+        },
+        {
+          "q": "What does かたわら mean?",
+          "explanation": "It means doing another activity alongside a main role."
+        }
+      ]
+    },
+    "ja.lesson.n1.cannot-help": {
+      "topic": "Uncontrollable feelings",
+      "title": "Use ずにはいられない for an irresistible action",
+      "summary": "Explain that feelings or circumstances make it impossible to hold back an action.",
+      "explanation": "ずにはいられない describes being unable to resist doing something because of an emotion or urge. Remove ない from the verb's negative form and add ずにはいられない. する becomes せずにはいられない.",
+      "points": [
+        "I could not help laughing after hearing the story.",
+        "I cannot help wanting to help someone in trouble.",
+        "I cannot help checking the result because I am curious."
+      ],
+      "examples": [
+        "I could not help crying after hearing the film's ending.",
+        "I cannot help cheering him on when I see his effort.",
+        "I cannot help checking new results immediately."
+      ],
+      "mistakes": [
+        "ずにはいられない expresses an uncontrollable feeling or impulse.",
+        "する becomes せずにはいられない, not しずにはいられない."
+      ],
+      "practices": [
+        {
+          "q": "What feeling is expressed by cheering someone on without holding back?",
+          "explanation": "It means a feeling or situation makes the speaker unable to resist an action."
+        },
+        {
+          "q": "Which form expresses being unable to stop crying?",
+          "explanation": "Use it for an emotion or impulse that cannot be held back."
+        },
+        {
+          "q": "What does ずにはいられない mean?",
+          "explanation": "する changes to せずにはいられない."
+        }
+      ]
+    },
+    "ja.lesson.n1.inevitable-reaction": {
+      "topic": "Powerful reactions",
+      "title": "Use ずにはおかない to predict a strong reaction",
+      "summary": "Describe an action or event certain to cause a strong reaction or result.",
+      "explanation": "ずにはおかない expresses a strong expectation that an action or event will inevitably cause a reaction or result. Unlike ずにはいられない, which describes the speaker's own impulse, it focuses on the effect caused in others or in the situation. する becomes せずにはおかない.",
+      "points": [
+        "This work is sure to move its audience.",
+        "That statement is certain to spark discussion.",
+        "His actions are bound to influence those around him."
+      ],
+      "examples": [
+        "This film is sure to move many people.",
+        "The proposal is certain to trigger major discussion.",
+        "This decision is bound to bring major changes to the community."
+      ],
+      "mistakes": [
+        "ずにはおかない describes an effect caused by something, while ずにはいられない describes the subject's own uncontrollable impulse.",
+        "する becomes せずにはおかない."
+      ],
+      "practices": [
+        {
+          "q": "Which expression says that a work will certainly move its audience?",
+          "explanation": "Use ずにはおかない when something causes a strong reaction in others."
+        },
+        {
+          "q": "Which form describes being unable to stop yourself from laughing?",
+          "explanation": "Use ずにはいられない for the speaker's own irresistible impulse."
+        },
+        {
+          "q": "What does ずにはおかない mean?",
+          "explanation": "It means that something is certain to cause a reaction or result."
+        }
+      ]
     }
   },
   "zh": {
@@ -4814,6 +4916,108 @@ const japaneseLessonOutboundBatch = {
         "虽然是专家，也不代表什么都知道。",
         "虽然可以自由选择，但仍需要考虑预算。"
       ]
+    },
+    "ja.lesson.n1.alongside": {
+      "topic": "并行活动",
+      "title": "用「かたわら」说明持续进行的两项活动",
+      "summary": "说明在维持主要工作或角色的同时，也持续进行另一项活动。",
+      "explanation": "「かたわら」表示以某项工作或活动为主，同时持续进行另一项活动。动词使用辞书形＋「かたわら」，名词后使用「のかたわら」。它描述长期并行活动，不用于单次动作。",
+      "points": [
+        "她在公司工作之余，还在研究生院学习。",
+        "他在做家务的同时，也参加社区活动。",
+        "她担任教师的同时，也从事写作。"
+      ],
+      "examples": [
+        "她一边当医生，一边继续研究工作。",
+        "父亲在务农之余，也经营一家小店。",
+        "她在照顾孩子的同时，也学习考取资格。"
+      ],
+      "mistakes": [
+        "「かたわら」表示持续并行的活动，不只是偶然同时发生的动作。",
+        "动词使用辞书形＋「かたわら」，名词使用「のかたわら」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示长期一边工作一边学习？",
+          "explanation": "「かたわら」用于持续进行的两项活动。"
+        },
+        {
+          "q": "名词「農業」如何连接？",
+          "explanation": "名词连接形式是「農業のかたわら」。"
+        },
+        {
+          "q": "「かたわら」是什么意思？",
+          "explanation": "它表示在主要工作之外同时进行另一项活动。"
+        }
+      ]
+    },
+    "ja.lesson.n1.cannot-help": {
+      "topic": "无法抑制的情感",
+      "title": "用「ずにはいられない」表达忍不住做某事",
+      "summary": "说明由于情绪或情况影响，自己无法抑制某个动作。",
+      "explanation": "「ずにはいられない」表示因为情绪或冲动影响，忍不住做某事。从动词ない形中去掉「ない」，再加「ずにはいられない」。「する」变为「せずにはいられない」。",
+      "points": [
+        "听了那个故事，我忍不住笑了。",
+        "看到有困难的人，我忍不住想帮忙。",
+        "我很在意结果，忍不住要确认。"
+      ],
+      "examples": [
+        "听到电影结局后，我忍不住流泪。",
+        "看到他的努力，我忍不住为他加油。",
+        "一公布新结果，我就忍不住马上确认。"
+      ],
+      "mistakes": [
+        "「ずにはいられない」表示无法抑制的情绪或冲动。",
+        "「する」变为「せずにはいられない」，不是「しずにはいられない」。"
+      ],
+      "practices": [
+        {
+          "q": "看到别人努力而忍不住为他加油，表达什么心情？",
+          "explanation": "它表示说话者无法抑制某个动作。"
+        },
+        {
+          "q": "哪一个形式表示忍不住哭泣？",
+          "explanation": "用于无法控制的情绪或冲动。"
+        },
+        {
+          "q": "「ずにはいられない」是什么意思？",
+          "explanation": "「する」变为「せずにはいられない」。"
+        }
+      ]
+    },
+    "ja.lesson.n1.inevitable-reaction": {
+      "topic": "强烈反应与影响",
+      "title": "用「ずにはおかない」表达必然引发的反应",
+      "summary": "说明某个行动或事件必然会引起强烈反应或结果。",
+      "explanation": "「ずにはおかない」表示某个行动或事件必然引发反应或结果。它与「ずにはいられない」不同，后者表示说话者自己忍不住做某事；前者强调某事对他人或环境造成的影响。「する」变为「せずにはおかない」。",
+      "points": [
+        "这部作品一定会打动观众。",
+        "那番发言必定会引发讨论。",
+        "他的行动一定会影响周围的人。"
+      ],
+      "examples": [
+        "这部电影一定会深深打动许多人。",
+        "这项提案必定会引起大量讨论。",
+        "这项决定必定会给当地社会带来重大变化。"
+      ],
+      "mistakes": [
+        "「ずにはおかない」表示某事引发反应；「ずにはいられない」表示主语自己无法抑制行动。",
+        "「する」变为「せずにはおかない」。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个表达表示作品一定会打动观众？",
+          "explanation": "某事必然引起他人强烈反应时使用「ずにはおかない」。"
+        },
+        {
+          "q": "哪一个形式表示自己忍不住笑？",
+          "explanation": "说话者自己忍不住行动时使用「ずにはいられない」。"
+        },
+        {
+          "q": "「ずにはおかない」是什么意思？",
+          "explanation": "它表示某事必然引起反应或结果。"
+        }
+      ]
     }
   },
   "ms": {
@@ -7221,6 +7425,108 @@ const japaneseLessonOutboundBatch = {
         "Walaupun dekat, tempat itu masih agak jauh untuk berjalan kaki.",
         "Walaupun dia pakar, dia tidak mengetahui segala-galanya.",
         "Walaupun anda boleh memilih dengan bebas, anda masih perlu mempertimbangkan bajet."
+      ]
+    },
+    "ja.lesson.n1.alongside": {
+      "topic": "Aktiviti serentak",
+      "title": "Menggunakan かたわら bagi dua aktiviti berterusan",
+      "summary": "Terangkan bahawa seseorang menjalankan aktiviti lain sambil meneruskan pekerjaan utama.",
+      "explanation": "かたわら menerangkan aktiviti kedua yang dilakukan secara berterusan di samping pekerjaan atau peranan utama. Gunakan bentuk kamus + かたわら bagi kata kerja dan のかたわら selepas kata nama. Ia ialah ungkapan formal bagi aktiviti berterusan.",
+      "points": [
+        "Dia belajar di sekolah siswazah sambil bekerja di syarikat.",
+        "Dia menyertai aktiviti komuniti di samping mengurus rumah.",
+        "Dia aktif sebagai penulis sambil bertugas sebagai guru."
+      ],
+      "examples": [
+        "Dia bekerja sebagai doktor sambil meneruskan penyelidikan.",
+        "Ayah mengusahakan kedai kecil di samping pertanian.",
+        "Dia belajar untuk mendapatkan kelayakan sambil membesarkan anak."
+      ],
+      "mistakes": [
+        "かたわら menerangkan dua aktiviti berterusan, bukan tindakan sekali sahaja.",
+        "Gunakan bentuk kamus + かたわら bagi kata kerja dan kata nama + のかたわら bagi kata nama."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menerangkan seseorang bekerja sambil belajar untuk tempoh panjang?",
+          "explanation": "Gunakan かたわら untuk aktiviti berterusan."
+        },
+        {
+          "q": "Bagaimanakah kata nama 農業 disambungkan?",
+          "explanation": "Kata nama disambungkan sebagai 農業のかたわら."
+        },
+        {
+          "q": "Apakah maksud かたわら?",
+          "explanation": "Maksudnya melakukan aktiviti lain di samping peranan utama."
+        }
+      ]
+    },
+    "ja.lesson.n1.cannot-help": {
+      "topic": "Perasaan tidak terkawal",
+      "title": "Menggunakan ずにはいられない bagi tindakan yang tidak dapat ditahan",
+      "summary": "Terangkan bahawa perasaan atau keadaan menyebabkan seseorang tidak dapat menahan sesuatu tindakan.",
+      "explanation": "ずにはいられない menerangkan keadaan apabila seseorang tidak dapat menahan diri daripada melakukan sesuatu kerana emosi atau dorongan. Buang ない daripada bentuk negatif kata kerja dan tambahkan ずにはいられない. する menjadi せずにはいられない.",
+      "points": [
+        "Saya tidak dapat menahan diri daripada ketawa selepas mendengar cerita itu.",
+        "Saya tidak dapat menahan keinginan untuk membantu orang dalam kesusahan.",
+        "Saya terlalu ingin tahu hasilnya sehingga tidak dapat menahan diri daripada menyemaknya."
+      ],
+      "examples": [
+        "Saya tidak dapat menahan air mata selepas mendengar pengakhiran filem itu.",
+        "Saya tidak dapat menahan diri daripada memberi sokongan apabila melihat usahanya.",
+        "Saya tidak dapat menahan diri daripada menyemak keputusan baharu dengan segera."
+      ],
+      "mistakes": [
+        "ずにはいられない menyatakan perasaan atau dorongan yang tidak dapat dikawal.",
+        "する menjadi せずにはいられない, bukannya しずにはいられない."
+      ],
+      "practices": [
+        {
+          "q": "Apakah perasaan apabila tidak dapat menahan diri daripada menyokong seseorang?",
+          "explanation": "Perasaan atau keadaan menyebabkan penutur tidak dapat menahan sesuatu tindakan."
+        },
+        {
+          "q": "Bentuk manakah menyatakan tidak dapat menahan diri daripada menangis?",
+          "explanation": "Gunakannya bagi emosi atau dorongan yang tidak dapat dikawal."
+        },
+        {
+          "q": "Apakah maksud ずにはいられない?",
+          "explanation": "する berubah menjadi せずにはいられない."
+        }
+      ]
+    },
+    "ja.lesson.n1.inevitable-reaction": {
+      "topic": "Reaksi dan kesan kuat",
+      "title": "Menggunakan ずにはおかない untuk meramalkan reaksi kuat",
+      "summary": "Terangkan tindakan atau peristiwa yang pasti menimbulkan reaksi atau hasil yang kuat.",
+      "explanation": "ずにはおかない menyatakan bahawa sesuatu tindakan atau peristiwa pasti menimbulkan reaksi atau hasil. Berbeza daripada ずにはいられない yang menerangkan dorongan penutur sendiri, bentuk ini menumpukan kesan terhadap orang lain atau keadaan. する menjadi せずにはおかない.",
+      "points": [
+        "Karya ini pasti menyentuh hati penontonnya.",
+        "Kenyataan itu pasti mencetuskan perbincangan.",
+        "Tindakannya pasti mempengaruhi orang di sekelilingnya."
+      ],
+      "examples": [
+        "Filem ini pasti menyentuh hati ramai orang.",
+        "Cadangan itu pasti mencetuskan perbincangan besar.",
+        "Keputusan ini pasti membawa perubahan besar kepada masyarakat setempat."
+      ],
+      "mistakes": [
+        "ずにはおかない menerangkan kesan yang dicetuskan oleh sesuatu, manakala ずにはいられない menerangkan dorongan penutur sendiri.",
+        "する menjadi せずにはおかない."
+      ],
+      "practices": [
+        {
+          "q": "Ungkapan manakah menyatakan bahawa karya pasti menyentuh penonton?",
+          "explanation": "Gunakan ずにはおかない apabila sesuatu menimbulkan reaksi kuat pada orang lain."
+        },
+        {
+          "q": "Bentuk manakah menerangkan keadaan tidak dapat menahan diri daripada ketawa?",
+          "explanation": "Gunakan ずにはいられない bagi dorongan penutur sendiri."
+        },
+        {
+          "q": "Apakah maksud ずにはおかない?",
+          "explanation": "Maksudnya sesuatu pasti menyebabkan reaksi atau hasil."
+        }
       ]
     }
   }
