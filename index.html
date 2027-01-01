@@ -904,7 +904,10 @@ Lessons and Quiz use one text anchor and size. */
       if (code === "ms" && Array.isArray(window.SWIFT_MALAY_DICTIONARY)) return window.SWIFT_MALAY_DICTIONARY;
       return isChineseCourse(code) ? chineseWords : isEnglishCourse(code) ? englishWords : [];
     };
-    let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
+    let course = activeLanguage(storedCoursePreferences.learning_language)
+      && (storedCoursePreferences.learning_language !== "ja"
+        || (window.SWIFT_JAPANESE_LESSONS_PREVIEW === true && location.hash === "#lessons"))
+      ? storedCoursePreferences.learning_language : "en";
     let translationLanguage = activeTranslationLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
@@ -1826,7 +1829,7 @@ Lessons and Quiz use one text anchor and size. */
       // could restore the previous course before the queued upsert completed.
       // Re-sync course-scoped saved words only after the new preference is
       // persisted, and ignore a response if the account/course changed again.
-      if(currentUser){
+      if(currentUser&&!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja")){
         const preferenceUserId=currentUser.id;
         const requestedCourse=course;
         preferenceWriteQueue.then(()=>{
@@ -2263,10 +2266,9 @@ Lessons and Quiz use one text anchor and size. */
       if (activePage === "dictionary") {
         await loadDictionaryPackage(course, translationLanguage);
       } else if (activePage === "lessons" || activePage === "lessonDetail") {
-        await Promise.all([
-          window.SwiftDictionaryFeatureLoader.load("lessons"),
-          window.SwiftDictionaryFeatureLoader.load("dailyLearning")
-        ]);
+        const lessonLoads=[window.SwiftDictionaryFeatureLoader.load("lessons")];
+        if(!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja"))lessonLoads.push(window.SwiftDictionaryFeatureLoader.load("dailyLearning"));
+        await Promise.all(lessonLoads);
         window.SwiftDictionaryLessons?.refreshTranslation?.();
         window.refreshDailyLearningTranslation?.();
       } else if (activePage === "preferences") {
@@ -2772,8 +2774,13 @@ Lessons and Quiz use one text anchor and size. */
     };
 
     function showPage(page, updateHash = true, options = {}) {
+      const japaneseLessonsPreview=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja";
+      if(page==="dictionary"&&japaneseLessonsPreview){
+        page="lessons";
+        window.showSwiftDictionaryToast?.("Japanese preview currently contains Lessons only.","info",3500);
+      }
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
-      if (page === "lessonDetail" && !currentUser) page = "lessons";
+      if (page === "lessonDetail" && !currentUser && !japaneseLessonsPreview) page = "lessons";
       if (!pageIds[page]) page = "dictionary";
       cancelPageLoading();
       const previousPage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || null;
@@ -2803,10 +2810,12 @@ Lessons and Quiz use one text anchor and size. */
         pendingPageLoads.push(requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
           await window.SwiftDictionaryLessons?.initialise?.();
         }));
-        pendingPageLoads.push(requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
-          await window.SwiftDictionaryDailyLearning?.initialise?.();
-          window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
-        }));
+        if(!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja")){
+          pendingPageLoads.push(requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
+            await window.SwiftDictionaryDailyLearning?.initialise?.();
+            window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
+          }));
+        }
       }
       if (page === "preferences") {
         pendingPageLoads.push(requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
