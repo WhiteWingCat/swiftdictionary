@@ -3931,6 +3931,7 @@ Lessons and Quiz use one text anchor and size. */
     function applyLearningCourseAvailability(){
       syncMalayTargetOptionAvailability();
       const chinese=isChineseCourse();
+      const japaneseLessonsPreview=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja";
       const lessonsSignedIn=!!currentUser;
       const lessonsPage=quizEl("lessonsPage");
       const lessonBanner=lessonsPage?.querySelector(".learning-banner");
@@ -3938,20 +3939,21 @@ Lessons and Quiz use one text anchor and size. */
       const lessonTitle=quizEl("lessonsHeading");
       const lessonDescription=lessonBanner?.querySelector(".page-intro");
       if(lessonEyebrow)lessonEyebrow.textContent=!chinese&&translationLanguage==="zh"?"学习":"LEARNING";
-      if(lessonTitle)lessonTitle.textContent=chinese?"Chinese Lessons":isMalayCourse()?"Malay Lessons":translationLanguage==="zh"?"课程":"Lessons";
-      if(lessonDescription)lessonDescription.textContent=chinese
-        ?"Learn Simplified Chinese with pinyin, clear explanations, examples and interactive practice."
+      if(lessonTitle)lessonTitle.textContent=japaneseLessonsPreview?"Japanese Lessons":chinese?"Chinese Lessons":isMalayCourse()?"Malay Lessons":translationLanguage==="zh"?"课程":"Lessons";
+      if(lessonDescription)lessonDescription.textContent=japaneseLessonsPreview
+        ?"日本語の文型と日常表現を、目安となるJLPT N5〜N1のレベル別に学びます。"
+        :chinese?"Learn Simplified Chinese with pinyin, clear explanations, examples and interactive practice."
         :isMalayCourse()?"Learn Malaysian Standard Malay through guided lessons, examples and interactive practice."
         :translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice.";
       if(quizEl("lessonBack"))quizEl("lessonBack").textContent=!chinese&&translationLanguage==="zh"?"← 返回课程列表":"← Back to lessons";
-      quizEl("lessonsSignedOut").hidden=lessonsSignedIn;
-      quizEl("lessonsPage").classList.toggle("learning-signed-out",!lessonsSignedIn);
-      quizEl("lessonDetailPage").classList.toggle("learning-signed-out",!lessonsSignedIn);
-      if(!lessonsSignedIn&&!quizEl("lessonDetailPage").hidden){quizEl("lessonDetailPage").hidden=true;quizEl("lessonsPage").hidden=false;}
-quizEl("lessonsChineseUnavailable").hidden=true;
-      quizEl("dailyLearningPage").hidden=!lessonsSignedIn;
-quizEl("lessonsPage").querySelector(".difficulty-tabs").hidden=!lessonsSignedIn;
-quizEl("lessonLibrary").hidden=!lessonsSignedIn;
+      quizEl("lessonsSignedOut").hidden=lessonsSignedIn||japaneseLessonsPreview;
+      quizEl("lessonsPage").classList.toggle("learning-signed-out",!lessonsSignedIn&&!japaneseLessonsPreview);
+      quizEl("lessonDetailPage").classList.toggle("learning-signed-out",!lessonsSignedIn&&!japaneseLessonsPreview);
+      if(!lessonsSignedIn&&!japaneseLessonsPreview&&!quizEl("lessonDetailPage").hidden){quizEl("lessonDetailPage").hidden=true;quizEl("lessonsPage").hidden=false;}
+      quizEl("lessonsChineseUnavailable").hidden=true;
+      quizEl("dailyLearningPage").hidden=!lessonsSignedIn||japaneseLessonsPreview;
+      quizEl("lessonsPage").querySelector(".difficulty-tabs").hidden=!lessonsSignedIn&&!japaneseLessonsPreview;
+      quizEl("lessonLibrary").hidden=!lessonsSignedIn&&!japaneseLessonsPreview;
       const quizLanguage=window.SWIFT_LANGUAGE_REGISTRY?.get(course);
       const quizSupported=!!quizLanguage?.capabilities?.quiz && quizLanguage.status==="active";
       const quizUnavailable=quizEl("quizChineseUnavailable");
