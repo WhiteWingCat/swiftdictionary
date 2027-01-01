@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 10,
+    "lessons": 15,
     "targets": 3,
-    "translatedLessonDetails": 30,
+    "translatedLessonDetails": 45,
     "fields": [
       "topic",
       "title",
@@ -1095,6 +1095,535 @@
           {
             "q": "Apakah maksud たいです?",
             "explanation": "たいです menyatakan perbuatan yang ingin dilakukan oleh penutur."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.ongoing-action": {
+      "en": {
+        "topic": "Ongoing actions and habits",
+        "title": "Describe ongoing actions with ています",
+        "summary": "Talk about what is happening now, habits that continue and states that remain true.",
+        "explanation": "Attach います to a verb in the て-form to describe an action in progress or a continuing state or habit. 今、本を読んでいます describes an action happening now, while 毎日日本語を勉強しています describes a regular habit. With some verbs, ています describes a resulting state that continues.",
+        "points": [
+          "今、ご飯を食べています: I am eating now.",
+          "毎日、日本語を勉強しています: I study Japanese every day.",
+          "母は東京に住んでいます: My mother lives in Tokyo."
+        ],
+        "examples": [
+          "I am talking with a friend now.",
+          "I get up at six every morning as a regular habit.",
+          "My older sister lives in Osaka."
+        ],
+        "mistakes": [
+          "ています describes not only an action happening now but also habits and continuing states.",
+          "Form the verb's て-form correctly before adding います."
+        ],
+        "practices": [
+          {
+            "q": "What is the ています form of 読む?",
+            "explanation": "The て-form of 読む is 読んで, so the full form is 読んでいます."
+          },
+          {
+            "q": "Which sentence describes eating right now?",
+            "explanation": "Use ています for an action that is currently in progress."
+          },
+          {
+            "q": "What does 大阪に住んでいます describe?",
+            "explanation": "住んでいます describes a living situation that continues into the present."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "进行中的动作与习惯",
+        "title": "用「ています」表达正在进行的动作",
+        "summary": "描述此刻正在做的事、持续的习惯以及仍然存在的状态。",
+        "explanation": "在动词て形后加「います」，可以表示正在进行的动作，也可以表示持续的状态或习惯。「今、本を読んでいます」表示此刻正在读书；「毎日日本語を勉強しています」表示持续的日常习惯。有些动词加「ています」后表示动作结果持续存在的状态。",
+        "points": [
+          "「今、ご飯を食べています」：现在正在吃饭。",
+          "「毎日、日本語を勉強しています」：每天学习日语。",
+          "「母は東京に住んでいます」：母亲住在东京。"
+        ],
+        "examples": [
+          "我现在正在和朋友说话。",
+          "我每天早上六点起床，这是持续的习惯。",
+          "我的姐姐住在大阪。"
+        ],
+        "mistakes": [
+          "「ています」不仅表示此刻正在进行的动作，也可以表示习惯或持续状态。",
+          "先正确构成动词て形，再加上「います」。"
+        ],
+        "practices": [
+          {
+            "q": "「読む」的「ています」形式是哪一个？",
+            "explanation": "「読む」的て形是「読んで」，因此完整形式是「読んでいます」。"
+          },
+          {
+            "q": "哪一个句子表示现在正在吃饭？",
+            "explanation": "表示正在进行的动作时使用「ています」。"
+          },
+          {
+            "q": "「大阪に住んでいます」表示什么？",
+            "explanation": "「住んでいます」表示持续到现在的居住状态。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perbuatan dan tabiat berterusan",
+        "title": "Menerangkan perbuatan yang sedang berlangsung dengan ています",
+        "summary": "Terangkan perkara yang sedang dilakukan, tabiat yang berterusan dan keadaan yang masih kekal.",
+        "explanation": "Tambahkan います selepas kata kerja bentuk て untuk menerangkan perbuatan yang sedang berlangsung atau keadaan dan tabiat yang berterusan. 今、本を読んでいます menerangkan perbuatan membaca yang sedang berlaku sekarang, manakala 毎日日本語を勉強しています menerangkan tabiat harian. Bagi sesetengah kata kerja, ています menerangkan keadaan hasil perbuatan yang masih berterusan.",
+        "points": [
+          "今、ご飯を食べています: Saya sedang makan sekarang.",
+          "毎日、日本語を勉強しています: Saya belajar bahasa Jepun setiap hari.",
+          "母は東京に住んでいます: Ibu saya tinggal di Tokyo."
+        ],
+        "examples": [
+          "Saya sedang bercakap dengan seorang rakan sekarang.",
+          "Saya bangun pada pukul enam setiap pagi sebagai tabiat biasa.",
+          "Kakak saya tinggal di Osaka."
+        ],
+        "mistakes": [
+          "ています bukan sahaja menerangkan perbuatan yang sedang berlaku, malah tabiat dan keadaan berterusan.",
+          "Bentuk kata kerja て dengan betul sebelum menambahkan います."
+        ],
+        "practices": [
+          {
+            "q": "Apakah bentuk ています bagi 読む?",
+            "explanation": "Bentuk て bagi 読む ialah 読んで, jadi bentuk lengkapnya ialah 読んでいます."
+          },
+          {
+            "q": "Ayat manakah menerangkan perbuatan makan yang sedang berlaku sekarang?",
+            "explanation": "Gunakan ています untuk perbuatan yang sedang berlangsung."
+          },
+          {
+            "q": "Apakah yang diterangkan oleh 大阪に住んでいます?",
+            "explanation": "住んでいます menerangkan keadaan tempat tinggal yang masih berterusan hingga sekarang."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n5.from-until": {
+      "en": {
+        "topic": "Starting and ending points",
+        "title": "Use から and まで for ranges of time and place",
+        "summary": "Describe a beginning and an end, or a starting point and a destination.",
+        "explanation": "から marks the beginning of a time period or the point where a journey starts. まで marks the end or destination. Use them together in sentences such as 九時から五時まで働きます (I work from nine to five) and 駅から学校まで歩きます (I walk from the station to the school). Each particle can also be used on its own.",
+        "points": [
+          "九時から五時まで働きます: I work from nine to five.",
+          "家から駅まで歩きます: I walk from home to the station.",
+          "月曜日から金曜日まで学校があります: School runs from Monday to Friday."
+        ],
+        "examples": [
+          "The class starts at eight.",
+          "I take the bus from the station to the office.",
+          "The library is open until six in the evening."
+        ],
+        "mistakes": [
+          "から marks the starting point; まで marks the endpoint.",
+          "まで marks the end of a range and is different from までに, which gives a deadline."
+        ],
+        "practices": [
+          {
+            "q": "Which expression means “from nine until five”?",
+            "explanation": "Use から for the start and まで for the end of the time range."
+          },
+          {
+            "q": "Which particle marks a starting point?",
+            "explanation": "から marks the starting point in time or place."
+          },
+          {
+            "q": "What does まで mark in 駅から家まで?",
+            "explanation": "まで marks the destination or endpoint."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "起点与终点",
+        "title": "用「から」和「まで」表示时间或地点范围",
+        "summary": "说明开始与结束的时间，以及出发地点与到达地点。",
+        "explanation": "「から」表示时间或地点的起点，「まで」表示终点或到达地点。可以一起使用，例如「九時から五時まで働きます」（从九点工作到五点）和「駅から学校まで歩きます」（从车站走到学校）。这两个助词也可以分别单独使用。",
+        "points": [
+          "「九時から五時まで働きます」：从九点工作到五点。",
+          "「家から駅まで歩きます」：从家走到车站。",
+          "「月曜日から金曜日まで学校があります」：从星期一到星期五有课。"
+        ],
+        "examples": [
+          "课程从八点开始。",
+          "我从车站乘公共汽车去办公室。",
+          "图书馆营业到傍晚六点。"
+        ],
+        "mistakes": [
+          "「から」表示起点，「まで」表示终点。",
+          "「まで」表示范围的终点，与表示截止期限的「までに」不同。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示“从九点到五点”？",
+            "explanation": "时间范围的起点使用「から」，终点使用「まで」。"
+          },
+          {
+            "q": "表示起点的助词是哪一个？",
+            "explanation": "「から」表示时间或地点的起点。"
+          },
+          {
+            "q": "「駅から家まで」中的「まで」表示什么？",
+            "explanation": "「まで」表示目的地或终点。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Titik mula dan akhir",
+        "title": "Menggunakan から dan まで untuk julat masa dan tempat",
+        "summary": "Terangkan permulaan dan pengakhiran, atau titik bertolak dan destinasi.",
+        "explanation": "から menandakan permulaan sesuatu tempoh atau tempat perjalanan bermula. まで menandakan pengakhiran atau destinasi. Gunakan kedua-duanya bersama dalam ayat seperti 九時から五時まで働きます (Saya bekerja dari pukul sembilan hingga pukul lima) dan 駅から学校まで歩きます (Saya berjalan kaki dari stesen ke sekolah). Setiap partikel juga boleh digunakan secara berasingan.",
+        "points": [
+          "九時から五時まで働きます: Saya bekerja dari pukul sembilan hingga pukul lima.",
+          "家から駅まで歩きます: Saya berjalan kaki dari rumah ke stesen.",
+          "月曜日から金曜日まで学校があります: Sekolah berlangsung dari hari Isnin hingga Jumaat."
+        ],
+        "examples": [
+          "Kelas bermula pada pukul lapan.",
+          "Saya menaiki bas dari stesen ke pejabat.",
+          "Perpustakaan dibuka sehingga pukul enam petang."
+        ],
+        "mistakes": [
+          "から menandakan titik permulaan; まで menandakan titik akhir.",
+          "まで menandakan penghujung sesuatu julat dan berbeza daripada までに yang menyatakan tarikh akhir."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud “dari pukul sembilan hingga pukul lima”?",
+            "explanation": "Gunakan から untuk permulaan dan まで untuk penghujung julat masa."
+          },
+          {
+            "q": "Partikel manakah menandakan titik permulaan?",
+            "explanation": "から menandakan titik permulaan masa atau tempat."
+          },
+          {
+            "q": "Apakah yang ditandakan oleh まで dalam 駅から家まで?",
+            "explanation": "まで menandakan destinasi atau titik akhir."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n4.past-events": {
+      "en": {
+        "topic": "Past events",
+        "title": "Talk about things that happened in the past",
+        "summary": "Describe yesterday's or last week's events with past forms of verbs and adjectives.",
+        "explanation": "In polite speech, change the verb ending ます to ました for the past affirmative, and ません to ませんでした for the past negative. For い-adjectives, change the final い to かったです. な-adjectives and nouns use でした. Practise these forms with past-time expressions such as 昨日 (yesterday), 先週 (last week) and 先月 (last month).",
+        "points": [
+          "Verb: 行きます → 行きました.",
+          "Past negative verb: 食べません → 食べませんでした.",
+          "い-adjective: 楽しいです → 楽しかったです.",
+          "な-adjective or noun: 静かです → 静かでした."
+        ],
+        "examples": [
+          "I went to the library yesterday.",
+          "The trip was enjoyable.",
+          "Sunday was not a workday."
+        ],
+        "mistakes": [
+          "The past form of an い-adjective is 楽しかったです, not 楽しいでした.",
+          "行きました is the polite past form; 行った is the plain past form."
+        ],
+        "practices": [
+          {
+            "q": "What is the polite past form of 食べます?",
+            "explanation": "Change ます to ました to make the polite past form of a verb."
+          },
+          {
+            "q": "What is the past form of 高いです?",
+            "explanation": "For an い-adjective, change the final い to かった."
+          },
+          {
+            "q": "What is the past form of 静かです?",
+            "explanation": "A な-adjective uses でした in the past."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "过去发生的事情",
+        "title": "用过去形谈论过去的事情",
+        "summary": "使用动词和形容词的过去形式，描述昨天或上周发生的事情。",
+        "explanation": "礼貌表达过去的动作时，将动词词尾「ます」改为「ました」；过去否定则将「ません」改为「ませんでした」。い形容词要把最后的「い」改为「かったです」。な形容词和名词使用「でした」。可以配合「昨日」（昨天）、「先週」（上周）和「先月」（上个月）等过去时间表达练习。",
+        "points": [
+          "动词：「行きます」→「行きました」。",
+          "动词过去否定：「食べません」→「食べませんでした」。",
+          "い形容词：「楽しいです」→「楽しかったです」。",
+          "な形容词和名词：「静かです」→「静かでした」。"
+        ],
+        "examples": [
+          "我昨天去了图书馆。",
+          "这次旅行很愉快。",
+          "星期天不是工作日。"
+        ],
+        "mistakes": [
+          "い形容词的过去形是「楽しかったです」，不是「楽しいでした」。",
+          "「行きました」是礼貌过去形；「行った」是普通体过去形。"
+        ],
+        "practices": [
+          {
+            "q": "「食べます」的礼貌过去形是哪一个？",
+            "explanation": "动词的礼貌过去形是将「ます」改为「ました」。"
+          },
+          {
+            "q": "「高いです」的过去形是哪一个？",
+            "explanation": "い形容词要将最后的「い」改为「かった」。"
+          },
+          {
+            "q": "「静かです」的过去形是哪一个？",
+            "explanation": "な形容词的过去形使用「でした」。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Peristiwa lampau",
+        "title": "Menceritakan perkara yang berlaku pada masa lampau",
+        "summary": "Terangkan peristiwa semalam atau minggu lepas menggunakan bentuk lampau kata kerja dan kata adjektif.",
+        "explanation": "Dalam pertuturan sopan, tukarkan akhiran kata kerja ます kepada ました untuk bentuk positif lampau, dan ません kepada ませんでした untuk bentuk negatif lampau. Bagi kata adjektif い, tukarkan い terakhir kepada かったです. Kata adjektif な dan kata nama menggunakan でした. Berlatihlah dengan ungkapan masa lampau seperti 昨日 (semalam), 先週 (minggu lepas) dan 先月 (bulan lepas).",
+        "points": [
+          "Kata kerja: 行きます → 行きました.",
+          "Kata kerja negatif lampau: 食べません → 食べませんでした.",
+          "Kata adjektif い: 楽しいです → 楽しかったです.",
+          "Kata adjektif な atau kata nama: 静かです → 静かでした."
+        ],
+        "examples": [
+          "Saya pergi ke perpustakaan semalam.",
+          "Perjalanan itu menyeronokkan.",
+          "Hari Ahad bukan hari bekerja."
+        ],
+        "mistakes": [
+          "Bentuk lampau kata adjektif い ialah 楽しかったです, bukannya 楽しいでした.",
+          "行きました ialah bentuk lampau sopan; 行った ialah bentuk lampau biasa."
+        ],
+        "practices": [
+          {
+            "q": "Apakah bentuk lampau sopan bagi 食べます?",
+            "explanation": "Tukarkan ます kepada ました untuk membentuk kata kerja lampau yang sopan."
+          },
+          {
+            "q": "Apakah bentuk lampau bagi 高いです?",
+            "explanation": "Bagi kata adjektif い, tukarkan い terakhir kepada かった."
+          },
+          {
+            "q": "Apakah bentuk lampau bagi 静かです?",
+            "explanation": "Kata adjektif な menggunakan でした dalam bentuk lampau."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n4.plain-forms": {
+      "en": {
+        "topic": "Plain forms",
+        "title": "Speak and write using plain forms",
+        "summary": "Learn the basic plain verb forms used in conversation and within longer sentences.",
+        "explanation": "Plain forms are used in casual conversation with friends and in sentences that quote or explain information. The non-past affirmative of 行く is 行く, the non-past negative is 行かない, the past affirmative is 行った, and the past negative is 行かなかった. Choose between plain and polite forms according to your relationship with the listener and the structure of the sentence.",
+        "points": [
+          "Non-past affirmative: 読む.",
+          "Non-past negative: 読まない.",
+          "Past affirmative: 読んだ.",
+          "Past negative: 読まなかった."
+        ],
+        "examples": [
+          "I meet my friends on weekends.",
+          "I am not going to school today.",
+          "I read that book yesterday."
+        ],
+        "mistakes": [
+          "行かない is the negative form; 行きない is incorrect.",
+          "Plain forms are not automatically rude, but consider your relationship with the listener and the situation."
+        ],
+        "practices": [
+          {
+            "q": "What is the non-past affirmative plain form of 飲みます?",
+            "explanation": "The plain non-past affirmative form of 飲みます is 飲む."
+          },
+          {
+            "q": "What is the plain negative form of 書く?",
+            "explanation": "The negative plain form of the godan verb 書く is 書かない."
+          },
+          {
+            "q": "What is the plain past form of 見る?",
+            "explanation": "The plain past form of the ichidan verb 見る is 見た."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "普通形",
+        "title": "使用普通形进行口语和书面表达",
+        "summary": "学习在日常会话及较长句子中使用的基本动词普通形。",
+        "explanation": "普通形常用于朋友之间的日常会话，也用于引用或说明内容的句子中。动词「行く」的非过去肯定形是「行く」，非过去否定形是「行かない」，过去肯定形是「行った」，过去否定形是「行かなかった」。应根据与听话者的关系以及句子结构，在普通形和礼貌形之间作出选择。",
+        "points": [
+          "非过去肯定形：「読む」。",
+          "非过去否定形：「読まない」。",
+          "过去肯定形：「読んだ」。",
+          "过去否定形：「読まなかった」。"
+        ],
+        "examples": [
+          "我周末和朋友见面。",
+          "我今天不去学校。",
+          "我昨天读了那本书。"
+        ],
+        "mistakes": [
+          "「行かない」是否定形，「行きない」是不正确的形式。",
+          "普通形并不一定失礼，但要注意与听话者的关系和使用场合。"
+        ],
+        "practices": [
+          {
+            "q": "「飲みます」的非过去肯定普通形是哪一个？",
+            "explanation": "「飲みます」的非过去肯定普通形是「飲む」。"
+          },
+          {
+            "q": "「書く」的普通形否定是哪一个？",
+            "explanation": "五段动词「書く」的普通形否定是「書かない」。"
+          },
+          {
+            "q": "「見る」的普通形过去形是哪一个？",
+            "explanation": "一段动词「見る」的普通形过去形是「見た」。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Bentuk biasa",
+        "title": "Bertutur dan menulis menggunakan bentuk biasa",
+        "summary": "Pelajari bentuk biasa kata kerja yang digunakan dalam perbualan dan ayat yang lebih panjang.",
+        "explanation": "Bentuk biasa digunakan dalam perbualan santai bersama rakan serta dalam ayat yang memetik atau menerangkan sesuatu maklumat. Bentuk positif bukan lampau bagi 行く ialah 行く, bentuk negatif bukan lampau ialah 行かない, bentuk positif lampau ialah 行った, dan bentuk negatif lampau ialah 行かなかった. Pilih bentuk biasa atau sopan berdasarkan hubungan dengan pendengar dan struktur ayat.",
+        "points": [
+          "Positif bukan lampau: 読む.",
+          "Negatif bukan lampau: 読まない.",
+          "Positif lampau: 読んだ.",
+          "Negatif lampau: 読まなかった."
+        ],
+        "examples": [
+          "Saya berjumpa rakan pada hujung minggu.",
+          "Saya tidak pergi ke sekolah hari ini.",
+          "Saya membaca buku itu semalam."
+        ],
+        "mistakes": [
+          "行かない ialah bentuk negatif; 行きない ialah bentuk yang salah.",
+          "Bentuk biasa tidak semestinya kasar, tetapi pertimbangkan hubungan dengan pendengar dan keadaan."
+        ],
+        "practices": [
+          {
+            "q": "Apakah bentuk biasa positif bukan lampau bagi 飲みます?",
+            "explanation": "Bentuk biasa positif bukan lampau bagi 飲みます ialah 飲む."
+          },
+          {
+            "q": "Apakah bentuk negatif biasa bagi 書く?",
+            "explanation": "Bentuk negatif biasa bagi kata kerja godan 書く ialah 書かない."
+          },
+          {
+            "q": "Apakah bentuk lampau biasa bagi 見る?",
+            "explanation": "Bentuk lampau biasa bagi kata kerja ichidan 見る ialah 見た."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n4.comparisons": {
+      "en": {
+        "topic": "Comparisons",
+        "title": "Compare people and things",
+        "summary": "Use より, のほうが and いちばん to compare qualities and preferences.",
+        "explanation": "To compare two things, use AよりBのほうが～です, meaning that B is more ... than A. To identify the greatest degree within a group, use ～の中でAがいちばん～です. A common question is AとBとどちらが～ですか, which asks which of the two is more ... or preferred.",
+        "points": [
+          "Bのほうが～ means B has the quality to a greater degree than A.",
+          "より marks the standard of comparison, A.",
+          "いちばん marks the greatest degree within a group.",
+          "Use どちら when asking someone to choose between two options."
+        ],
+        "examples": [
+          "The bus is cheaper than the train.",
+          "Spring is my favourite season in this town.",
+          "Ask whether someone prefers coffee or tea."
+        ],
+        "mistakes": [
+          "In AよりBのほうが～, attach のほうが to B, the item being described as greater.",
+          "Use いちばん with a clearly understood comparison group."
+        ],
+        "practices": [
+          {
+            "q": "What does AよりBのほうが大きい mean?",
+            "explanation": "B is greater in size than A in this comparison."
+          },
+          {
+            "q": "Which word marks the greatest item in a group?",
+            "explanation": "いちばん expresses the superlative, or greatest degree."
+          },
+          {
+            "q": "Which expression asks someone to choose between two things?",
+            "explanation": "どちら is used when asking someone to choose between two options."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "比较表达",
+        "title": "比较人物与事物",
+        "summary": "使用「より」「のほうが」和「いちばん」比较特征与喜好。",
+        "explanation": "比较两件事物时，可以使用「AよりBのほうが～です」，表示B比A更……。要表示某个群体中程度最高的事物，可以使用「～の中でAがいちばん～です」。常见的提问形式是「AとBとどちらが～ですか」，用于询问两者中哪一个更……或更受喜欢。",
+        "points": [
+          "「Bのほうが～」表示B在某种特征上比A程度更高。",
+          "「より」标记比较的基准A。",
+          "「いちばん」表示某个群体中程度最高。",
+          "询问对方在两个选项中如何选择时，可以使用「どちら」。"
+        ],
+        "examples": [
+          "公共汽车比电车便宜。",
+          "在这个城镇里，我最喜欢春天。",
+          "询问对方更喜欢咖啡还是茶。"
+        ],
+        "mistakes": [
+          "在「AよりBのほうが～」中，「のほうが」接在被描述为程度更高的B之后。",
+          "使用「いちばん」时，要明确比较的群体范围。"
+        ],
+        "practices": [
+          {
+            "q": "「AよりBのほうが大きい」表示什么？",
+            "explanation": "这个比较表示B比A更大。"
+          },
+          {
+            "q": "表示群体中程度最高的词是哪一个？",
+            "explanation": "「いちばん」表示最高级，即程度最高。"
+          },
+          {
+            "q": "询问对方在两件事物中选择哪一个的表达是哪一个？",
+            "explanation": "「どちら」用于询问对方在两个选项中如何选择。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perbandingan",
+        "title": "Membandingkan orang dan benda",
+        "summary": "Gunakan より, のほうが dan いちばん untuk membandingkan sifat dan pilihan.",
+        "explanation": "Untuk membandingkan dua perkara, gunakan AよりBのほうが～です, yang bermaksud B lebih ... daripada A. Untuk menyatakan perkara yang paling tinggi darjahnya dalam sesuatu kumpulan, gunakan ～の中でAがいちばん～です. Soalan yang biasa digunakan ialah AとBとどちらが～ですか, iaitu bertanya yang manakah antara dua pilihan lebih ... atau lebih disukai.",
+        "points": [
+          "Bのほうが～ bermaksud B mempunyai sifat itu pada tahap yang lebih tinggi daripada A.",
+          "より menandakan A sebagai asas perbandingan.",
+          "いちばん menandakan tahap yang paling tinggi dalam sesuatu kumpulan.",
+          "Gunakan どちら apabila meminta seseorang memilih antara dua pilihan."
+        ],
+        "examples": [
+          "Bas lebih murah daripada kereta api.",
+          "Musim bunga ialah musim kegemaran saya di bandar ini.",
+          "Bertanya sama ada seseorang lebih suka kopi atau teh."
+        ],
+        "mistakes": [
+          "Dalam AよりBのほうが～, letakkan のほうが selepas B, iaitu perkara yang mempunyai tahap sifat lebih tinggi.",
+          "Gunakan いちばん apabila kumpulan perbandingan sudah jelas."
+        ],
+        "practices": [
+          {
+            "q": "Apakah maksud AよりBのほうが大きい?",
+            "explanation": "Perbandingan ini bermaksud B lebih besar daripada A."
+          },
+          {
+            "q": "Perkataan manakah menandakan perkara paling tinggi dalam sesuatu kumpulan?",
+            "explanation": "いちばん menyatakan bentuk superlatif atau tahap yang paling tinggi."
+          },
+          {
+            "q": "Ungkapan manakah meminta seseorang memilih antara dua perkara?",
+            "explanation": "どちら digunakan untuk meminta seseorang memilih antara dua pilihan."
           }
         ]
       }
