@@ -83,7 +83,7 @@ test("Japanese runtime asset is wired without activating the course",()=>{
  assert.ok(featureLoader.includes("lessons.js?v=4.0.0-ja-preview1"));
  assert.ok(featureLoader.includes("lessons-ui.css?v=4.0.0-ja1"));
  assert.ok(html.includes("js/core/content-loader.js?v=4.0.0-ja1"));
- assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja1"));
+ assert.ok(html.includes("js/core/feature-loader.js?v=4.0.0-ja-preview1"));
  assert.ok(loader.includes("data/japanese-lessons-u4.0.js?v=4.0.0-ja1"));
  assert.equal(manifest.packages.lessons.runtimeAsset,"data/japanese-lessons-u4.0.js");
  assert.equal(manifest.packages.lessons.runtimeEnabled,false);
