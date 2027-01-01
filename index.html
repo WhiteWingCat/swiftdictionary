@@ -851,7 +851,7 @@ Lessons and Quiz use one text anchor and size. */
 
   <script src="supabase-config.js"></script>
   <script src="age-gate.js?v=3.1.0-age3"></script>
-  <script src="js/core/language-registry.js?v=3.10.0-ja43"></script>
+  <script src="js/core/language-registry.js?v=4.0.0-ja-preview1"></script>
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.6.0-p2"></script>
@@ -872,6 +872,19 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/translation-catalogue-client.js?v=3.11.0-p1"></script>
   <script src="js/core/global-language-selectors.js?v=3.4.0-p3"></script>
   <script>
+    // The Japanese course selector is exposed only on an explicitly opted-in
+    // non-production Pages preview (or local development) session.
+    if (window.SWIFT_JAPANESE_LESSONS_PREVIEW === true) {
+      for (const id of ["courseSelect","preferenceLearning"]) {
+        const select = document.getElementById(id);
+        if (select && ![...select.options].some(option => option.value === "ja")) {
+          const option = document.createElement("option");
+          option.value = "ja";
+          option.textContent = "日本語 · Lessons preview";
+          select.append(option);
+        }
+      }
+    }
     // Dictionary and lesson catalogues are populated only when their language
     // package is requested. Keep stable lexical handles for legacy feature code.
     let englishWords = [];
@@ -1753,7 +1766,7 @@ Lessons and Quiz use one text anchor and size. */
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
       try { localStorage.setItem(preferenceStorageKey, JSON.stringify(value)); } catch {}
-      if (currentUser && supabaseClient) {
+      if (currentUser && supabaseClient && !(window.SWIFT_JAPANESE_LESSONS_PREVIEW === true && course === "ja")) {
         const preferenceUserId = currentUser.id;
         const preferenceClient = supabaseClient;
         preferenceWriteQueue = preferenceWriteQueue.then(async () => {
@@ -1776,6 +1789,11 @@ Lessons and Quiz use one text anchor and size. */
       window.showSwiftDictionaryToast?.(message,"info",2300);
     }
     document.getElementById("courseSelect").addEventListener("change", e => {
+      if(e.target.value==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&document.getElementById("lessonsPage")?.hidden){
+        e.target.value=course;
+        window.showSwiftDictionaryToast?.("Open Lessons before selecting the Japanese preview course.","info",3500);
+        return;
+      }
       document.getElementById("preferenceLearning").value=e.target.value;
       course=e.target.value;
       window.SWIFT_ACTIVE_COURSE = course;
@@ -3698,6 +3716,16 @@ Lessons and Quiz use one text anchor and size. */
       const learning = document.getElementById("preferenceLearning").value;
       const translation = document.getElementById("preferenceTranslation").value;
       const timezone = document.getElementById("preferenceTimezone").value.trim();
+      if(learning==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true){
+        course="ja";translationLanguage=translation;
+        window.SWIFT_ACTIVE_COURSE=course;window.SWIFT_ACTIVE_TRANSLATION=translationLanguage;
+        try{localStorage.setItem(preferenceStorageKey,JSON.stringify({learning_language:course,translation_language:translationLanguage}));}catch{}
+        document.getElementById("courseSelect").value=course;
+        document.getElementById("translationSelect").value=translationLanguage;
+        updateGlobalCourseControlLabels();
+        status.textContent="Japanese preview selection is local to this browser. No account settings were changed.";
+        return;
+      }
       try {
         if(!activeLanguage(learning)||!activeTranslationLanguage(translation))throw new Error("Choose an active learning course and a supported translation language.");
 
