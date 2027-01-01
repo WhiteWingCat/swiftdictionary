@@ -427,3 +427,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 - Completed the remaining two N4 lessons (advice with ほうがいい and limitation with しか～ない), completing all 15 N4 detailed lesson translations. Added the first three N3 lessons: conditionals, causative forms and causative-passive forms.
 - Cumulative detailed coverage is 33/76 lessons per target (99 lesson-target records): all 15 N5, all 15 N4 and three N3 lessons. Remaining detail backlog: 43 lessons per target. All 76 lesson cards are translated in English, Simplified Chinese and Malaysian Standard Malay.
 - N3 causative and causative-passive translations retain distinctions between permission, instruction, compulsion, and the relevant particles; they are not flattened into a single generic “make” meaning.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 07)
+- Added five N3 detail translations covering respectful/humble language, indirect quotation, cause and result, contrast, and changes in ability or habits.
+- Cumulative detailed coverage is 38/76 lessons per target (114 lesson-target records): all 15 N5 lessons, all 15 N4 lessons and eight N3 lessons. The remaining detail backlog is 38 lessons per target.
