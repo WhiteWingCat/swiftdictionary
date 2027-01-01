@@ -31,7 +31,7 @@ try {
   });
   await page.waitForFunction(() =>
     window.SWIFT_ACTIVE_COURSE==="ja" &&
-    document.querySelectorAll("#lessonCards .lesson-card").length===76 &&
+    document.querySelectorAll("#lessonCards .lesson-card").length===30 &&
     !document.getElementById("lessonLibrary").hidden,
     null,{timeout:90000}
   );
@@ -43,16 +43,27 @@ try {
   assert.match(await page.locator("#lessonProgressSummary").innerText(),/Preview only · progress is not saved/);
   assert.match(await page.locator("#lessonAllowanceCount").innerText(),/Preview/);
 
-  const expectedCounts={N5:15,N4:15,N3:16,N2:20,N1:10};
-  for (const [level,count] of Object.entries(expectedCounts)) {
-    await page.locator("#lessonJlptFilter").selectOption(level);
-    await page.waitForFunction(expected =>
-      document.querySelectorAll("#lessonCards .lesson-card").length===expected,
-      count,{timeout:10000}
-    );
+  const expectedCounts={beginner:{N5:15,N4:15,total:30},intermediate:{N3:16,total:16},advanced:{N2:20,N1:10,total:30}};
+  for (const [difficulty,levels] of Object.entries(expectedCounts)) {
+    if(difficulty!=="beginner"){
+      await page.locator(`button[data-difficulty="${difficulty}"]`).click();
+      await page.waitForFunction(expected =>
+        document.querySelectorAll("#lessonCards .lesson-card").length===expected,
+        levels.total,{timeout:15000}
+      );
+    }
+    for(const [level,count] of Object.entries(levels)){
+      if(level==="total")continue;
+      await page.locator("#lessonJlptFilter").selectOption(level);
+      await page.waitForFunction(expected =>
+        document.querySelectorAll("#lessonCards .lesson-card").length===expected,
+        count,{timeout:10000}
+      );
+    }
   }
+  await page.locator('button[data-difficulty="beginner"]').click();
+  await page.waitForFunction(() => document.querySelectorAll("#lessonCards .lesson-card").length===30);
   await page.locator("#lessonJlptFilter").selectOption("all");
-  await page.waitForFunction(() => document.querySelectorAll("#lessonCards .lesson-card").length===76);
 
   await page.locator("#lessonCards .lesson-card").first().click();
   await page.waitForFunction(() =>
