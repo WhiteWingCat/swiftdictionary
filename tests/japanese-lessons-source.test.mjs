@@ -148,6 +148,8 @@ test("Japanese preview activation is blocked on Production and opt-in on branch 
  assert.equal(preview.capabilities.quiz,false);
  assert.equal(manifest.packages.lessons.stagingPreview.mode,"read-only");
  assert.equal(manifest.packages.lessons.stagingPreview.accountProgressWrites,false);
+ assert.equal(manifest.packages.lessons.stagingPreview.translationsIncluded,false);
+ assert.deepEqual(manifest.packages.lessons.stagingPreview.translationTargetsPending,["en","zh","ms"]);
 });
 
 test("Japanese Lessons preview is explicit, non-production and read-only",()=>{
