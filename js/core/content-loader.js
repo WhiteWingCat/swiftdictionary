@@ -16,7 +16,7 @@
     en: "u3.6.0-phase6-dictionary-17",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.9.0",
-    ja: "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-10"
+    ja: "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12-daily-n5-n1-batch-01"
   });
 
   const assets = Object.freeze({
@@ -99,7 +99,8 @@
         "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
         "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
-      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1","data/malay-daily-learning-u3-7-tranche-01.js?v=3.7.0-dl1","data/malay-daily-learning-u3-7-tranche-02.js?v=3.7.0-dl2"])
+      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1","data/malay-daily-learning-u3-7-tranche-01.js?v=3.7.0-dl1","data/malay-daily-learning-u3-7-tranche-02.js?v=3.7.0-dl2"]),
+      ja: Object.freeze(["data/japanese-daily-learning.js?v=4.0.0-ja-dl1"])
     }),
     flashcards: Object.freeze({
       en: Object.freeze([]),
