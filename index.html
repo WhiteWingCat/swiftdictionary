@@ -2775,7 +2775,7 @@ Lessons and Quiz use one text anchor and size. */
 
     function showPage(page, updateHash = true, options = {}) {
       const japaneseLessonsPreview=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja";
-      if(page==="dictionary"&&japaneseLessonsPreview){
+      if(japaneseLessonsPreview&&["dictionary","quiz","flashcards"].includes(page)){
         page="lessons";
         window.showSwiftDictionaryToast?.("Japanese preview currently contains Lessons only.","info",3500);
       }
