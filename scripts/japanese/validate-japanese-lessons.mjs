@@ -70,8 +70,12 @@ export function validateJapaneseLessons(pkg,options={}){
       if(!q||typeof q!=="object"||Array.isArray(q)){errors.push(f+".practices["+j+"] must be an object.");continue;}
       checkText(q.question,f+".practices["+j+"].question",errors);
       const options=Array.isArray(q.options)?q.options:[];
-      if(options.length<2)errors.push(f+".practices["+j+"].options must contain at least two choices.");
-      else options.forEach((v,k)=>checkText(v,f+".practices["+j+"].options["+k+"]",errors));
+      if(options.length<3)errors.push(f+".practices["+j+"].options must contain at least three choices.");
+      else {
+        options.forEach((v,k)=>checkText(v,f+".practices["+j+"].options["+k+"]",errors));
+        const normalizedOptions=options.filter(nonEmpty).map(v=>v.normalize("NFC").trim());
+        if(new Set(normalizedOptions).size!==normalizedOptions.length)errors.push(f+".practices["+j+"].options must not contain duplicate choices.");
+      }
       if(!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=options.length)errors.push(f+".practices["+j+"].answerIndex is outside the option list.");
       checkText(q.explanation,f+".practices["+j+"].explanation",errors);
     }
