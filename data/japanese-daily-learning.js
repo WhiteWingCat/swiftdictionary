@@ -1,6 +1,11 @@
 /* Generated from content/languages/ja/daily-learning/source-content.json. Do not edit by hand. */
 window.SWIFT_JAPANESE_DAILY_LEARNING = {
   "contentVersion": "u4.0-ja-daily-n5-n1-batch-01",
+  "revision": {
+    "status": "adaptive-from-application-catalogue",
+    "topicCount": 20,
+    "selection": "Uses learner lesson and Daily Learning outcomes; source question sets are reused with a fresh date-and-slot session identity."
+  },
   "topics": [
     {
       "id": "ja-topic-particles-wa-ga",
@@ -1959,7 +1964,7 @@ window.SWIFT_JAPANESE_DAILY_LEARNING = {
       "difficulty": "advanced",
       "definition": "ある物事が及ぶ限界や、含まれる領域。",
       "examples": [
-        "この割引は一部の商品に限られます。対象の範囲を確認してください。",
+        "この割引の対象範囲を確認してください。",
         "作業の範囲を先に決めましょう。"
       ],
       "tip": "「範囲内」「範囲外」のように、限界を示す表現と一緒に使います。",
@@ -1992,7 +1997,7 @@ window.SWIFT_JAPANESE_DAILY_LEARNING = {
       "definition": "物事についての細かく具体的な情報。",
       "examples": [
         "詳細はメールでお知らせします。",
-        "詳しい詳細を確認してください。"
+        "手続きの詳細をウェブサイトで確認してください。"
       ],
       "tip": "「詳細」と「詳しい」は意味が重なるため、「詳細を確認する」「詳しい説明」のように使います。",
       "topicId": "ja-daily-vocabulary",
