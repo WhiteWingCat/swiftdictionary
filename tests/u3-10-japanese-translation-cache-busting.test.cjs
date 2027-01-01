@@ -66,7 +66,7 @@ test("all three existing courses retain directed Japanese translation asset rout
     assert.match(match[1], /lessons:/);
     assert.match(match[1], /dailyLearning:/);
   }
-  assert.match(overlay, /function applyJapanese\\(entries,languageCode\\)/);
+  assert.match(overlay, /function applyJapanese\(entries,languageCode\)/);
 });
 
 
