@@ -522,6 +522,181 @@ const japaneseLessonOutboundBatch = {
           "explanation": "どちら is used when asking someone to choose between two options."
         }
       ]
+    },
+    "ja.lesson.n4.counters": {
+      "topic": "Counters and quantities",
+      "title": "Count things and ask how many",
+      "summary": "Practise common Japanese counters and ways to ask about quantities.",
+      "explanation": "Japanese uses counters according to the type of thing being counted. Use 個 for many small objects, 人 for people and 枚 for flat objects. Other categories, such as books and long objects, use their own counters. Ask about quantities with forms such as いくつ, 何人 and 何枚. The pronunciation of some numbers changes with the counter.",
+      "points": [
+        "Small objects: 一個, 二個.",
+        "People: 一人, 二人, 三人.",
+        "Flat objects: 一枚, 二枚.",
+        "Ask about quantities with いくつ, 何人 or 何枚."
+      ],
+      "examples": [
+        "I bought three apples.",
+        "There are twenty students in the classroom.",
+        "Two tickets, please."
+      ],
+      "mistakes": [
+        "一人 is read ひとり, not いちにん; 二人 is read ふたり.",
+        "Choose a counter that matches the object instead of using a number alone."
+      ],
+      "practices": [
+        {
+          "q": "Which counter is used for people?",
+          "explanation": "Use 人 to count people."
+        },
+        {
+          "q": "How do you count three sheets of paper?",
+          "explanation": "Use 枚 to count flat objects such as sheets of paper."
+        },
+        {
+          "q": "How is 二人 pronounced?",
+          "explanation": "二人 has the special reading ふたり."
+        }
+      ]
+    },
+    "ja.lesson.n4.giving-receiving": {
+      "topic": "Giving and receiving",
+      "title": "Use あげる, くれる and もらう",
+      "summary": "Describe exchanges of things from the appropriate person's point of view.",
+      "explanation": "Choose a giving or receiving verb according to whose viewpoint you are using. Use あげる when the speaker or someone on the speaker's side gives something to another person. Use くれる when someone gives something to the speaker or the speaker's side. Use もらう when the receiver is the subject of the sentence. More respectful forms include くださる and いただく.",
+      "points": [
+        "あげる: give something from the speaker's side to another person.",
+        "くれる: someone gives something to the speaker's side.",
+        "もらう: describe the event from the receiver's viewpoint.",
+        "くれる includes the viewpoint that the speaker's side receives a benefit."
+      ],
+      "examples": [
+        "I gave my younger sister a book.",
+        "My friend gave me a photograph.",
+        "I received a dictionary from my teacher."
+      ],
+      "mistakes": [
+        "Use くれる when something comes to the speaker's side; do not use it for every act of giving by another person.",
+        "あげる and もらう can describe the same exchange from different viewpoints."
+      ],
+      "practices": [
+        {
+          "q": "Which sentence says that a friend gave a book to you?",
+          "explanation": "Use くれる when someone gives something to the speaker."
+        },
+        {
+          "q": "Which sentence says that you gave flowers to your older sister?",
+          "explanation": "Use あげる when the speaker gives something to another person."
+        },
+        {
+          "q": "Which verb takes the receiver's viewpoint as its focus?",
+          "explanation": "もらう describes receiving from the receiver's viewpoint."
+        }
+      ]
+    },
+    "ja.lesson.n4.tari-tari": {
+      "topic": "Listing example activities",
+      "title": "Give examples of activities with たり～たりする",
+      "summary": "Use たり～たりする to mention several representative actions.",
+      "explanation": "The pattern たり～たりします lists examples of activities. Change each verb to its た-form, add り, and finish with します. The activities mentioned are examples and do not necessarily form a complete list. To describe examples of past activities, finish with しました.",
+      "points": [
+        "Change each verb to its た-form and add り.",
+        "Connect example activities with たり～たりします.",
+        "The list gives examples and may imply that other activities are also done.",
+        "For past activities, finish with しました."
+      ],
+      "examples": [
+        "On days off, I read books and watch films, among other things.",
+        "Yesterday, I did things such as cleaning and washing clothes.",
+        "At weekends, I do activities such as cooking and taking walks."
+      ],
+      "mistakes": [
+        "Use the た-form before たり, not the dictionary form.",
+        "たり～たり does not necessarily list every activity."
+      ],
+      "practices": [
+        {
+          "q": "What is the たり form of 読む?",
+          "explanation": "The た-form of 読む is 読んだ, so the たり form is 読んだり."
+        },
+        {
+          "q": "Which pattern lists several example activities?",
+          "explanation": "List the verbs as た-form + り and finish with します."
+        },
+        {
+          "q": "Which ending is used for examples of past activities?",
+          "explanation": "For past examples, finish the pattern with しました."
+        }
+      ]
+    },
+    "ja.lesson.n4.ability": {
+      "topic": "Ability and possibility",
+      "title": "Describe what you can do",
+      "summary": "Use ことができる to express ability or possibility.",
+      "explanation": "Add ことができます to the dictionary form of a verb to express ability or possibility politely. 泳ぐことができます means that someone is able to swim. With some nouns, ができます can also be used. Depending on the situation, できます can describe not only ability but also something being ready or completed.",
+      "points": [
+        "Verb dictionary form + ことができます.",
+        "The negative is ことができません.",
+        "Ask a question with ことができますか.",
+        "Use context to decide whether できます means ability or situational possibility."
+      ],
+      "examples": [
+        "I can have a simple conversation in Japanese.",
+        "Taking photographs is not allowed here.",
+        "Can you cook by yourself?"
+      ],
+      "mistakes": [
+        "Use the verb dictionary form before ことができます.",
+        "Do not confuse ability or possibility with an action that is simply a regular habit."
+      ],
+      "practices": [
+        {
+          "q": "How do you say that you can swim?",
+          "explanation": "Attach ことができます to the dictionary form 泳ぐ."
+        },
+        {
+          "q": "Which form politely says that something cannot be done?",
+          "explanation": "The polite negative is ことができません."
+        },
+        {
+          "q": "Which expression asks about someone's ability?",
+          "explanation": "ことができますか asks about ability or possibility."
+        }
+      ]
+    },
+    "ja.lesson.n4.opinions": {
+      "topic": "Opinions and reported thoughts",
+      "title": "Express your thoughts with と思います",
+      "summary": "Use a plain form followed by と思います to share an opinion or prediction.",
+      "explanation": "To express an opinion or prediction in a softer way, attach と思います to a plain form. Verbs and い-adjectives connect in their plain form. For affirmative nouns and な-adjectives, include だ: 便利だと思います and 学生だと思います. Even in an otherwise polite sentence, the quoted content may use the plain form.",
+      "points": [
+        "Verb plain form + と思います.",
+        "い-adjective plain form + と思います.",
+        "Affirmative nouns and な-adjectives use だと思います.",
+        "This pattern lets you share an opinion or prediction without stating it too forcefully."
+      ],
+      "examples": [
+        "I think it will rain tomorrow.",
+        "I think this shop is convenient.",
+        "I think he is a student."
+      ],
+      "mistakes": [
+        "For affirmative nouns and な-adjectives, normally include だ before と思います.",
+        "と思います introduces the speaker's thought; it does not guarantee that the statement is an objective fact."
+      ],
+      "practices": [
+        {
+          "q": "How do you express “I think it will be sunny tomorrow”?",
+          "explanation": "Use the plain form 晴れる before と思います."
+        },
+        {
+          "q": "What is the basic connection form for 便利です before と思います?",
+          "explanation": "The affirmative form of a な-adjective is 便利だと思います."
+        },
+        {
+          "q": "How do you connect 学生です to と思います?",
+          "explanation": "The affirmative noun form is 学生だと思います."
+        }
+      ]
     }
   },
   "zh": {
@@ -1046,6 +1221,181 @@ const japaneseLessonOutboundBatch = {
           "explanation": "「どちら」用于询问对方在两个选项中如何选择。"
         }
       ]
+    },
+    "ja.lesson.n4.counters": {
+      "topic": "助数词与数量",
+      "title": "表达数量与物品个数",
+      "summary": "练习常见日语助数词以及询问数量的方式。",
+      "explanation": "日语会根据所数事物的种类使用不同的助数词。一般较小的物品常用「個」，人数用「人」，扁平物品用「枚」。书本和细长物品等也各有相应的助数词。询问数量时，可以说「いくつ」「何人」「何枚」等。有些数字与助数词搭配时读音会发生变化。",
+      "points": [
+        "小物品：一個、二個。",
+        "人数：一人、二人、三人。",
+        "扁平物品：一枚、二枚。",
+        "询问数量：いくつ、何人、何枚。"
+      ],
+      "examples": [
+        "我买了三个苹果。",
+        "教室里有二十名学生。",
+        "请给我两张票。"
+      ],
+      "mistakes": [
+        "「一人」读作「ひとり」，不是「いちにん」；「二人」读作「ふたり」。",
+        "助数词要根据所数物品的类别选择，不能只说数字。"
+      ],
+      "practices": [
+        {
+          "q": "数人的助数词是哪一个？",
+          "explanation": "数人数时使用「人」。"
+        },
+        {
+          "q": "数三张纸时应该怎么说？",
+          "explanation": "数纸张等扁平物品时使用「枚」。"
+        },
+        {
+          "q": "「二人」的读音是哪一个？",
+          "explanation": "「二人」有特殊读音「ふたり」。"
+        }
+      ]
+    },
+    "ja.lesson.n4.giving-receiving": {
+      "topic": "授受表达",
+      "title": "使用「あげる」「くれる」和「もらう」",
+      "summary": "根据说话者的视角描述物品的给予与接受。",
+      "explanation": "表达物品交换时，要根据叙述视角选择动词。说话者或说话者一方的人把东西给别人时，使用「あげる」。别人把东西给说话者或说话者一方的人时，使用「くれる」。以接受者为主语叙述时，使用「もらう」。根据关系和敬意程度，还可以使用「くださる」「いただく」等形式。",
+      "points": [
+        "「あげる」：从说话者一方把东西给别人。",
+        "「くれる」：别人把东西给说话者一方。",
+        "「もらう」：以接受者的视角叙述。",
+        "「くれる」包含说话者一方得到帮助或好处的视角。"
+      ],
+      "examples": [
+        "我给妹妹一本书。",
+        "朋友给了我一张照片。",
+        "我从老师那里收到一本词典。"
+      ],
+      "mistakes": [
+        "当东西给到说话者一方时使用「くれる」；不能把它用于别人进行的所有给予行为。",
+        "「あげる」和「もらう」可以从不同视角描述同一次交换。"
+      ],
+      "practices": [
+        {
+          "q": "哪一个句子表示朋友把书给了你？",
+          "explanation": "别人把东西给说话者时使用「くれる」。"
+        },
+        {
+          "q": "哪一个句子表示你把花给了姐姐？",
+          "explanation": "说话者把东西给别人时使用「あげる」。"
+        },
+        {
+          "q": "哪一个动词以接受者的视角为重点？",
+          "explanation": "「もらう」从接受者的视角描述收到东西。"
+        }
+      ]
+    },
+    "ja.lesson.n4.tari-tari": {
+      "topic": "列举活动示例",
+      "title": "用「たり～たりする」列举多个动作",
+      "summary": "使用「たり～たりする」举出几种具有代表性的活动。",
+      "explanation": "「たり～たりします」用于列举活动示例。先将每个动词变为た形，再加上「り」，最后以「します」结尾。列出的动作只是示例，并不一定代表全部活动。描述过去做过的活动时，句末使用「しました」。",
+      "points": [
+        "先把动词变为た形，再加「り」。",
+        "用「たり～たりします」连接多个活动示例。",
+        "列举的是代表性活动，也可能还有其他活动。",
+        "描述过去的活动时，最后使用「しました」。"
+      ],
+      "examples": [
+        "休息日我会读书、看电影等。",
+        "昨天我做了打扫、洗衣服等事情。",
+        "周末我会做饭、散步等活动。"
+      ],
+      "mistakes": [
+        "「たり」前面要使用た形，不是辞书形。",
+        "「たり～たり」不一定列出所有活动。"
+      ],
+      "practices": [
+        {
+          "q": "「読む」的「たり」形式是哪一个？",
+          "explanation": "「読む」的た形是「読んだ」，因此たり形式是「読んだり」。"
+        },
+        {
+          "q": "列举多个活动示例的句型是哪一个？",
+          "explanation": "将动词变为た形加「り」来列举，最后使用「します」。"
+        },
+        {
+          "q": "表示过去活动示例时，句末使用哪一种形式？",
+          "explanation": "过去的活动示例以「しました」结尾。"
+        }
+      ]
+    },
+    "ja.lesson.n4.ability": {
+      "topic": "能力与可能性",
+      "title": "说明自己能够做的事情",
+      "summary": "使用「ことができる」表达能力或可能性。",
+      "explanation": "在动词辞书形后加「ことができます」，可以礼貌地表达能力或可能性。「泳ぐことができます」表示有能力游泳。有些名词也可以与「ができます」搭配。根据具体语境，「できます」不仅可以表示能力，也可以表示准备就绪或已经完成。",
+      "points": [
+        "动词辞书形＋「ことができます」。",
+        "否定形式是「ことができません」。",
+        "疑问形式是「ことができますか」。",
+        "根据语境判断「できます」表示能力还是实际条件允许。"
+      ],
+      "examples": [
+        "我能用日语进行简单的对话。",
+        "这里不能拍照。",
+        "你能一个人做饭吗？"
+      ],
+      "mistakes": [
+        "「ことができます」前面使用动词辞书形。",
+        "不要把能力或可能性与单纯的日常习惯混淆。"
+      ],
+      "practices": [
+        {
+          "q": "如何表达自己会游泳？",
+          "explanation": "在辞书形「泳ぐ」后加「ことができます」。"
+        },
+        {
+          "q": "礼貌地表示某事不能做的形式是哪一个？",
+          "explanation": "礼貌否定形式是「ことができません」。"
+        },
+        {
+          "q": "询问某人能力的表达是哪一个？",
+          "explanation": "「ことができますか」用于询问能力或可能性。"
+        }
+      ]
+    },
+    "ja.lesson.n4.opinions": {
+      "topic": "意见与引用",
+      "title": "用「と思います」表达想法与意见",
+      "summary": "使用普通形加「と思います」表达自己的看法或预测。",
+      "explanation": "想委婉地表达意见或预测时，在普通形后加「と思います」。动词和い形容词直接使用普通形连接。名词和な形容词的肯定形式要加「だ」，例如「便利だと思います」「学生だと思います」。即使整句话使用礼貌表达，被引用的内容也可能采用普通形。",
+      "points": [
+        "动词普通形＋「と思います」。",
+        "い形容词普通形＋「と思います」。",
+        "名词和な形容词肯定形使用「だと思います」。",
+        "这种句型可以较委婉地表达意见或预测，避免语气过于绝对。"
+      ],
+      "examples": [
+        "我认为明天会下雨。",
+        "我觉得这家店很方便。",
+        "我认为他是学生。"
+      ],
+      "mistakes": [
+        "名词和な形容词的肯定形式在「と思います」前通常要加「だ」。",
+        "「と思います」表示说话者的想法，并不保证内容是客观事实。"
+      ],
+      "practices": [
+        {
+          "q": "如何表达“我认为明天会晴天”？",
+          "explanation": "在「と思います」前使用普通形「晴れる」。"
+        },
+        {
+          "q": "「便利です」连接「と思います」时的基本形式是哪一个？",
+          "explanation": "な形容词的肯定连接形式是「便利だと思います」。"
+        },
+        {
+          "q": "「学生です」如何连接「と思います」？",
+          "explanation": "名词的肯定连接形式是「学生だと思います」。"
+        }
+      ]
     }
   },
   "ms": {
@@ -1568,6 +1918,181 @@ const japaneseLessonOutboundBatch = {
         {
           "q": "Ungkapan manakah meminta seseorang memilih antara dua perkara?",
           "explanation": "どちら digunakan untuk meminta seseorang memilih antara dua pilihan."
+        }
+      ]
+    },
+    "ja.lesson.n4.counters": {
+      "topic": "Penjodoh bilangan dan kuantiti",
+      "title": "Mengira benda dan bertanya jumlah",
+      "summary": "Berlatih menggunakan penjodoh bilangan bahasa Jepun yang lazim serta cara bertanya tentang kuantiti.",
+      "explanation": "Bahasa Jepun menggunakan penjodoh bilangan yang berbeza mengikut jenis benda yang dikira. Gunakan 個 untuk banyak benda kecil, 人 untuk orang dan 枚 untuk benda leper. Kategori lain seperti buku dan benda yang panjang mempunyai penjodoh bilangan tersendiri. Tanya jumlah dengan bentuk seperti いくつ, 何人 dan 何枚. Sebutan sesetengah nombor berubah mengikut penjodoh bilangan yang digunakan.",
+      "points": [
+        "Benda kecil: 一個, 二個.",
+        "Orang: 一人, 二人, 三人.",
+        "Benda leper: 一枚, 二枚.",
+        "Tanya jumlah dengan いくつ, 何人 atau 何枚."
+      ],
+      "examples": [
+        "Saya membeli tiga biji epal.",
+        "Terdapat dua puluh orang pelajar di dalam kelas.",
+        "Dua keping tiket, sila."
+      ],
+      "mistakes": [
+        "一人 disebut ひとり, bukannya いちにん; 二人 disebut ふたり.",
+        "Pilih penjodoh bilangan yang sesuai dengan benda yang dikira dan jangan gunakan nombor sahaja."
+      ],
+      "practices": [
+        {
+          "q": "Penjodoh bilangan manakah digunakan untuk mengira orang?",
+          "explanation": "Gunakan 人 untuk mengira orang."
+        },
+        {
+          "q": "Bagaimanakah hendak mengira tiga helai kertas?",
+          "explanation": "Gunakan 枚 untuk mengira benda leper seperti helaian kertas."
+        },
+        {
+          "q": "Bagaimanakah 二人 disebut?",
+          "explanation": "二人 mempunyai sebutan khas, iaitu ふたり."
+        }
+      ]
+    },
+    "ja.lesson.n4.giving-receiving": {
+      "topic": "Memberi dan menerima",
+      "title": "Menggunakan あげる, くれる dan もらう",
+      "summary": "Terangkan pertukaran barang berdasarkan sudut pandangan orang yang sesuai.",
+      "explanation": "Pilih kata kerja memberi atau menerima mengikut sudut pandangan yang digunakan. Gunakan あげる apabila penutur atau seseorang daripada pihak penutur memberikan sesuatu kepada orang lain. Gunakan くれる apabila seseorang memberikan sesuatu kepada penutur atau pihak penutur. Gunakan もらう apabila penerima menjadi subjek ayat. Bentuk yang lebih hormat termasuk くださる dan いただく.",
+      "points": [
+        "あげる: memberikan sesuatu daripada pihak penutur kepada orang lain.",
+        "くれる: seseorang memberikan sesuatu kepada pihak penutur.",
+        "もらう: menerangkan peristiwa daripada sudut pandangan penerima.",
+        "くれる membawa sudut pandangan bahawa pihak penutur menerima manfaat."
+      ],
+      "examples": [
+        "Saya memberikan sebuah buku kepada adik perempuan saya.",
+        "Rakan saya memberikan sekeping gambar kepada saya.",
+        "Saya menerima sebuah kamus daripada guru saya."
+      ],
+      "mistakes": [
+        "Gunakan くれる apabila sesuatu diberikan kepada pihak penutur; jangan gunakannya untuk semua perbuatan memberi oleh orang lain.",
+        "あげる dan もらう boleh menerangkan pertukaran yang sama daripada sudut pandangan yang berbeza."
+      ],
+      "practices": [
+        {
+          "q": "Ayat manakah menyatakan bahawa rakan memberikan sebuah buku kepada anda?",
+          "explanation": "Gunakan くれる apabila seseorang memberikan sesuatu kepada penutur."
+        },
+        {
+          "q": "Ayat manakah menyatakan bahawa anda memberikan bunga kepada kakak?",
+          "explanation": "Gunakan あげる apabila penutur memberikan sesuatu kepada orang lain."
+        },
+        {
+          "q": "Kata kerja manakah menumpukan sudut pandangan penerima?",
+          "explanation": "もらう menerangkan penerimaan daripada sudut pandangan penerima."
+        }
+      ]
+    },
+    "ja.lesson.n4.tari-tari": {
+      "topic": "Menyenaraikan contoh aktiviti",
+      "title": "Memberikan contoh aktiviti dengan たり～たりする",
+      "summary": "Gunakan たり～たりする untuk menyebut beberapa contoh perbuatan.",
+      "explanation": "Pola たり～たりします digunakan untuk menyenaraikan contoh aktiviti. Tukarkan setiap kata kerja kepada bentuk た, tambahkan り, kemudian akhiri dengan します. Aktiviti yang disebut ialah contoh dan tidak semestinya senarai yang lengkap. Untuk menerangkan contoh aktiviti lampau, akhiri ayat dengan しました.",
+      "points": [
+        "Tukarkan setiap kata kerja kepada bentuk た dan tambahkan り.",
+        "Sambungkan contoh aktiviti dengan たり～たりします.",
+        "Senarai itu memberikan contoh dan mungkin membayangkan aktiviti lain juga dilakukan.",
+        "Untuk aktiviti lampau, akhiri dengan しました."
+      ],
+      "examples": [
+        "Pada hari cuti, saya membaca buku, menonton filem dan melakukan aktiviti lain.",
+        "Semalam, saya melakukan perkara seperti mengemas dan membasuh pakaian.",
+        "Pada hujung minggu, saya melakukan aktiviti seperti memasak dan berjalan-jalan."
+      ],
+      "mistakes": [
+        "Gunakan bentuk た sebelum たり, bukannya bentuk kamus.",
+        "たり～たり tidak semestinya menyenaraikan semua aktiviti."
+      ],
+      "practices": [
+        {
+          "q": "Apakah bentuk たり bagi 読む?",
+          "explanation": "Bentuk た bagi 読む ialah 読んだ, jadi bentuk たり ialah 読んだり."
+        },
+        {
+          "q": "Pola manakah menyenaraikan beberapa contoh aktiviti?",
+          "explanation": "Senaraikan kata kerja dalam bentuk た + り dan akhiri dengan します."
+        },
+        {
+          "q": "Bentuk akhir manakah digunakan untuk contoh aktiviti lampau?",
+          "explanation": "Untuk contoh lampau, akhiri pola dengan しました."
+        }
+      ]
+    },
+    "ja.lesson.n4.ability": {
+      "topic": "Keupayaan dan kemungkinan",
+      "title": "Menerangkan perkara yang boleh dilakukan",
+      "summary": "Gunakan ことができる untuk menyatakan keupayaan atau kemungkinan.",
+      "explanation": "Tambahkan ことができます selepas kata kerja bentuk kamus untuk menyatakan keupayaan atau kemungkinan dengan sopan. 泳ぐことができます bermaksud seseorang boleh berenang. Bagi sesetengah kata nama, ができます juga boleh digunakan. Bergantung pada keadaan, できます bukan sahaja bermaksud mempunyai keupayaan, malah boleh menerangkan sesuatu yang sudah siap atau tersedia.",
+      "points": [
+        "Kata kerja bentuk kamus + ことができます.",
+        "Bentuk negatif ialah ことができません.",
+        "Bentuk soalan ialah ことができますか.",
+        "Gunakan konteks untuk menentukan sama ada できます bermaksud keupayaan atau kemungkinan berdasarkan keadaan."
+      ],
+      "examples": [
+        "Saya boleh berbual ringkas dalam bahasa Jepun.",
+        "Mengambil gambar tidak dibenarkan di sini.",
+        "Bolehkah anda memasak seorang diri?"
+      ],
+      "mistakes": [
+        "Gunakan kata kerja bentuk kamus sebelum ことができます.",
+        "Jangan kelirukan keupayaan atau kemungkinan dengan tabiat yang dilakukan secara biasa."
+      ],
+      "practices": [
+        {
+          "q": "Bagaimanakah hendak menyatakan bahawa anda boleh berenang?",
+          "explanation": "Tambahkan ことができます selepas bentuk kamus 泳ぐ."
+        },
+        {
+          "q": "Bentuk manakah menyatakan dengan sopan bahawa sesuatu tidak boleh dilakukan?",
+          "explanation": "Bentuk negatif yang sopan ialah ことができません."
+        },
+        {
+          "q": "Ungkapan manakah bertanya tentang keupayaan seseorang?",
+          "explanation": "ことができますか bertanya tentang keupayaan atau kemungkinan."
+        }
+      ]
+    },
+    "ja.lesson.n4.opinions": {
+      "topic": "Pendapat dan pemikiran yang dipetik",
+      "title": "Menyatakan pendapat dengan と思います",
+      "summary": "Gunakan bentuk biasa diikuti と思います untuk menyampaikan pendapat atau ramalan.",
+      "explanation": "Untuk menyampaikan pendapat atau ramalan dengan lebih lembut, tambahkan と思います selepas bentuk biasa. Kata kerja dan kata adjektif い disambungkan dalam bentuk biasa. Bagi kata nama dan kata adjektif な yang positif, sertakan だ: 便利だと思います dan 学生だと思います. Dalam ayat yang keseluruhannya sopan, bahagian yang dipetik juga boleh menggunakan bentuk biasa.",
+      "points": [
+        "Kata kerja bentuk biasa + と思います.",
+        "Kata adjektif い bentuk biasa + と思います.",
+        "Kata nama dan kata adjektif な positif menggunakan だと思います.",
+        "Pola ini membolehkan pendapat atau ramalan disampaikan tanpa nada yang terlalu tegas."
+      ],
+      "examples": [
+        "Saya rasa esok akan hujan.",
+        "Saya rasa kedai ini mudah digunakan.",
+        "Saya rasa dia seorang pelajar."
+      ],
+      "mistakes": [
+        "Bagi kata nama dan kata adjektif な positif, biasanya sertakan だ sebelum と思います.",
+        "と思います memperkenalkan pemikiran penutur dan tidak menjamin bahawa kenyataan itu fakta objektif."
+      ],
+      "practices": [
+        {
+          "q": "Bagaimanakah hendak menyatakan “Saya rasa esok cuaca akan cerah”?",
+          "explanation": "Gunakan bentuk biasa 晴れる sebelum と思います."
+        },
+        {
+          "q": "Apakah bentuk sambungan asas bagi 便利です sebelum と思います?",
+          "explanation": "Bentuk positif kata adjektif な ialah 便利だと思います."
+        },
+        {
+          "q": "Bagaimanakah 学生です disambungkan kepada と思います?",
+          "explanation": "Bentuk positif kata nama ialah 学生だと思います."
         }
       ]
     }
