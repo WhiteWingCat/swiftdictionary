@@ -1,4 +1,5 @@
 import test from "node:test";
+import vm from "node:vm";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {validateJapaneseLessons} from "../scripts/japanese/validate-japanese-lessons.mjs";
@@ -113,6 +114,29 @@ test("Japanese source lessons preserve the corrected grammar distinctions",()=>{
  assert.ok(ue.examples[2].phrase.includes("仕事のうえで"));
  assert.ok(!ue.examples[2].phrase.includes("費用のうえで"));
  assert.ok(itaru.explanation.includes("動詞の辞書形＋「に至る」"));
+});
+
+test("Japanese preview activation is blocked on Production and opt-in on branch previews",()=>{
+ const source=fs.readFileSync("js/core/language-registry.js","utf8");
+ const snapshot=(hostname,search)=>{
+  const window={location:{hostname,search}};
+  vm.runInNewContext(source,{window,URLSearchParams,Map,Object,String,TypeError,RangeError});
+  return window.SWIFT_LANGUAGE_REGISTRY.get("ja");
+ };
+ const production=snapshot("swiftdictionary.pages.dev","?swiftJapaneseLessonsPreview=1");
+ const branchWithoutOptIn=snapshot("u4-0-japanese-expansion.swiftdictionary.pages.dev","");
+ const preview=snapshot("u4-0-japanese-expansion.swiftdictionary.pages.dev","?swiftJapaneseLessonsPreview=1");
+ assert.equal(production.status,"inactive");
+ assert.equal(production.capabilities.lessons,false);
+ assert.equal(branchWithoutOptIn.status,"inactive");
+ assert.equal(preview.status,"active");
+ assert.equal(preview.capabilities.learningCourse,true);
+ assert.equal(preview.capabilities.lessons,true);
+ assert.equal(preview.capabilities.dictionary,false);
+ assert.equal(preview.capabilities.dailyLearning,false);
+ assert.equal(preview.capabilities.quiz,false);
+ assert.equal(manifest.packages.lessons.stagingPreview.mode,"read-only");
+ assert.equal(manifest.packages.lessons.stagingPreview.accountProgressWrites,false);
 });
 
 test("Japanese Lessons preview is explicit, non-production and read-only",()=>{
