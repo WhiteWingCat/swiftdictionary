@@ -99,7 +99,7 @@ test("Japanese outbound runtime combines existing and new detail translations wi
 });
 
 test("Japanese Lessons runtime and content loader apply outbound target overlays without replacing source options",()=>{
-  assert.match(contentLoader,/data\/japanese-lessons-u4\.0-translations\.js\?v=4\.0\.0-ja-outbound1/);
+  assert.match(contentLoader,/data\/japanese-lessons-u4\.0-translations\.js\?v=4\.0\.0-ja-outbound2/);
   assert.match(lessonsRuntime,/SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET\?\.\[translationLanguage\]/);
   assert.match(lessonsRuntime,/SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET\?\.\[translationLanguage\]/);
   assert.match(lessonsRuntime,/japaneseOutbound\?\.practices/);
