@@ -8,9 +8,9 @@
     "ms"
   ],
   "coverage": {
-    "lessons": 40,
+    "lessons": 45,
     "targets": 3,
-    "translatedLessonDetails": 120,
+    "translatedLessonDetails": 135,
     "fields": [
       "topic",
       "title",
@@ -4263,6 +4263,529 @@
           {
             "q": "Bagaimanakah hendak membuat kesimpulan bahawa kereta api yang berhenti menyebabkan seseorang lewat?",
             "explanation": "遅れたわけですね menunjukkan bahawa sebab itu menerangkan hasilnya."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.even-if": {
+      "en": {
+        "topic": "Concessive conditions",
+        "title": "Use たとえ～ても for “even if”",
+        "summary": "Show that a result or intention stays the same despite a condition.",
+        "explanation": "たとえ～ても introduces a hypothetical condition that does not change the result or the speaker's intention. Use the て-form for verbs and い-adjectives; nouns and な-adjectives commonly use でも.",
+        "points": [
+          "Even if it rains, the match will go ahead.",
+          "Even if it is expensive, I will buy it if I need it.",
+          "Even if I am alone, I will keep trying."
+        ],
+        "examples": [
+          "Even if it rains, the match will be held.",
+          "Even if it is difficult, I will keep trying until the end.",
+          "Even a little practice every day is worthwhile."
+        ],
+        "mistakes": [
+          "い-adjectives use くても, as in 高くても.",
+          "Nouns and な-adjectives use でも."
+        ],
+        "practices": [
+          {
+            "q": "What is the natural continuation of たとえ寒い?",
+            "explanation": "An い-adjective uses くても."
+          },
+          {
+            "q": "How do you connect the noun 学生?",
+            "explanation": "A noun connects with でも."
+          },
+          {
+            "q": "Which sentence shows that a condition does not change the intention?",
+            "explanation": "たとえ～ても means the result or intention stays the same despite the condition."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "让步条件",
+        "title": "用「たとえ～ても」表达“即使……”",
+        "summary": "说明即使出现某种条件，结果或意愿也不会改变。",
+        "explanation": "「たとえ～ても」表示即使假设某个条件成立，后面的结果或意愿仍然不变。动词和い形容词使用て形连接；名词和な形容词通常使用「でも」。",
+        "points": [
+          "即使下雨，比赛也会举行。",
+          "即使很贵，如果需要我也会买。",
+          "即使只有一个人，我也会坚持到最后。"
+        ],
+        "examples": [
+          "即使下雨，比赛也会照常举行。",
+          "即使很难，我也会坚持挑战到最后。",
+          "即使每天只练习一点也有价值。"
+        ],
+        "mistakes": [
+          "い形容词使用「くても」，例如「高くても」。",
+          "名词和な形容词使用「でも」。"
+        ],
+        "practices": [
+          {
+            "q": "「たとえ寒い」后面自然接哪一个形式？",
+            "explanation": "い形容词使用「くても」。"
+          },
+          {
+            "q": "名词「学生」应该如何连接？",
+            "explanation": "名词后接「でも」。"
+          },
+          {
+            "q": "哪一个句子表示条件不会改变意愿？",
+            "explanation": "「たとえ～ても」表示即使有某种条件，结果或意愿仍不改变。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Syarat konsesif",
+        "title": "Menggunakan たとえ～ても untuk maksud “walaupun”",
+        "summary": "Tunjukkan bahawa hasil atau niat tidak berubah walaupun sesuatu syarat berlaku.",
+        "explanation": "たとえ～ても memperkenalkan syarat andaian yang tidak mengubah hasil atau niat penutur. Gunakan bentuk て bagi kata kerja dan kata adjektif い; kata nama dan kata adjektif な lazimnya menggunakan でも.",
+        "points": [
+          "Walaupun hujan, perlawanan tetap diteruskan.",
+          "Walaupun mahal, saya akan membelinya jika perlu.",
+          "Walaupun bersendirian, saya akan terus berusaha."
+        ],
+        "examples": [
+          "Walaupun hujan, perlawanan akan tetap diadakan.",
+          "Walaupun sukar, saya akan terus mencuba hingga akhir.",
+          "Berlatih sedikit setiap hari tetap bermanfaat."
+        ],
+        "mistakes": [
+          "Kata adjektif い menggunakan くても, seperti 高くても.",
+          "Kata nama dan kata adjektif な menggunakan でも."
+        ],
+        "practices": [
+          {
+            "q": "Apakah sambungan semula jadi bagi たとえ寒い?",
+            "explanation": "Kata adjektif い menggunakan くても."
+          },
+          {
+            "q": "Bagaimanakah kata nama 学生 disambungkan?",
+            "explanation": "Kata nama disambungkan dengan でも."
+          },
+          {
+            "q": "Ayat manakah menunjukkan bahawa syarat tidak mengubah niat?",
+            "explanation": "たとえ～ても bermaksud hasil atau niat kekal sama walaupun syarat berlaku."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.proportional-change": {
+      "en": {
+        "topic": "Related changes",
+        "title": "Use につれて to describe changes that develop together",
+        "summary": "Explain how one change happens alongside another gradual change.",
+        "explanation": "につれて describes two changes that progress together. It follows a verb in dictionary form or a noun. It is suitable for gradual trends, such as 年を取るにつれて考え方が変わる (as people get older, their way of thinking changes).",
+        "points": [
+          "As people get older, their way of thinking changes.",
+          "As the temperature rises, the ice melts.",
+          "As the town develops, its population increases."
+        ],
+        "examples": [
+          "As I study Japanese, I become more interested in Japanese culture.",
+          "As I get older, I have started waking up earlier.",
+          "As experience grows, confidence increases."
+        ],
+        "mistakes": [
+          "につれて is used for linked or gradual changes, not usually a single one-time event.",
+          "Use the dictionary form of the verb before につれて."
+        ],
+        "practices": [
+          {
+            "q": "Which sentence shows confidence increasing with experience?",
+            "explanation": "につれて describes two changes progressing together."
+          },
+          {
+            "q": "What naturally follows 年を取る?",
+            "explanation": "Use につれて after the dictionary form 年を取る."
+          },
+          {
+            "q": "What is the basic meaning of につれて?",
+            "explanation": "It expresses a change that accompanies another change."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "同步变化",
+        "title": "用「につれて」表达伴随发生的变化",
+        "summary": "说明一种变化发展时，另一种变化也随之发展。",
+        "explanation": "「につれて」表示一种变化逐渐发展时，另一种变化也同步发生。前面接动词辞书形或名词，适合描述逐渐形成的趋势，例如「年を取るにつれて、考え方が変わります」。",
+        "points": [
+          "随着年龄增长，想法会发生变化。",
+          "随着气温升高，冰会融化。",
+          "随着城镇发展，人口也增加。"
+        ],
+        "examples": [
+          "随着学习日语，我对日本文化也越来越感兴趣。",
+          "随着年龄增长，我开始习惯早起。",
+          "随着经验增加，自信也会增强。"
+        ],
+        "mistakes": [
+          "「につれて」用于相互关联的渐进变化，通常不用于一次性的单独事件。",
+          "「につれて」前面的动词使用辞书形。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个句子表示经验增加时自信也会增强？",
+            "explanation": "「につれて」表示两种变化同步发展。"
+          },
+          {
+            "q": "「年を取る」后面自然接哪一个表达？",
+            "explanation": "「年を取る」使用辞书形连接「につれて」。"
+          },
+          {
+            "q": "「につれて」的基本意思是什么？",
+            "explanation": "它表示伴随另一种变化而发生的变化。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Perubahan yang berkaitan",
+        "title": "Menggunakan につれて untuk menerangkan perubahan bersama",
+        "summary": "Terangkan bagaimana satu perubahan berlaku seiring dengan perubahan beransur-ansur yang lain.",
+        "explanation": "につれて menerangkan dua perubahan yang berkembang bersama. Bentuk ini mengikuti kata kerja bentuk kamus atau kata nama dan sesuai untuk menerangkan kecenderungan beransur-ansur, seperti 年を取るにつれて考え方が変わる (semakin meningkat usia, semakin berubah cara berfikir).",
+        "points": [
+          "Apabila usia meningkat, cara berfikir berubah.",
+          "Apabila suhu meningkat, ais mencair.",
+          "Apabila bandar berkembang, jumlah penduduk bertambah."
+        ],
+        "examples": [
+          "Semakin saya belajar bahasa Jepun, semakin saya berminat dengan budayanya.",
+          "Apabila semakin berusia, saya mula bangun lebih awal.",
+          "Apabila pengalaman bertambah, keyakinan turut meningkat."
+        ],
+        "mistakes": [
+          "につれて digunakan untuk perubahan berkaitan yang berlaku secara beransur-ansur, bukan biasanya satu kejadian sekali sahaja.",
+          "Gunakan kata kerja bentuk kamus sebelum につれて."
+        ],
+        "practices": [
+          {
+            "q": "Ayat manakah menunjukkan keyakinan meningkat bersama pengalaman?",
+            "explanation": "につれて menerangkan dua perubahan yang berkembang bersama."
+          },
+          {
+            "q": "Apakah sambungan semula jadi selepas 年を取る?",
+            "explanation": "Gunakan bentuk kamus 年を取る sebelum につれて."
+          },
+          {
+            "q": "Apakah maksud asas につれて?",
+            "explanation": "Pola ini menyatakan perubahan yang berlaku seiring dengan perubahan lain."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n3.in-other-words": {
+      "en": {
+        "topic": "Summarising and rephrasing",
+        "title": "Use ということだ to explain or summarise information",
+        "summary": "Restate information, draw a conclusion or report what you have heard.",
+        "explanation": "ということだ can summarise or explain the preceding information and can also report information heard from another source. It can restate a conclusion, as in つまり、来週は休みということです (in other words, next week is a holiday). The exact function depends on context.",
+        "points": [
+          "Use ということだ to summarise information.",
+          "It can introduce a rephrased conclusion.",
+          "It can also report information heard from someone else.",
+          "The quoted content normally uses plain form."
+        ],
+        "examples": [
+          "Pressing this button means the power will turn off.",
+          "So the application deadline is tomorrow, right?",
+          "The news says that prices will change next month."
+        ],
+        "mistakes": [
+          "Context determines whether ということだ is summarising or reporting information.",
+          "Use plain form in the quoted content."
+        ],
+        "practices": [
+          {
+            "q": "Which expression summarises the preceding explanation?",
+            "explanation": "ということです can summarise or restate information."
+          },
+          {
+            "q": "How do you report that prices will change?",
+            "explanation": "Attach ということです to the plain form of the reported content."
+          },
+          {
+            "q": "What are the main functions of ということだ?",
+            "explanation": "It is used for explanation, summary and reported information."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "说明与转述",
+        "title": "用「ということだ」总结或转述信息",
+        "summary": "通过改述、总结或转述听到的内容来说明信息。",
+        "explanation": "「ということだ」可以总结或解释前面的内容，也可以转述从其他来源听到的信息。例如「つまり、来週は休みということです」表示“也就是说，下周放假”。具体功能要根据上下文判断。",
+        "points": [
+          "用「ということだ」总结信息。",
+          "可以用来改述结论。",
+          "也可以转述从别人那里听到的信息。",
+          "被引用的内容通常使用普通形。"
+        ],
+        "examples": [
+          "按下这个按钮，电源就会关闭。",
+          "也就是说，申请截止日期是明天，对吗？",
+          "新闻说从下个月开始价格会改变。"
+        ],
+        "mistakes": [
+          "要根据语境判断「ということだ」是在总结还是转述信息。",
+          "引用内容使用普通形。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达用于总结前面的说明？",
+            "explanation": "「ということです」可以总结或改述信息。"
+          },
+          {
+            "q": "如何转述价格将要改变的信息？",
+            "explanation": "在被转述内容的普通形后加「ということです」。"
+          },
+          {
+            "q": "「ということだ」有哪些主要功能？",
+            "explanation": "它用于说明、总结和转述信息。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Rumusan dan ungkapan semula",
+        "title": "Menggunakan ということだ untuk menerangkan atau merumuskan maklumat",
+        "summary": "Nyatakan semula maklumat, buat kesimpulan atau laporkan perkara yang didengar.",
+        "explanation": "ということだ boleh merumuskan atau menerangkan maklumat sebelumnya dan juga melaporkan maklumat yang didengar daripada sumber lain. Bentuk ini boleh menyatakan semula kesimpulan, seperti つまり、来週は休みということです (maksudnya, minggu hadapan ialah cuti). Fungsinya bergantung pada konteks.",
+        "points": [
+          "Gunakan ということだ untuk merumuskan maklumat.",
+          "Ia boleh memperkenalkan kesimpulan yang dinyatakan semula.",
+          "Ia juga boleh melaporkan maklumat yang didengar daripada orang lain.",
+          "Kandungan yang dipetik biasanya menggunakan bentuk biasa."
+        ],
+        "examples": [
+          "Menekan butang ini bermaksud kuasa akan dimatikan.",
+          "Jadi, tarikh akhir permohonan ialah esok, betul?",
+          "Berita mengatakan bahawa harga akan berubah mulai bulan hadapan."
+        ],
+        "mistakes": [
+          "Konteks menentukan sama ada ということだ merumuskan atau melaporkan maklumat.",
+          "Gunakan bentuk biasa dalam kandungan yang dipetik."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah merumuskan penerangan sebelumnya?",
+            "explanation": "ということです boleh merumuskan atau menyatakan semula maklumat."
+          },
+          {
+            "q": "Bagaimanakah hendak melaporkan bahawa harga akan berubah?",
+            "explanation": "Sambungkan ということです kepada bentuk biasa kandungan yang dilaporkan."
+          },
+          {
+            "q": "Apakah fungsi utama ということだ?",
+            "explanation": "Ia digunakan untuk penerangan, rumusan dan maklumat yang dilaporkan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.although": {
+      "en": {
+        "topic": "Concession and contrast",
+        "title": "Use ものの to present an unexpected result",
+        "summary": "Acknowledge one fact and then explain a result that differs from expectations.",
+        "explanation": "ものの is a formal contrast expression similar to “although” or “but”. It acknowledges the first fact and then presents an outcome that differs from expectations. It commonly follows a plain form; nouns and な-adjectives can use であるものの.",
+        "points": [
+          "I obtained the qualification, but have not used it at work.",
+          "Although it is convenient, the service is expensive.",
+          "Although I read the explanation, I did not understand it."
+        ],
+        "examples": [
+          "I bought a new computer, but I am not used to using it yet.",
+          "Although this method is simple, it takes time.",
+          "Although I made a reservation, I do not know whether I can go."
+        ],
+        "mistakes": [
+          "ものの acknowledges the first fact rather than denying it.",
+          "Check the connection form for nouns and な-adjectives, such as 便利なものの or 学生であるものの."
+        ],
+        "practices": [
+          {
+            "q": "Which sentence means “I bought it, but I do not use it”?",
+            "explanation": "ものの acknowledges the first fact and introduces a contrasting result."
+          },
+          {
+            "q": "How does a な-adjective connect to ものの?",
+            "explanation": "A な-adjective connects as 便利なものの."
+          },
+          {
+            "q": "What is the main function of ものの?",
+            "explanation": "ものの expresses concession or contrast."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "让步与转折",
+        "title": "用「ものの」说明与预期不同的情况",
+        "summary": "承认前面的事实，同时说明后续结果与预期不同。",
+        "explanation": "「ものの」是较正式的转折表达，接近“虽然……但是……”。它先承认前面的事实，再说明与预期不同的结果。通常接普通形；名词和な形容词可以使用「であるものの」等形式。",
+        "points": [
+          "虽然取得了资格，但工作中还没有机会使用。",
+          "虽然方便，但费用很高。",
+          "虽然读了说明，但还是不太明白。"
+        ],
+        "examples": [
+          "虽然买了新电脑，但还不习惯使用。",
+          "虽然这种方法简单，但很花时间。",
+          "虽然预约了，但还不确定能不能去。"
+        ],
+        "mistakes": [
+          "「ものの」承认前面的事实，而不是否定它。",
+          "注意名词和な形容词的连接形式，例如「便利なものの」「学生であるものの」。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个句子表示“买了，但没有使用”？",
+            "explanation": "「ものの」承认前面的事实，并引出相反或不同的结果。"
+          },
+          {
+            "q": "な形容词如何连接「ものの」？",
+            "explanation": "な形容词使用「便利なものの」连接。"
+          },
+          {
+            "q": "「ものの」的主要作用是什么？",
+            "explanation": "「ものの」表示让步或转折。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Konsesi dan pertentangan",
+        "title": "Menggunakan ものの untuk menyatakan hasil yang tidak dijangka",
+        "summary": "Akui satu fakta sebelum menerangkan hasil yang berbeza daripada jangkaan.",
+        "explanation": "ものの ialah ungkapan pertentangan yang lebih formal, hampir sama dengan “walaupun” atau “namun”. Ungkapan ini mengakui fakta pertama dan kemudian menyatakan hasil yang berbeza daripada jangkaan. Biasanya ia mengikuti bentuk biasa; kata nama dan kata adjektif な boleh menggunakan であるものの.",
+        "points": [
+          "Saya memperoleh kelayakan itu, tetapi belum menggunakannya di tempat kerja.",
+          "Walaupun mudah, perkhidmatan itu mahal.",
+          "Walaupun membaca penerangan, saya masih tidak faham."
+        ],
+        "examples": [
+          "Saya membeli komputer baharu, tetapi masih belum biasa menggunakannya.",
+          "Walaupun kaedah ini mudah, ia mengambil masa.",
+          "Walaupun sudah membuat tempahan, saya tidak pasti sama ada dapat pergi."
+        ],
+        "mistakes": [
+          "ものの mengakui fakta pertama dan bukannya menafikannya.",
+          "Semak sambungan kata nama dan kata adjektif な seperti 便利なものの atau 学生であるものの."
+        ],
+        "practices": [
+          {
+            "q": "Ayat manakah bermaksud “Saya membelinya tetapi tidak menggunakannya”?",
+            "explanation": "ものの mengakui fakta pertama dan memperkenalkan hasil yang bertentangan."
+          },
+          {
+            "q": "Bagaimanakah kata adjektif な disambungkan kepada ものの?",
+            "explanation": "Kata adjektif な disambungkan sebagai 便利なものの."
+          },
+          {
+            "q": "Apakah fungsi utama ものの?",
+            "explanation": "ものの menyatakan konsesi atau pertentangan."
+          }
+        ]
+      }
+    },
+    "ja.lesson.n2.not-necessarily": {
+      "en": {
+        "topic": "Partial negation",
+        "title": "Use とは限らない to show exceptions",
+        "summary": "Explain that a general belief or tendency is not true in every case.",
+        "explanation": "とは限らない means that something is not necessarily true. It is a partial negation: it allows for exceptions rather than denying the idea completely. For example, 高い物が必ず良いとは限りません means that expensive things are not always good.",
+        "points": [
+          "とは限らない means “not necessarily”.",
+          "It allows for exceptions to a general belief.",
+          "It is a partial negation, not a complete denial."
+        ],
+        "examples": [
+          "Practising every day does not always guarantee improvement.",
+          "Living abroad does not mean that you know all of the local culture.",
+          "A cheap product is not necessarily poor quality."
+        ],
+        "mistakes": [
+          "とは限らない does not mean that something is always false.",
+          "必ず can emphasise the idea that a general rule has exceptions."
+        ],
+        "practices": [
+          {
+            "q": "Which expression means “not necessarily successful”?",
+            "explanation": "とは限らない means that success is not guaranteed."
+          },
+          {
+            "q": "How do you avoid saying that expensive things are always good?",
+            "explanation": "Use it to show that a general tendency has exceptions."
+          },
+          {
+            "q": "What does とは限らない mean?",
+            "explanation": "It means “not necessarily true”, a partial negation."
+          }
+        ]
+      },
+      "zh": {
+        "topic": "部分否定",
+        "title": "用「とは限らない」说明并非总是如此",
+        "summary": "说明一般看法或趋势并不适用于所有情况。",
+        "explanation": "「とは限らない」表示某件事不一定正确。它属于部分否定，说明存在例外，而不是完全否定原来的观点。例如「高い物が必ず良いとは限りません」表示贵的东西不一定都好。",
+        "points": [
+          "「とは限らない」表示“不一定”。",
+          "它说明一般观点也可能存在例外。",
+          "它是部分否定，不是完全否定。"
+        ],
+        "examples": [
+          "每天练习也不一定保证进步。",
+          "在国外生活也不代表了解当地所有文化。",
+          "便宜的商品不一定质量差。"
+        ],
+        "mistakes": [
+          "「とは限らない」并不是说某件事永远不成立。",
+          "「必ず」可以强调一般规则存在例外。"
+        ],
+        "practices": [
+          {
+            "q": "哪一个表达表示“不一定成功”？",
+            "explanation": "「とは限らない」表示成功并非有保证。"
+          },
+          {
+            "q": "如何表达贵的东西并不总是好？",
+            "explanation": "用它说明一般趋势可能存在例外。"
+          },
+          {
+            "q": "「とは限らない」是什么意思？",
+            "explanation": "它表示“不一定正确”，属于部分否定。"
+          }
+        ]
+      },
+      "ms": {
+        "topic": "Penafian separa",
+        "title": "Menggunakan とは限らない untuk menunjukkan pengecualian",
+        "summary": "Terangkan bahawa kepercayaan atau kecenderungan umum tidak benar dalam setiap keadaan.",
+        "explanation": "とは限らない bermaksud sesuatu tidak semestinya benar. Ini ialah penafian separa yang membenarkan pengecualian dan bukannya menafikan idea itu sepenuhnya. Contohnya, 高い物が必ず良いとは限りません bermaksud barang mahal tidak semestinya baik.",
+        "points": [
+          "とは限らない bermaksud “tidak semestinya”.",
+          "Ia membenarkan pengecualian kepada kepercayaan umum.",
+          "Ia ialah penafian separa, bukan penafian sepenuhnya."
+        ],
+        "examples": [
+          "Berlatih setiap hari tidak semestinya menjamin peningkatan.",
+          "Tinggal di luar negara tidak bermaksud anda mengetahui semua budaya tempatan.",
+          "Produk murah tidak semestinya berkualiti rendah."
+        ],
+        "mistakes": [
+          "とは限らない tidak bermaksud sesuatu sentiasa salah.",
+          "必ず boleh menekankan bahawa peraturan umum mempunyai pengecualian."
+        ],
+        "practices": [
+          {
+            "q": "Ungkapan manakah bermaksud “tidak semestinya berjaya”?",
+            "explanation": "とは限らない bermaksud kejayaan tidak dijamin."
+          },
+          {
+            "q": "Bagaimanakah hendak menyatakan bahawa barang mahal tidak semestinya baik?",
+            "explanation": "Gunakannya untuk menunjukkan bahawa kecenderungan umum mempunyai pengecualian."
+          },
+          {
+            "q": "Apakah maksud とは限らない?",
+            "explanation": "Maksudnya “tidak semestinya benar”, iaitu penafian separa."
           }
         ]
       }
