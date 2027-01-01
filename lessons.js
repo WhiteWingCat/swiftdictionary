@@ -8,6 +8,7 @@
 // Update 2.2.0 Lessons Foundation
     const lessonMs=()=>window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
     const lessonJa=()=>window.SWIFT_LESSON_TRANSLATIONS_JA||{en:{},zh:{},ms:{}};
+    const isJapaneseLessonsPreview=()=>course==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true;
     const lessonMsPractice=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
     const lessonMsRecord=x=>lessonMs()[isChineseCourse()?"zh":"en"]?.[x.id]||null;
     const lessonJaRecord=x=>lessonJa()[course]?.[x.id]||null;
@@ -177,7 +178,7 @@ function lessonTopicText(x){
   return lessonRenderText(lessonField(x,"topic"));
 }
 async function loadLessonProgress(){
-      if(!currentUser||!supabaseClient){ls.progress=[];return;}
+      if(isJapaneseLessonsPreview()||!currentUser||!supabaseClient){ls.progress=[];return;}
       const {data,error}=await supabaseClient.from("lesson_progress")
         .select("learning_language,difficulty,lesson_id,status,started_at,completed_at,updated_at")
         .eq("user_id",currentUser.id).eq("learning_language",course);
@@ -199,6 +200,7 @@ function lessonTopicKey(x){
       if(lessonsIntro){
         if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";
         else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan ringkas.";
+        else if(course==="ja")lessonsIntro.textContent="日本語の文型と日常表現を、目安となるJLPT N5〜N1のレベル別に学びます。JLPTレベルは学習用の目安です。";
         else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build language skills through guided explanations, examples and short practice.";
       }
       const topic=el("lessonTopicFilter");
@@ -237,13 +239,13 @@ function lessonTopicKey(x){
       topic.value=ls.topic;
       const done=scopedLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
       el("lessonDifficultySummary").textContent=scopedLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
-      el("lessonProgressSummary").textContent=currentUser?done+" of "+scopedLessons.length+" completed":"Sign in to save progress";
+      el("lessonProgressSummary").textContent=isJapaneseLessonsPreview()?"Preview only · progress is not saved":currentUser?done+" of "+scopedLessons.length+" completed":"Sign in to save progress";
       el("lessonCards").innerHTML="";
       scopedLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
         const p=progressFor(x.id);
         const status=p?.status==="completed"?"Completed":p?"In progress":"Not started";
         const cls=p?.status==="completed"?"completed":p?"in-progress":"not-started";
-        const blocked=!p&&ls.allowanceKnown&&!ls.allowanceUnlimited&&ls.allowanceRemaining<=0;
+        const blocked=!isJapaneseLessonsPreview()&&!p&&ls.allowanceKnown&&!ls.allowanceUnlimited&&ls.allowanceRemaining<=0;
         const topicMarkup=lessonTopicText(x);
         const titleMarkup=lessonRenderText(lessonField(x,"title"));
         const summaryMarkup=lessonRenderText(lessonField(x,"summary"));
@@ -325,7 +327,7 @@ function lessonTopicKey(x){
         feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
         const passed=ls.practicePassed.filter(Boolean).length;
         el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonFinishNote").textContent=done?(zh?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(zh?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(zh?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
+        el("lessonFinishNote").textContent=done?(isJapaneseLessonsPreview()?"Preview completed · progress is not saved.":zh?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(isJapaneseLessonsPreview()?"All answers correct. Preview completion is local only; no progress will be saved.":zh?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(zh?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
         el("lessonCompletionState").classList.toggle("is-ready",passed===practiceTotal||done);
         el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done?"✓":passed===practiceTotal?"✓":"○";
         if(passed===practiceTotal&&!ls.completing){if(done)void saveCompletedLessonPractice(x);else void completeLesson(x);}
@@ -405,8 +407,9 @@ function lessonTopicKey(x){
     }
 async function openLesson(id){
       const zh=isEnglishCourse()&&translationLanguage==="zh";
+      const preview=isJapaneseLessonsPreview();
       if(ls.busy)return;
-      if(!currentUser||!supabaseClient){
+      if((!currentUser||!supabaseClient)&&!preview){
         showPage("lessons");
         el("lessonStatus").textContent=zh?"请登录后开始课程。":"Sign in to start a lesson. The library can be browsed without signing in.";
         el("accountDialog").classList.add("open");
@@ -415,7 +418,12 @@ async function openLesson(id){
       ls.busy=true;
       try{
         let p=progressFor(id);
-        if(!p){
+        if(preview){
+          if(!p){
+            p={learning_language:course,difficulty:ls.difficulty,lesson_id:id,status:"in_progress",preview:true};
+            ls.progress=ls.progress.filter(item=>!(item.learning_language===course&&item.lesson_id===id&&item.difficulty===ls.difficulty)).concat(p);
+          }
+        }else if(!p){
           const allowance=await loadLessonAllowance();
           if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0)){
             el("lessonStatus").textContent=allowance.known
@@ -449,8 +457,8 @@ async function openLesson(id){
         el("lessonReader").hidden=false;
         el("lessonBack").textContent=zh?"← 返回课程列表":"← Back to lessons";
         renderLesson(lesson);
-        el("lessonStatus").textContent=p.status==="completed"?(zh?"已完成课程已重新打开，可免费复习。":"Completed lesson reopened — free revisit."):(zh?"课程已打开，继续学习无需额外额度。":"Lesson opened. Resuming is free.");
-        await loadLessonAllowance();
+        el("lessonStatus").textContent=preview?"Japanese Lessons preview · answers are checked locally and nothing is saved.":p.status==="completed"?(zh?"已完成课程已重新打开，可免费复习。":"Completed lesson reopened — free revisit."):(zh?"课程已打开，继续学习无需额外额度。":"Lesson opened. Resuming is free.");
+        if(!preview)await loadLessonAllowance();
         renderLessons();
         window.scrollTo({top:0,behavior:"instant"});
       }catch(e){
@@ -459,7 +467,7 @@ async function openLesson(id){
       }finally{ls.busy=false;}
     }
 async function saveCompletedLessonPractice(x){
-      if(ls.completing)return;
+      if(isJapaneseLessonsPreview()||ls.completing)return;
       const zh=isEnglishCourse()&&translationLanguage==="zh";
       ls.completing=true;
       document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
@@ -493,6 +501,13 @@ async function completeLesson(x){
       const zh=isEnglishCourse()&&translationLanguage==="zh";
       const p=progressFor(x.id);
       if(!p||p.status==="completed"){el("lessonStatus").textContent=zh?"课程已完成，复习无需额度。":"Already completed. Revisiting is free.";return;}
+      if(isJapaneseLessonsPreview()){
+        p.status="completed";
+        el("lessonStatus").textContent="Preview completed locally. No account progress, allowance or practice record was changed.";
+        renderLessons();
+        renderLesson(x,true);
+        return;
+      }
       ls.completing=true;
       document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
       const note=el("lessonFinishNote");
@@ -541,6 +556,13 @@ async function loadLessonAllowance(){
         const state={known:false,unlimited:false,remaining:null,limit:null,timezone:"UTC"};
         const setCount=(value,label)=>{count.textContent=value;count.setAttribute("aria-label",label);};
         ls.allowanceKnown=false;ls.allowanceUnlimited=false;ls.allowanceRemaining=null;ls.allowanceLimit=null;
+        if(isJapaneseLessonsPreview()){
+          Object.assign(state,{known:true,unlimited:true,remaining:Infinity});
+          Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:true,allowanceRemaining:Infinity,allowanceLimit:null});
+          note.textContent="Japanese Lessons preview · no account activity or progress is saved.";
+          setCount("Preview","Read-only preview; no lesson allowance is consumed.");
+          return state;
+        }
         if(!currentUser||!supabaseClient){note.textContent="Sign in to view your daily lesson completions.";setCount("—","Sign in to view your daily lesson allowance.");return state;}
         note.textContent="Checking your daily allowance…";setCount("…","Checking your daily lesson allowance.");
         try{
