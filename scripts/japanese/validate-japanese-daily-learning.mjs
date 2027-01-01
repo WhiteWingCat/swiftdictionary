@@ -5,9 +5,9 @@ import {fileURLToPath} from "node:url";
 const BANDS=new Set(["N5","N4","N3","N2","N1"]);
 const LEVELS=new Set(["beginner","intermediate","advanced"]);
 const PARTS=new Set(["noun","verb","adjective","adverb","conjunction","pronoun","interjection"]);
-const KANA=/^[\\p{Script=Hiragana}\\p{Script=Katakana}ーゝゞヽヾ・。、！？「」『』（）\\s]+$/u;
+const KANA=/^[\p{Script=Hiragana}\p{Script=Katakana}ーゝゞヽヾ・。、！？「」『』（）\s]+$/u;
 const TRANSLATION_KEYS=new Set(["translation","translations","translationprovenance","translationstatus","headwordtranslations"]);
-const JAPANESE=/[\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}]/u;
+const JAPANESE=/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 const REQUIRED_COUNTS={topics:20,applications:20,discovery:93};
 
 function nonEmpty(value){return typeof value==="string"&&value.trim().length>0;}
