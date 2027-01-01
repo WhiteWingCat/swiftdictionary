@@ -97,7 +97,7 @@ try {
     });
     window.__swiftPreviewCardClick=false;
     el.addEventListener("click",()=>window.__swiftPreviewCardClick=true,{once:true});
-    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick,onmousedown:typeof el.onmousedown,onpointerdown:typeof el.onpointerdown,draggable:el.draggable,form:el.closest("form")?.id||null,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},outerHTML:el.outerHTML.slice(0,900)};
+    return {id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,matchesDisabled:el.matches(":disabled"),fieldsetDisabled:el.closest("fieldset:disabled")?.id||null,inertAncestor:el.closest("[inert]")?.id||null,clickMethod:String(el.click).slice(0,120),onclick:typeof el.onclick,onmousedown:typeof el.onmousedown,onpointerdown:typeof el.onpointerdown,draggable:el.draggable,form:el.closest("form")?.id||null,pointerEvents:style.pointerEvents,hitTag:hit?.tagName,hitId:hit?.id,hitClass:hit?.className,hitInside:!!hit&&el.contains(hit),rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},outerHTML:el.outerHTML.slice(0,900)};
   });
   await firstCard.click();
   await page.waitForTimeout(300);
