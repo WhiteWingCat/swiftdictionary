@@ -56,3 +56,15 @@ test("Japanese Daily Revision has a source-backed question pool for every adapti
  assert.match(runtime,/ja-topic-/);
  assert.match(runtime,/revision:\s*\[?\s*"revision"/);
 });
+
+test("Japanese Daily Revision uses the active Japanese application catalogue and keeps its source ID approved",()=>{
+  const start=source.indexOf("function chooseContent");
+  const end=source.indexOf("function resolveSessionContent",start);
+  const chooser=source.slice(start,end);
+  const revision=source.slice(source.indexOf("function makeRevisionContent"),source.indexOf("function revisionCandidates"));
+  assert.match(chooser,/const applicationPool = dailyApplicationPool\(\)/);
+  assert.match(chooser,/const topicPool = applicationPool\.filter\(item => item\.topicId === candidate\.topicId\)/);
+  assert.match(revision,/if\(isJapaneseLearningCourse\(\)\)/);
+  assert.match(revision,/dailyApplicationPool\(\)\.find\(item=>item\.id===sourceId && item\.topicId===topicId\)/);
+  assert.match(source,/if \(\(isChineseLearningCourse\(\) \|\| isMalayLearningCourse\(\) \|\| isJapaneseLearningCourse\(\)\)/);
+});
