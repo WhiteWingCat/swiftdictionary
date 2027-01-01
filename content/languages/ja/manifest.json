@@ -124,7 +124,17 @@
       "translationOwnership": "Japanese lesson source records are source-only; en/zh/ms translations are separate revision-aware Translation Bus reviewer outputs",
       "editorialStatus": "Original model-assisted instructional content; source-level linguistic accuracy review and deterministic source/answer-key validation applied; independent native-speaker review remains a follow-up.",
       "runtimeAsset": "data/japanese-lessons-u4.0.js",
-      "runtimeAdapter": "scripts/japanese/export-japanese-lessons.mjs"
+      "runtimeAdapter": "scripts/japanese/export-japanese-lessons.mjs",
+      "stagingPreview": {
+        "enabled": true,
+        "activation": "non-production Cloudflare Pages branch preview with ?swiftJapaneseLessonsPreview=1",
+        "mode": "read-only",
+        "accountProgressWrites": false,
+        "allowanceConsumption": false,
+        "dailyLearningEnabled": false,
+        "quizEnabled": false,
+        "dictionaryEnabled": false
+      }
     },
     "dailyLearning": {
       "status": "in-progress-not-runtime",
