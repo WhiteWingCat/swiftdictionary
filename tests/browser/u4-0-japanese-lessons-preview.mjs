@@ -62,10 +62,22 @@ try {
     await page.locator("#translationSelect").selectOption(target);
     await page.waitForFunction(code=>window.SWIFT_ACTIVE_TRANSLATION===code,target,{timeout:10000});
     const expected=target==="en"?"Give advice with ほうがいい":target==="zh"?"用「ほうがいい」提出建议":"Memberi nasihat dengan ほうがいい";
-    await page.waitForFunction(({id,text})=>{
-      const card=document.querySelector('#lessonCards .lesson-card[data-lesson-id="'+id+'"]');
-      return card?.querySelector("h3")?.textContent.includes(text);
-    },{id:"ja.lesson.n4.advice",text:expected},{timeout:15000});
+    try{
+      await page.waitForFunction(({id,text})=>{
+        const card=document.querySelector('#lessonCards .lesson-card[data-lesson-id="'+id+'"]');
+        return card?.querySelector("h3")?.textContent.includes(text);
+      },{id:"ja.lesson.n4.advice",text:expected},{timeout:15000});
+    }catch(error){
+      const diagnostic=await page.evaluate(()=>({
+        course:window.SWIFT_ACTIVE_COURSE,
+        target:window.SWIFT_ACTIVE_TRANSLATION,
+        selected:document.getElementById("translationSelect")?.value,
+        card:document.querySelector('#lessonCards .lesson-card[data-lesson-id="ja.lesson.n4.advice"]')?.querySelector("h3")?.textContent,
+        detail:window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[window.SWIFT_ACTIVE_TRANSLATION]?.["ja.lesson.n4.advice"]?.title,
+        cardTranslation:window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET?.[window.SWIFT_ACTIVE_TRANSLATION]?.["ja.lesson.n4.advice"]?.title
+      }));
+      throw new Error("Japanese card translation did not render: "+JSON.stringify(diagnostic)+"; "+error.message);
+    }
   }
   await page.locator("#translationSelect").selectOption("en");
   assert.equal(await page.locator("#lessonJlptFilterWrap").isVisible(),true,"JLPT filter should be visible");
