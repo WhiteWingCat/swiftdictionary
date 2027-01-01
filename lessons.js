@@ -189,6 +189,8 @@ function lessonTopicKey(x){
       return (isChineseCourse() || isMalayCourse()) ? (x.topic_id || "") : lessonField(x,"topic");
     }
     function renderLessons(){
+      const dailyLearningSection=el("dailyLearningPage");
+      if(dailyLearningSection)dailyLearningSection.hidden=isJapaneseLessonsPreview();
       const helpTip=el("lessonsPage")?.querySelector('[data-learning-help="lessons"]');
       if(helpTip){
         const helpLabel=course==="ms"?"Bantuan & petua":translationLanguage==="zh"?"帮助与提示":"Help & tips";
