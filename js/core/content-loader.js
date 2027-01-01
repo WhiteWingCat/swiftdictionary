@@ -218,6 +218,9 @@
       lessons: Object.freeze(["data/languages/japanese-lesson-translations.js?v=3.10.0-ja2"]),
       dailyLearning: Object.freeze(["data/languages/japanese-daily-learning-translations.js?v=3.10.0-ja1"])
     }),
+    "ja|en": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
+    "ja|zh": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
+    "ja|ms": Object.freeze({ lessons: Object.freeze(["data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-out1"]) }),
     "zh|ms": Object.freeze({
       dictionary: Object.freeze([
         "data/languages/malay-dictionary-translations-zh.js?v=3.2.0-p2",
@@ -300,7 +303,10 @@
     "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh,
     "en|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.en,
     "zh|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.zh,
-    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms
+    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms,
+    "ja|en": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.en,
+    "ja|zh": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.zh,
+    "ja|ms": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.ms
   });
 
   function lessonTranslations(code, translationCode) {
