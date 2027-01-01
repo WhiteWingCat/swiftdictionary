@@ -84,6 +84,7 @@ try {
 
   const firstCard=page.locator("#lessonCards .lesson-card").first();
   assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
+  const firstCardInfo=await firstCard.evaluate(el=>({id:el.dataset.lessonId,title:el.querySelector("h3")?.textContent,tag:el.tagName,disabled:el.disabled,onclick:typeof el.onclick}));
   await firstCard.click();
   await page.waitForTimeout(1000);
   const openState=await page.evaluate(()=>({
@@ -97,6 +98,7 @@ try {
     releaseNotesVisible:!document.getElementById("swiftReleaseBackdrop").hidden,
     lessonStatus:document.getElementById("lessonStatus").textContent
   }));
+  openState.firstCard=firstCardInfo;
   assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
   assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
   assert.equal(openState.readerHidden,false,"Lesson reader should be visible: "+JSON.stringify(openState));
