@@ -67,13 +67,13 @@ test("card translation package does not mutate the Japanese source or practice a
 test("Japanese lesson manifest accurately records card and detail translation status",()=>{
   const packageInfo=manifest.packages.lessons;
   assert.equal(packageInfo.translationCatalogue.translatedLessonCards,228);
-  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessons,8);
-  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessonRecords,24);
-  assert.equal(packageInfo.translationCatalogue.remainingDetailLessons,68);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessons,18);
+  assert.equal(packageInfo.translationCatalogue.detailTranslatedLessonRecords,54);
+  assert.equal(packageInfo.translationCatalogue.remainingDetailLessons,58);
   assert.deepEqual(packageInfo.translationCatalogue.targets,targets);
   for(const target of targets){
     const pair=manifest.translationPairs.find(item=>item.sourceLanguageCode==="ja"&&item.targetLanguageCode===target);
-    assert.equal(pair.status,"in-progress-card-catalogue");
+    assert.equal(pair.status,"in-progress-partial-lesson-overlays");
   }
   assert.match(packageInfo.translationOwnership,/authored separately in revision-aware repository content/);
   assert.equal(packageInfo.stagingPreview.translationsIncluded,true);
