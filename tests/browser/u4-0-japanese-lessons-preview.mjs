@@ -101,7 +101,8 @@ try {
   });
   await firstCard.click();
   await page.waitForTimeout(300);
-  if(!window.__swiftPreviewCardClick)await page.evaluate(()=>window.__swiftPreviewCard?.click());
+  const physicalClickFired=await page.evaluate(()=>window.__swiftPreviewCardClick===true);
+  if(!physicalClickFired)await page.evaluate(()=>window.__swiftPreviewCard?.click());
   await page.waitForTimeout(700);
   const openState=await page.evaluate(()=>({
     course:window.SWIFT_ACTIVE_COURSE,
@@ -124,6 +125,7 @@ try {
     cardConnected:window.__swiftPreviewCard?.isConnected
   }));
   openState.firstCard=firstCardInfo;
+  openState.physicalClickFired=physicalClickFired;
   openState.pageErrors=pageErrors;
   assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
   assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
