@@ -12,6 +12,8 @@ on:
       - "scripts/translation/export-lesson-sources.mjs"
       - "scripts/translation/test-lesson-exporter.mjs"
       - "data/japanese-lessons-u4.0.js"
+      - "data/japanese-lessons-u4.0-translations.js"
+      - "data/languages/japanese-lessons-outbound-translations.js"
       - "js/core/content-loader.js"
       - "js/core/feature-loader.js"
       - "lessons.js"
