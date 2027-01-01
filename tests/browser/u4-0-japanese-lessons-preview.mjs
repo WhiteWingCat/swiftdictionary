@@ -100,13 +100,27 @@ try {
   assert.equal(questionCount,3,"The first Japanese lesson should expose three practice questions");
   for(let question=0;question<questionCount;question++){
     let answeredCorrectly=false;
-    for(let option=0;option<3;option++){
+    const optionValues=await page.locator(`input[name="lessonAnswer${question}"]`).evaluateAll(inputs=>inputs.map(input=>input.value));
+    assert.ok(optionValues.length>=3,`Question ${question+1} should have at least three choices`);
+    const attempts=[];
+    for(const option of optionValues){
       await page.locator(`input[name="lessonAnswer${question}"][value="${option}"]`).check({force:true});
       await page.locator(`.check-lesson-answer[data-question="${question}"]`).click({force:true});
       const feedback=(await page.locator(`#lessonAnswerFeedback${question}`).innerText()).trim();
-      if(feedback.startsWith("Correct")){answeredCorrectly=true;break;}
+      attempts.push({option,feedback});
+      if(feedback.startsWith("Correct")||feedback.includes("正解")||feedback.includes("正确")){answeredCorrectly=true;break;}
     }
-    assert.equal(answeredCorrectly,true,`Question ${question+1} should accept one of its three choices`);
+    if(!answeredCorrectly){
+      const runtime=await page.evaluate(index=>{
+        const id=ls.active?.id;
+        const record=window.SWIFT_CONTENT_PACKAGES?.get("ja")?.lessons?.permanent?.find(item=>item.id===id);
+        const source=record?.legacySource||record;
+        const practice=source?.practices?.[index];
+        const order=ls.practiceOptionOrders?.[id]?.[index];
+        return {lessonId:id,sourceAnswer:practice?.answer,sourceOptions:practice?.options,order,mappedAnswer:order?.indexOf(practice?.answer),practicePassed:ls.practicePassed?.[index],practiceFirstTry:ls.practiceFirstTry?.[index],practiceLastChecked:ls.practiceLastChecked?.[index]};
+      },question);
+      assert.equal(answeredCorrectly,true,`Question ${question+1} did not accept any choice: ${JSON.stringify({attempts,runtime})}`);
+    }
   }
   await page.waitForFunction(() =>
     document.getElementById("lessonStatus")?.textContent.includes("Preview completed locally"),
