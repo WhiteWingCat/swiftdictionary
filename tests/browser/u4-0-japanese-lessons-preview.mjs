@@ -55,6 +55,16 @@ try {
   assert.equal(await page.locator("#lessonsSignedOut").isVisible(),false,"Preview must not require sign-in");
   assert.equal(await page.locator("#lessonLibrary").isVisible(),true,"Japanese lesson library should be visible signed out");
   assert.equal(await page.locator("#dailyLearningPage").isVisible(),false,"Daily Learning must remain disabled");
+  await page.waitForFunction(() => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.en && window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET?.ms, null, {timeout:30000});
+  for(const target of ["en","zh","ms"]){
+    await page.locator("#translationSelect").selectOption(target);
+    const expected=target==="en"?"Giving advice with ほうがいい":target==="zh"?"用「ほうがいい」提出建议":"Memberi nasihat dengan ほうがいい";
+    await page.waitForFunction(({id,text})=>{
+      const card=document.querySelector('#lessonCards .lesson-card[data-lesson-id="'+id+'"]');
+      return card?.querySelector("h3")?.textContent.includes(text);
+    },{id:"ja.lesson.n4.advice",text:expected},{timeout:15000});
+  }
+  await page.locator("#translationSelect").selectOption("en");
   assert.equal(await page.locator("#lessonJlptFilterWrap").isVisible(),true,"JLPT filter should be visible");
   assert.match(await page.locator("#lessonProgressSummary").innerText(),/Preview only · progress is not saved/);
   assert.match(await page.locator("#lessonAllowanceCount").innerText(),/Preview/);
@@ -98,6 +108,19 @@ try {
     null,{timeout:15000}
   );
   assert.equal(await page.locator(".lesson-start-confirm-backdrop").count(),0,"Read-only Japanese preview must not show an allowance confirmation dialog");
+  const detailExpectations={
+    en:{title:"Describe what you can do",example:"I can have a simple conversation in Japanese.",question:"How do you say that you can swim?"},
+    zh:{title:"说明自己能够做的事情",example:"我能用日语进行简单的对话。",question:"如何表达自己会游泳？"},
+    ms:{title:"Menerangkan perkara yang boleh dilakukan",example:"Saya boleh berbual ringkas dalam bahasa Jepun.",question:"Bagaimanakah hendak menyatakan bahawa anda boleh berenang?"}
+  };
+  for(const target of ["en","zh","ms"]){
+    await page.locator("#translationSelect").selectOption(target);
+    const expected=detailExpectations[target];
+    await page.waitForFunction(title=>document.getElementById("lessonDetailHeading")?.textContent.includes(title),expected.title,{timeout:15000});
+    assert.ok((await page.locator(".lesson-example").first().innerText()).includes(expected.example),target+" example sentence should be translated");
+    assert.ok((await page.locator(".lesson-question-title").first().innerText()).includes(expected.question),target+" practice question should be translated");
+  }
+  await page.locator("#translationSelect").selectOption("en");
 
   const questionCount=await page.locator(".check-lesson-answer").count();
   assert.equal(questionCount,3,"The first Japanese lesson should expose three practice questions");
