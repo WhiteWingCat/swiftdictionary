@@ -1483,3 +1483,11 @@ The feature branch is 241 commits ahead and one commit behind `main`; the only m
 - Corrected stale cross-feature cache/manifest/preview test expectations and the legacy test fixture for the Japanese course predicate. Follow-up branch head: `121a66f414ecd81838958c9d7f14a6a2b5e1660a`; broad affected regressions were rerun after the signed-out preview route assertion was corrected.
 - Latest Cloudflare Pages branch deployment succeeded. The signed-out preview remains read-only and non-production. No main merge, Production deployment/activation, Staging or Production database write, or Translation Bus queue action occurred. Japanese Dictionary, Quiz and Games remain separate U4.0 roadmap work.
 - See [Japanese Lessons outbound translation archive](conversation-archive/2027-01-01-u4-0-japanese-lessons-outbound-translations.md).
+
+
+### Japanese Lessons broad-regression follow-up — 2027-01-01
+
+- Corrected the legacy Daily Learning test fixture to use the same mocked local date as its completed sessions; no application or database change was required. The PostgreSQL 17 U2.7 lesson-start allowance regression passed on feature head `d0fc194e58b35ad5b282aa4e180e05bb32922ffe`.
+- Focused regression, Quiz database foundation, English dictionary runtime integration, Cloudflare build-routing and Cloudflare Pages checks passed at this checkpoint. Affected-browser and remaining broad integration checks were still running.
+- The disconnected `swiftdictionary-testing` Workers Builds integration remains obsolete and failed; Cloudflare Pages deployment succeeded. No Production merge, activation or database write occurred.
+- See [Japanese Lessons outbound translation archive](conversation-archive/2027-01-01-u4-0-japanese-lessons-outbound-translations.md).
