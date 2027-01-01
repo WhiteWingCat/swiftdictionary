@@ -70,6 +70,8 @@
 .lesson-breakdown-token{min-width:2.5rem}.lesson-breakdown-token mark{padding:3px 7px;border-radius:6px}
 .lesson-bilingual-block{display:grid;gap:4px;width:100%;min-width:0;padding:3px 0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.7}
 .lesson-chinese-line{display:block;color:#f7f9ff!important;font-size:1.1em;font-weight:650;line-height:1.95;letter-spacing:.015em;overflow-wrap:anywhere}
+.lesson-japanese-line{display:block;color:#f7f9ff!important;font-size:1.08em;font-weight:650;line-height:1.9;letter-spacing:.015em;overflow-wrap:anywhere}
+.lesson-japanese-reading-line{display:block;margin:0;color:#d9e6fb!important;font-size:.91em;line-height:1.65;letter-spacing:.015em;overflow-wrap:anywhere}
 .lesson-pinyin-line{display:block;margin:0;color:#d9e6fb!important;font-size:.91em;line-height:1.65;letter-spacing:.015em;overflow-wrap:anywhere}
 .lesson-english-line,.lesson-selected-translation{display:block;margin:0;color:#d5e0f0!important;font-size:.94em;line-height:1.7;overflow-wrap:anywhere}
 .lesson-question .lesson-bilingual-block{flex:1;min-width:0}.lesson-content-box li .lesson-bilingual-block{width:100%}

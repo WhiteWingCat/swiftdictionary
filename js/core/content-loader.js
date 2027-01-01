@@ -15,7 +15,8 @@
   const versions = Object.freeze({
     en: "u3.6.0-phase6-dictionary-17",
     zh: "u3.5.0-p7",
-    ms: "u3-ms-dict-0.9.0"
+    ms: "u3-ms-dict-0.9.0",
+    ja: "u4.0-ja-lessons-n5-n4-n3-n2-n1-batch-12-daily-n5-n1-batch-01"
   });
 
   const assets = Object.freeze({
@@ -87,6 +88,11 @@
         "data/malay-lessons-expansion-06.js?v=3.0.0-p6",
         "data/malay-lessons-expansion-07.js?v=3.0.0-p7",
         "data/malay-lessons-expansion-08.js?v=3.0.0-p8"
+      ]),
+      ja: Object.freeze([
+        "data/japanese-lessons-u4.0.js?v=4.0.0-ja1",
+        "data/languages/japanese-lessons-outbound-translations.js?v=4.0.0-ja-outbound0",
+        "data/japanese-lessons-u4.0-translations.js?v=4.0.0-ja-outbound2"
       ])
     }),
     dailyLearning: Object.freeze({
@@ -95,7 +101,8 @@
         "data/english-daily-learning-u3-6-tranche-03.js?v=3.6.0-dl3",
         "data/english-daily-learning-u3-6-tranche-04.js?v=3.6.0-dl4"]),
       zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
-      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1","data/malay-daily-learning-u3-7-tranche-01.js?v=3.7.0-dl1","data/malay-daily-learning-u3-7-tranche-02.js?v=3.7.0-dl2"])
+      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1","data/malay-daily-learning-u3-7-tranche-01.js?v=3.7.0-dl1","data/malay-daily-learning-u3-7-tranche-02.js?v=3.7.0-dl2"]),
+      ja: Object.freeze(["data/japanese-daily-learning.js?v=4.0.0-ja-dl1"])
     }),
     flashcards: Object.freeze({
       en: Object.freeze([]),
@@ -295,7 +302,10 @@
     "zh|ms": () => window.SWIFT_LESSON_TRANSLATIONS_MS?.zh,
     "en|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.en,
     "zh|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.zh,
-    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms
+    "ms|ja": () => window.SWIFT_LESSON_TRANSLATIONS_JA?.ms,
+    "ja|en": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.en,
+    "ja|zh": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.zh,
+    "ja|ms": () => window.SWIFT_JAPANESE_LESSON_TRANSLATIONS?.ms
   });
 
   function lessonTranslations(code, translationCode) {
@@ -329,7 +339,9 @@
     } else if (feature === "lessons") {
       const source = code === "en" ? window.SWIFT_ENGLISH_LESSONS
         : code === "zh" ? window.SWIFT_CHINESE_LESSONS
-        : window.SWIFT_MALAY_LESSONS;
+        : code === "ms" ? window.SWIFT_MALAY_LESSONS
+        : code === "ja" ? window.SWIFT_JAPANESE_LESSONS
+        : null;
       // Preserve the source difficulty when converting the legacy grouped
       // catalogues into the flat package schema. Lessons filters the package
       // records by this field when rendering each difficulty tab.
@@ -344,7 +356,9 @@
         translations: lessonTranslations(code, translationCode)
       };
     } else if (feature === "dailyLearning" && code !== "en") {
-      const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING : window.SWIFT_MALAY_DAILY_LEARNING;
+      const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING
+        : code === "ja" ? window.SWIFT_JAPANESE_DAILY_LEARNING
+        : window.SWIFT_MALAY_DAILY_LEARNING;
       content.dailyLearning = {
         topics: source?.topics || [],
         applications: source?.applications || [],
@@ -407,10 +421,19 @@
         await ensure(code, "dictionary", translationCode);
       }
 
-      if (feature === "lessons" && code === "en") {
-        await loadSequential(assets.lessons.en.slice(0,1));
-        await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
-      } else if (feature === "dictionary" && code === "en") {
+      if (feature === "lessons" && ["en","zh","ms"].includes(code)) {
+        // Lesson catalogues also contain many ordered tranches. Fetch them in
+        // bounded parallel batches while async=false preserves source order;
+        // this lets the target-language package become ready without a long
+        // serial download on Chinese and Malay courses.
+        const sources = [...(assets.lessons[code] || []), ...typingAssets, ...translationAssets(code, feature, translationCode)];
+        await loadSequential(sources.slice(0,1));
+        await loadConcurrent(sources.slice(1));
+      } else if (feature === "dictionary" && ["en","zh","ms"].includes(code)) {
+        // Every existing Dictionary course can have large supplemental translation
+        // bundles. Load the first source asset before bounded concurrent batches,
+        // preserving deterministic script execution order without serially fetching
+        // dozens of Japanese support-language tranches (especially for Malay).
         const sources = assetsFor(code, feature, translationCode);
         await loadSequential(sources.slice(0,1));
         await loadConcurrent(sources.slice(1));
@@ -427,31 +450,43 @@
 
       const packageRecord = mergePackage(code, feature, translationCode);
       if (feature === "lessons") {
-        try {
-          const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons?.(lessonSources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+        const lessonSources = (packageRecord.lessons?.permanent || []).map(record => record.legacySource || record);
+        const applyPublishedLessons = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyLessons;
+        if (typeof applyPublishedLessons === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyLessons(lessonSources, code, translationCode))
+            .then(() => window.SwiftDictionaryLessons?.refreshTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Lesson translations could not be refreshed; existing lesson overlays remain available.", translationError);
+            });
         }
       }
       if (feature === "dailyLearning" && code !== translationCode) {
-        try {
-          const dailySources = code === "en"
-            ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
-            : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning?.(dailySources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+        const dailySources = code === "en"
+          ? window.SWIFT_DAILY_LEARNING_CONTENT?.en
+          : packageRecord.dailyLearning || window.SWIFT_DAILY_LEARNING_CONTENT?.[code];
+        const applyPublishedDailyLearning = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDailyLearning;
+        if (typeof applyPublishedDailyLearning === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyDailyLearning(dailySources, code, translationCode))
+            .then(() => window.refreshDailyLearningTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Daily Learning translations could not be refreshed; existing content remains available.", translationError);
+            });
         }
       }
       if (feature === "flashcards" && code !== translationCode && (code === "en" || code === "zh")) {
-        try {
-          const flashcardSources = code === "en"
-            ? window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES || []
-            : packageRecord.flashcards?.cards || [];
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyFlashcards?.(flashcardSources, code, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Flashcard translations could not be refreshed; existing content remains available.", translationError);
+        const flashcardSources = code === "en"
+          ? window.SWIFT_CURATED_ENGLISH_FLASHCARD_PHRASES || []
+          : packageRecord.flashcards?.cards || [];
+        const applyPublishedFlashcards = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyFlashcards;
+        if (typeof applyPublishedFlashcards === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyFlashcards(flashcardSources, code, translationCode))
+            .then(() => window.SwiftDictionaryFlashcards?.refreshTranslation?.())
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Flashcard translations could not be refreshed; existing content remains available.", translationError);
+            });
         }
       }
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {

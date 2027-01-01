@@ -8,6 +8,7 @@
 // Update 2.2.0 Lessons Foundation
     const lessonMs=()=>window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
     const lessonJa=()=>window.SWIFT_LESSON_TRANSLATIONS_JA||{en:{},zh:{},ms:{}};
+    const isJapaneseLessonsPreview=()=>course==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true;
     const lessonMsPractice=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
     const lessonMsRecord=x=>lessonMs()[isChineseCourse()?"zh":"en"]?.[x.id]||null;
     const lessonJaRecord=x=>lessonJa()[course]?.[x.id]||null;
@@ -59,8 +60,29 @@
     };
 function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
 function lessonField(x,key){
+  const japaneseOutbound=course==="ja"?window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
+  const japaneseCard=course==="ja"?window.SWIFT_JAPANESE_LESSON_CARD_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
+  if(japaneseOutbound&&japaneseOutbound[key]!==undefined){
+    if(key==="examples"&&Array.isArray(x.examples)&&Array.isArray(japaneseOutbound.examples)){
+      return x.examples.map((example,index)=>({...example,translation:japaneseOutbound.examples[index]||""}));
+    }
+    return japaneseOutbound[key];
+  }
+  if(japaneseCard&&japaneseCard[key]!==undefined)return japaneseCard[key];
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
-  if(dynamic&&dynamic[key]!==undefined)return dynamic[key];
+  if(dynamic&&dynamic[key]!==undefined){
+    if(course==="ja"&&key==="examples"&&Array.isArray(x.examples)&&Array.isArray(dynamic.examples)){
+      return x.examples.map((example,index)=>{
+        if(!example||typeof example!=="object"||typeof example.phrase!=="string")return dynamic.examples[index]??example;
+        const translated=dynamic.examples[index];
+        const translation=typeof translated==="string"?translated:
+          typeof translated?.translation==="string"?translated.translation:
+          typeof translated?.phrase==="string"?translated.phrase:"";
+        return {...example,translation};
+      });
+    }
+    return dynamic[key];
+  }
   const ja=translationLanguage==="ja"?lessonJaRecord(x):null;
   if(ja&&ja[key]!==undefined)return ja[key];
   const ms=translationLanguage==="ms"&&!isMalayCourse()?lessonMsRecord(x):null;
@@ -72,11 +94,12 @@ function lessonField(x,key){
 function lessonPractice(x){
   const src=x.practices||[x.practice];
   const dynamic=window.SWIFT_LESSON_TRANSLATIONS_BY_PAIR?.[course]?.[translationLanguage]?.[x.id];
+  const japaneseOutbound=course==="ja"?window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.[translationLanguage]?.[x.id]:null;
   // English lessons have a legacy Simplified Chinese practice pack. Keep its
   // prompt/options aligned by source index while applying the shuffled order.
   // Malay target practice is selected only when an explicit per-question
   // translation pack exists; otherwise retain the source-language prompt.
-  const support=dynamic?.practices||(translationLanguage==="ja"
+  const support=dynamic?.practices||japaneseOutbound?.practices||(translationLanguage==="ja"
     ? lessonJaRecord(x)?.practices
     :translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
       ?lessonZh[x.id]?.practices
@@ -130,6 +153,13 @@ function lessonTypedText(q,field){const translations=q?.[field+"Translations"];c
 const progressFor=id=>ls.progress.find(p=>p.learning_language===course&&p.lesson_id===id&&p.difficulty===ls.difficulty);
 function lessonRenderText(value){
       if(Array.isArray(value))return value.map(lessonRenderText).join("");
+      if(course==="ja"&&value&&typeof value==="object"&&typeof value.phrase==="string"){
+        const reading=value.reading||"";
+        const translation=value.translation||"";
+        return '<span class="lesson-bilingual-block"><span class="lesson-japanese-line">'+escapeHTML(value.phrase)+'</span>'+
+          (reading?'<span class="lesson-japanese-reading-line">'+escapeHTML(reading)+'</span>':"")+
+          (translation?'<span class="lesson-selected-translation">'+escapeHTML(translation)+'</span>':"")+'</span>';
+      }
       if(isMalayCourse()&&value&&typeof value==="object"&&typeof value.ms==="string"){
         const support=translationLanguage==="zh"?value.zh:translationLanguage==="en"?value.en:"";
         return '<span class="lesson-bilingual-block"><span class="lesson-primary-line">'+escapeHTML(value.ms)+'</span>'+(support?'<span class="lesson-selected-translation">'+escapeHTML(support)+'</span>':"")+'</span>';
@@ -158,7 +188,7 @@ function lessonTopicText(x){
   return lessonRenderText(lessonField(x,"topic"));
 }
 async function loadLessonProgress(){
-      if(!currentUser||!supabaseClient){ls.progress=[];return;}
+      if(isJapaneseLessonsPreview()||!currentUser||!supabaseClient){ls.progress=[];return;}
       const {data,error}=await supabaseClient.from("lesson_progress")
         .select("learning_language,difficulty,lesson_id,status,started_at,completed_at,updated_at")
         .eq("user_id",currentUser.id).eq("learning_language",course);
@@ -169,6 +199,8 @@ function lessonTopicKey(x){
       return (isChineseCourse() || isMalayCourse()) ? (x.topic_id || "") : lessonField(x,"topic");
     }
     function renderLessons(){
+      const dailyLearningSection=el("dailyLearningPage");
+      if(dailyLearningSection)dailyLearningSection.hidden=isJapaneseLessonsPreview();
       const helpTip=el("lessonsPage")?.querySelector('[data-learning-help="lessons"]');
       if(helpTip){
         const helpLabel=course==="ms"?"Bantuan & petua":translationLanguage==="zh"?"帮助与提示":"Help & tips";
@@ -180,27 +212,52 @@ function lessonTopicKey(x){
       if(lessonsIntro){
         if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";
         else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan ringkas.";
+        else if(course==="ja")lessonsIntro.textContent="日本語の文型と日常表現を、目安となるJLPT N5〜N1のレベル別に学びます。JLPTレベルは学習用の目安です。";
         else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build language skills through guided explanations, examples and short practice.";
       }
       const topic=el("lessonTopicFilter");
       const currentLessons=lessons();
-      const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
+      const jlptWrap=el("lessonJlptFilterWrap"),jlpt=el("lessonJlptFilter");
+      if(jlptWrap&&jlpt){
+        jlptWrap.hidden=course!=="ja";
+        if(course==="ja"){
+          const jlptOrder=["N5","N4","N3","N2","N1"];
+          const availableLevels=jlptOrder.filter(level=>currentLessons.some(item=>item.jlpt?.level===level));
+          if(!availableLevels.includes(ls.jlptLevel))ls.jlptLevel="all";
+          jlpt.innerHTML='<option value="all">All levels</option>'+availableLevels.map(level=>'<option value="'+level+'">'+level+'</option>').join("");
+          jlpt.value=ls.jlptLevel||"all";
+          if(!jlpt.dataset.swiftBound){
+            jlpt.addEventListener("change",()=>{
+              ls.jlptLevel=jlpt.value||"all";
+              ls.topic="all";
+              renderLessons();
+            });
+            jlpt.dataset.swiftBound="true";
+          }
+        }else{
+          ls.jlptLevel="all";
+        }
+      }
+      const scopedLessons=course==="ja"&&ls.jlptLevel&&ls.jlptLevel!=="all"
+        ?currentLessons.filter(item=>item.jlpt?.level===ls.jlptLevel)
+        :currentLessons;
+      const topics=[...new Set(scopedLessons.map(lessonTopicKey).filter(Boolean))];
       topic.innerHTML='<option value="all">All topics</option>'+topics.map(value=>{
-        const item=currentLessons.find(x=>lessonTopicKey(x)===value);
+        const item=scopedLessons.find(x=>lessonTopicKey(x)===value);
         const label=isChineseCourse()?(translationLanguage==="ms"?(lessonMsRecord(item)?.topic||item?.topicDisplay?.en||value):(item?.topicDisplay?.en||item?.topicDisplay?.zh||value)):isMalayCourse()?(item?.topic?.ms||value):value;
         return '<option value="'+escapeHTML(value)+'">'+escapeHTML(label)+'</option>';
       }).join("");
       if(ls.topic!=="all"&&!topics.includes(ls.topic))ls.topic="all";
       topic.value=ls.topic;
-      const done=currentLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
-      el("lessonDifficultySummary").textContent=currentLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
-      el("lessonProgressSummary").textContent=currentUser?done+" of "+currentLessons.length+" completed":"Sign in to save progress";
+      const done=scopedLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
+      el("lessonDifficultySummary").textContent=scopedLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
+      el("lessonProgressSummary").textContent=isJapaneseLessonsPreview()?"Preview only · progress is not saved":currentUser?done+" of "+scopedLessons.length+" completed":"Sign in to save progress";
       el("lessonCards").innerHTML="";
-      currentLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
+      scopedLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
         const p=progressFor(x.id);
         const status=p?.status==="completed"?"Completed":p?"In progress":"Not started";
         const cls=p?.status==="completed"?"completed":p?"in-progress":"not-started";
-        const blocked=!p&&ls.allowanceKnown&&!ls.allowanceUnlimited&&ls.allowanceRemaining<=0;
+        const blocked=!isJapaneseLessonsPreview()&&!p&&ls.allowanceKnown&&!ls.allowanceUnlimited&&ls.allowanceRemaining<=0;
         const topicMarkup=lessonTopicText(x);
         const titleMarkup=lessonRenderText(lessonField(x,"title"));
         const summaryMarkup=lessonRenderText(lessonField(x,"summary"));
@@ -256,8 +313,8 @@ function lessonTopicKey(x){
         return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'"><p class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">'+(i+qs.length+1)+'. '+promptHtml+'</p><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+lessonTypingCopy("Check answer","检查答案","Semak jawapan")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
       }).join("");
       const practiceBox='<div class="lesson-practice-box"><h3>'+(zh?"练习":"Practice")+'</h3><p class="lesson-practice-intro">'+(zh?"完成所有题目并答对，才能结束本课。":"Answer each question correctly. You can retry a question at any time.")+'</p><div class="lesson-practice-progress"><span>'+(zh?"练习进度":"Practice progress")+'</span><strong id="lessonPracticeProgress">0 / '+practiceTotal+' correct</strong></div>'+qs.map((q,i)=>{const compactAnswers=q.options.every(o=>String(o&&typeof o==="object"?(o.zh||o.en||""):o).length<=24);return '<div class="lesson-question" role="group" aria-labelledby="lessonQuestionTitle'+i+'"><h4 class="lesson-question-title" id="lessonQuestionTitle'+i+'">'+(i+1)+'. '+lessonRenderText(q.q)+'</h4><div class="lesson-answer-options'+(compactAnswers?' compact':'')+'">'+q.options.map((o,j)=>'<label><input type="radio" name="lessonAnswer'+i+'" value="'+j+'"> '+lessonRenderText(o)+'</label>').join("")+'</div><button class="secondary-button check-lesson-answer" type="button" data-question="'+i+'">'+(zh?"检查答案":"Check answer")+'</button><p class="lesson-question-feedback" id="lessonAnswerFeedback'+i+'" role="status"></p></div>';}).join("")+typedPracticeHtml+'</div>';
-      const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
-       el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2 id="lessonDetailHeading">'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
+      const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices&&!(course==="ja"&&window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET?.ms?.[x.id]?.practices)?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
+       el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2 id="lessonDetailHeading">'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(isJapaneseLessonsPreview()?"Preview completed · progress is not saved.":zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
       document.querySelectorAll("#lessonReaderContent [data-lesson-list-toggle]").forEach(button=>button.addEventListener("click",()=>{
         const expanded=button.getAttribute("aria-expanded")==="true";
         button.closest(".lesson-expandable-group").querySelectorAll("[data-expandable-extra]").forEach(item=>{item.hidden=expanded;});
@@ -282,7 +339,7 @@ function lessonTopicKey(x){
         feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
         const passed=ls.practicePassed.filter(Boolean).length;
         el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonFinishNote").textContent=done?(zh?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(zh?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(zh?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
+        el("lessonFinishNote").textContent=done?(isJapaneseLessonsPreview()?"Preview completed · progress is not saved.":zh?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(isJapaneseLessonsPreview()?"All answers correct. Preview completion is local only; no progress will be saved.":zh?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(zh?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
         el("lessonCompletionState").classList.toggle("is-ready",passed===practiceTotal||done);
         el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done?"✓":passed===practiceTotal?"✓":"○";
         if(passed===practiceTotal&&!ls.completing){if(done)void saveCompletedLessonPractice(x);else void completeLesson(x);}
@@ -362,8 +419,9 @@ function lessonTopicKey(x){
     }
 async function openLesson(id){
       const zh=isEnglishCourse()&&translationLanguage==="zh";
+      const preview=isJapaneseLessonsPreview();
       if(ls.busy)return;
-      if(!currentUser||!supabaseClient){
+      if((!currentUser||!supabaseClient)&&!preview){
         showPage("lessons");
         el("lessonStatus").textContent=zh?"请登录后开始课程。":"Sign in to start a lesson. The library can be browsed without signing in.";
         el("accountDialog").classList.add("open");
@@ -372,7 +430,12 @@ async function openLesson(id){
       ls.busy=true;
       try{
         let p=progressFor(id);
-        if(!p){
+        if(preview){
+          if(!p){
+            p={learning_language:course,difficulty:ls.difficulty,lesson_id:id,status:"in_progress",preview:true};
+            ls.progress=ls.progress.filter(item=>!(item.learning_language===course&&item.lesson_id===id&&item.difficulty===ls.difficulty)).concat(p);
+          }
+        }else if(!p){
           const allowance=await loadLessonAllowance();
           if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0)){
             el("lessonStatus").textContent=allowance.known
@@ -406,8 +469,8 @@ async function openLesson(id){
         el("lessonReader").hidden=false;
         el("lessonBack").textContent=zh?"← 返回课程列表":"← Back to lessons";
         renderLesson(lesson);
-        el("lessonStatus").textContent=p.status==="completed"?(zh?"已完成课程已重新打开，可免费复习。":"Completed lesson reopened — free revisit."):(zh?"课程已打开，继续学习无需额外额度。":"Lesson opened. Resuming is free.");
-        await loadLessonAllowance();
+        el("lessonStatus").textContent=preview?"Japanese Lessons preview · answers are checked locally and nothing is saved.":p.status==="completed"?(zh?"已完成课程已重新打开，可免费复习。":"Completed lesson reopened — free revisit."):(zh?"课程已打开，继续学习无需额外额度。":"Lesson opened. Resuming is free.");
+        if(!preview)await loadLessonAllowance();
         renderLessons();
         window.scrollTo({top:0,behavior:"instant"});
       }catch(e){
@@ -416,7 +479,7 @@ async function openLesson(id){
       }finally{ls.busy=false;}
     }
 async function saveCompletedLessonPractice(x){
-      if(ls.completing)return;
+      if(isJapaneseLessonsPreview()||ls.completing)return;
       const zh=isEnglishCourse()&&translationLanguage==="zh";
       ls.completing=true;
       document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
@@ -450,6 +513,13 @@ async function completeLesson(x){
       const zh=isEnglishCourse()&&translationLanguage==="zh";
       const p=progressFor(x.id);
       if(!p||p.status==="completed"){el("lessonStatus").textContent=zh?"课程已完成，复习无需额度。":"Already completed. Revisiting is free.";return;}
+      if(isJapaneseLessonsPreview()){
+        p.status="completed";
+        el("lessonStatus").textContent="Preview completed locally. No account progress, allowance or practice record was changed.";
+        renderLessons();
+        renderLesson(x,true);
+        return;
+      }
       ls.completing=true;
       document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
       const note=el("lessonFinishNote");
@@ -498,6 +568,13 @@ async function loadLessonAllowance(){
         const state={known:false,unlimited:false,remaining:null,limit:null,timezone:"UTC"};
         const setCount=(value,label)=>{count.textContent=value;count.setAttribute("aria-label",label);};
         ls.allowanceKnown=false;ls.allowanceUnlimited=false;ls.allowanceRemaining=null;ls.allowanceLimit=null;
+        if(isJapaneseLessonsPreview()){
+          Object.assign(state,{known:true,unlimited:true,remaining:Infinity});
+          Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:true,allowanceRemaining:Infinity,allowanceLimit:null});
+          note.textContent="Japanese Lessons preview · no account activity or progress is saved.";
+          setCount("Preview","Read-only preview; no lesson allowance is consumed.");
+          return state;
+        }
         if(!currentUser||!supabaseClient){note.textContent="Sign in to view your daily lesson completions.";setCount("—","Sign in to view your daily lesson allowance.");return state;}
         note.textContent="Checking your daily allowance…";setCount("…","Checking your daily lesson allowance.");
         try{

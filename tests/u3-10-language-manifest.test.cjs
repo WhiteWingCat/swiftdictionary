@@ -12,11 +12,14 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.equal(ja.preparationOnly,true);
  assert.equal(ja.launchMilestone,"U4.0");
  assert.equal(ja.contentContract,"content/languages/ja/README.md");
- assert.equal(ja.contentValidator,"scripts/japanese/validate-japanese-content.mjs");
+ assert.equal(ja.contentValidator,"scripts/japanese/validate-japanese-source-content.mjs");
+ assert.equal(ja.legacyTranslationFixtureValidator,"scripts/japanese/validate-japanese-content.mjs");
  assert.match(ja.linguisticFoundations.furiganaAlignment,/concatenate/);
  assert.match(ja.linguisticFoundations.translationProvenance,/per target language/);
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].headwordProvenance,"translationProvenance.ja");
  assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].senseProvenance,"senses[].translationProvenance.ja");
+ assert.equal(ja.translationPairRequirements["en-zh-ms-to-ja"].status,"available-for-existing-course");
+ assert.match(ja.translationPairRequirements["ja-to-en-zh-ms"].storage,/separate revision-aware authored target-language content package/);
  assert.equal(ja.capabilities.learningCourse,false);
  assert.equal(ja.capabilities.translationTarget,true);
  assert.equal(ja.capabilities.translationTargetForExistingCourses,true);
@@ -24,11 +27,23 @@ test("Japanese manifest remains inactive and records all six directed preparatio
  assert.deepEqual(ja.translationPairs.map(pair=>pair.sourceLanguageCode+"->"+pair.targetLanguageCode).sort(),
   ["en->ja","ja->en","ja->ms","ja->zh","ms->ja","zh->ja"]);
  for(const pair of ja.translationPairs){
-  assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":"planned");
+  assert.equal(pair.status,pair.targetLanguageCode==="ja"?"available-for-existing-course":pair.sourceLanguageCode==="ja"?"complete":"planned");
  }
- for(const feature of Object.values(ja.packages)){
-  assert.equal(feature.status,"not-started");
-  assert.deepEqual(feature.files,[]);
+ assert.equal(ja.packages.dictionary.status,"pilot-not-for-runtime");
+ assert.deepEqual(ja.packages.dictionary.files,["content/languages/ja/dictionary/source-content.json"]);
+ assert.equal(ja.packages.dictionary.knownHeadwordCount,1794);
+ assert.equal(ja.packages.dictionary.characterRecordCount,82);
+ assert.equal(ja.packages.dictionary.targetHeadwordCount,1000);
+ assert.equal(ja.packages.lessons.status,"in-progress-not-runtime");
+ assert.deepEqual(ja.packages.lessons.files,["content/languages/ja/lessons/source-content.json"]);
+ assert.equal(ja.packages.lessons.runtimeEnabled,false);
+ assert.equal(ja.packages.dailyLearning.status,"in-progress-not-runtime");
+ assert.deepEqual(ja.packages.dailyLearning.files,["content/languages/ja/daily-learning/source-content.json"]);
+ assert.equal(ja.packages.dailyLearning.runtimeEnabled,false);
+ assert.deepEqual(ja.packages.dailyLearning.catalogueCounts,{dailyTopic:20,dailyApplication:20,dailyDiscovery:93,dailyRevision:20});
+ for(const name of ["quiz","flashcards"]){
+  assert.equal(ja.packages[name].status,"not-started");
+  assert.deepEqual(ja.packages[name].files,[]);
  }
 });
 

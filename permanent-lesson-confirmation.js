@@ -122,6 +122,9 @@
   document.addEventListener("click", event => {
     const button = event.target.closest("#lessonCards .lesson-card");
     if (!button) return;
+    // The Japanese branch preview is read-only: it has no account allowance
+    // to confirm, so let the lesson reader receive the original click.
+    if (window.SWIFT_JAPANESE_LESSONS_PREVIEW === true && window.SWIFT_ACTIVE_COURSE === "ja") return;
     if (button.dataset.confirmedLessonStart === "true") {
       delete button.dataset.confirmedLessonStart;
       return;

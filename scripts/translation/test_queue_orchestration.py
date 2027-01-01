@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location("u311_local_worker_queue", "scripts/translation/local-worker.py")
 worker = importlib.util.module_from_spec(SPEC)
@@ -30,6 +31,8 @@ class FakeBridge:
         action = payload["action"]
         if action == "claim":
             jobs = self.claim_batches.pop(0) if self.claim_batches else []
+            # The real bridge returns the lock owner set by the claim RPC.
+            jobs = [{**job, "locked_by": payload["worker_id"]} for job in jobs]
             return {"ok": True, "jobs": jobs}
         if action == "reuse":
             return {"ok": True, "reused": False}
@@ -54,11 +57,16 @@ class FakeBatchReviewer:
         self.reject_fluency=set(reject_fluency or [])
     def review_batch(self,records):
         self.batches.append(records)
-        return [
-            {"approved":record["source"].get("headword")!="reject",
-             "issues":[] if record["source"].get("headword")!="reject" else ["definition meaning mismatch"]}
-            for record in records
-        ]
+        verdicts=[]
+        for record in records:
+            headword=record["source"].get("headword")
+            if headword=="reject":
+                verdicts.append({"approved":False,"issues":["definition meaning mismatch"]})
+            elif headword in self.reject_fluency:
+                verdicts.append({"approved":False,"issues":["unnatural wording"]})
+            else:
+                verdicts.append({"approved":True,"issues":[]})
+        return verdicts
     def review_fluency_batch(self,records):
         self.fluency_batches.append(records)
         return [
@@ -96,6 +104,9 @@ class TranslationQueueOrchestration(unittest.TestCase):
         actions = [call["action"] for call in bridge.calls]
         self.assertEqual(actions.count("publish"), 2)
         self.assertNotIn("fail", actions)
+        for action in ("claim","reuse","publish"):
+            self.assertTrue(all(call.get("qa_version")==worker.QA_VERSION
+                                for call in bridge.calls if call["action"]==action))
 
     def test_worker_claims_multiple_bounded_batches_until_run_limit(self):
         jobs = [sample_job(i) for i in range(10, 16)]
@@ -139,9 +150,42 @@ class TranslationQueueOrchestration(unittest.TestCase):
         self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
         self.assertEqual(len(reviewer.batches),1)
         self.assertEqual(len(reviewer.batches[0]),2)
-        self.assertEqual(len(reviewer.fluency_batches),1)
-        self.assertEqual(len(reviewer.fluency_batches[0]),2)
+        self.assertEqual(reviewer.fluency_batches,[])
         self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+
+    def test_mixed_targets_share_one_semantic_fluency_batch(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        jobs=[sample_job(37),sample_job(38),sample_job(39)]
+        for job,target in zip(jobs,("en","zh","ms")):
+            job["source_language"]="ja"
+            job["target_language"]=target
+        bridge=FakeBridge(jobs)
+        with mock.patch.object(worker,"structural_errors",return_value=[]):
+            result=worker.run_queue(3,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":3,"published":3,"reused":0,"superseded":0,"failed":0})
+        self.assertEqual(len(reviewer.batches),1)
+        self.assertEqual({record["target_language"] for record in reviewer.batches[0]},{"en","zh","ms"})
+        self.assertEqual(reviewer.fluency_batches,[])
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),3)
+
+    def test_mixed_target_reviewer_batches_are_context_bounded(self):
+        reviewer=FakeBatchReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        jobs=[sample_job(50+i) for i in range(10)]
+        targets=("en","zh","ms")
+        for index,job in enumerate(jobs):
+            job["source_language"]="ja"
+            job["target_language"]=targets[index%len(targets)]
+        bridge=FakeBridge(jobs)
+        with mock.patch.object(worker,"structural_errors",return_value=[]):
+            result=worker.run_queue(10,bridge,lambda:models)
+        self.assertEqual(result["published"],10)
+        self.assertEqual([len(batch) for batch in reviewer.batches],[10])
+        batch_targets=[{record["target_language"] for record in batch} for batch in reviewer.batches]
+        self.assertEqual(set().union(*batch_targets),{"en","zh","ms"})
+        self.assertTrue(any(len(targets)>1 for targets in batch_targets))
+        self.assertEqual(reviewer.fluency_batches,[])
 
     def test_batch_fluency_rejection_fails_only_the_affected_job(self):
         reviewer=FakeBatchReviewer(reject_fluency={"bad"})
@@ -149,6 +193,8 @@ class TranslationQueueOrchestration(unittest.TestCase):
         bridge=FakeBridge([sample_job(35),sample_job(36,headword="bad")])
         result=worker.run_queue(2,bridge,lambda:models)
         self.assertEqual(result,{"claimed":2,"published":1,"reused":0,"superseded":0,"failed":1})
+        self.assertEqual(len(reviewer.batches),1)
+        self.assertEqual(reviewer.fluency_batches,[])
         published=[call["job_id"] for call in bridge.calls if call["action"]=="publish"]
         failed=[call["job_id"] for call in bridge.calls if call["action"]=="fail"]
         self.assertEqual(published,[35])
@@ -181,6 +227,23 @@ class TranslationQueueOrchestration(unittest.TestCase):
             worker.run_queue(2, bridge, broken_factory)
         failures = [call for call in bridge.calls if call["action"] == "fail"]
         self.assertEqual({call["job_id"] for call in failures}, {4, 5})
+
+    def test_batch_review_failure_splits_and_uses_single_pass_without_duplicate_fluency(self):
+        class SplitReviewer(FakeBatchReviewer):
+            def review_batch(self,records):
+                self.batches.append(records)
+                if len(records)>1:
+                    raise ValueError("simulated malformed grouped response")
+                return [{"approved":True,"issues":[]} for _ in records]
+        reviewer=SplitReviewer()
+        models=(FakeTranslator(),FakeGate(),reviewer)
+        bridge=FakeBridge([sample_job(71),sample_job(72,headword="book")])
+        result=worker.run_queue(2,bridge,lambda:models)
+        self.assertEqual(result,{"claimed":2,"published":2,"reused":0,"superseded":0,"failed":0})
+        self.assertEqual([len(batch) for batch in reviewer.batches],[2,1,1])
+        self.assertEqual(reviewer.fluency_batches,[])
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="publish"]),2)
+        self.assertEqual(len([call for call in bridge.calls if call["action"]=="fail"]),0)
 
 if __name__ == "__main__":
     unittest.main()

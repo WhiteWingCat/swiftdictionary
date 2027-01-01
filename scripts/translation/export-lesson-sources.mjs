@@ -11,15 +11,15 @@ import vm from "node:vm";
 const args=process.argv.slice(2),arg=name=>{const i=args.indexOf(name);return i<0?null:args[i+1];};
 const language=arg("--language"),output=arg("--out"),idsFile=arg("--ids-file");
 const allIds=args.includes("--all-ids")&&process.env.SWIFT_TRANSLATION_DIFF_MODE==="1";
-if(!["en","zh","ms"].includes(language||"")||!output||(!idsFile&&!allIds)||(args.includes("--all-ids")&&!allIds))throw new Error("Usage: node scripts/translation/export-lesson-sources.mjs --language <en|zh|ms> (--ids-file <ids.txt> | --all-ids in internal diff mode) --out <lessons.jsonl>");
+if(!["en","zh","ms","ja"].includes(language||"")||!output||(!idsFile&&!allIds)||(args.includes("--all-ids")&&!allIds))throw new Error("Usage: node scripts/translation/export-lesson-sources.mjs --language <en|zh|ms|ja> (--ids-file <ids.txt> | --all-ids in internal diff mode) --out <lessons.jsonl>");
 const wanted=allIds?null:new Set(fs.readFileSync(idsFile,"utf8").split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
 if(!allIds&&!wanted.size)throw new Error("An explicit non-empty Lesson ID filter is required.");
 const root=process.cwd(),loader=fs.readFileSync(path.join(root,"js/core/content-loader.js"),"utf8");
 const start=loader.indexOf("lessons: Object.freeze({"),end=loader.indexOf("dailyLearning: Object.freeze({",start);
 if(start<0||end<0)throw new Error("Could not locate runtime Lessons asset allow-list.");
 const block=loader.slice(start,end),match=block.match(new RegExp(language+": Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\)"));
-if(!match)throw new Error("No Lessons assets are registered for "+language+".");
-const assets=[...match[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)].map(m=>m[1]);
+if(!match&&language!=="ja")throw new Error("No Lessons assets are registered for "+language+".");
+const assets=match?[...match[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)].map(m=>m[1]):[];
 const window={};
 const sandbox={window,console:Object.freeze({log(){},warn(){},error(){},info(){},debug(){}})};
 vm.createContext(sandbox,{codeGeneration:{strings:false,wasm:false}});
@@ -27,7 +27,8 @@ for(const asset of assets){
  const full=path.join(root,asset);if(!fs.existsSync(full))throw new Error("Runtime-listed Lessons asset is missing: "+asset);
  new vm.Script(fs.readFileSync(full,"utf8"),{filename:asset}).runInContext(sandbox,{timeout:5000});
 }
-const source=language==="en"?window.SWIFT_ENGLISH_LESSONS:language==="zh"?window.SWIFT_CHINESE_LESSONS:window.SWIFT_MALAY_LESSONS;
+let source=language==="en"?window.SWIFT_ENGLISH_LESSONS:language==="zh"?window.SWIFT_CHINESE_LESSONS:language==="ms"?window.SWIFT_MALAY_LESSONS:window.SWIFT_JAPANESE_LESSONS;
+if(!source&&language==="ja"&&assets.length===0)source={beginner:[],intermediate:[],advanced:[]};
 if(!source||typeof source!=="object")throw new Error("Lessons source catalogue was not initialized for "+language+".");
 const levels=["beginner","intermediate","advanced"];
 const records=levels.flatMap(level=>(Array.isArray(source[level])?source[level]:[]).map(item=>({...item,difficulty:item?.difficulty||level})));

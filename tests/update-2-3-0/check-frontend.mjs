@@ -121,6 +121,7 @@ const makeRevisionContent = vm.runInNewContext(
    const dailyRevisionMaterials = ${JSON.stringify(activityMaterials.dailyRevisionMaterials)};
    const isMalayLearningCourse = () => false;
 const isChineseLearningCourse = () => false;
+const isJapaneseLearningCourse = () => false;
 const translationLanguage = "en";
    ${dailyScript.slice(makeRevisionStart,makeRevisionEnd)}
    makeRevisionContent;`
@@ -300,7 +301,7 @@ if (!dailyStartActivitySource.includes('p_topic_id:activityType === "daily_disco
   throw new Error("Global Daily Discovery sessions must use the approved null topic/difficulty catalogue metadata.");
 }
 if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage(page')
-    || !html.includes('if (page === "lessonDetail" && !currentUser) page = "lessons";')
+    || !html.includes('if (page === "lessonDetail" && !currentUser && !japaneseLessonsPreview) page = "lessons";')
     || !html.includes("function refreshTranslationViews(nextLanguage)")
     || !html.includes("window.SwiftDictionaryLessons?.refreshTranslation?.()")
     || !html.includes("window.refreshDailyLearningTranslation")) {
@@ -664,7 +665,7 @@ if (renderedTopicCards.some(card => card.includes("Completed · replay is free")
 }
 mockData.daily_activity_sessions = curated.topics.map(item => item.id).map(content_id => ({
   user_id:"test-user",activity_type:"daily_topic",language_code:"en",content_id,topic_id:"test-topic",
-  correct_count:null,question_count:null,completed_at:"2026-11-09T08:00:00.000Z",status:"completed"
+  correct_count:null,question_count:null,completed_at:"2026-11-10T08:00:00.000Z",status:"completed"
 }));
 // Start the second fixture render from a clean mock DOM, matching a fresh
 // Daily Learning panel after its server-backed content state changes.

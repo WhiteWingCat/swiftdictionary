@@ -1,0 +1,58 @@
+name: U4.0 Japanese Daily Learning validation
+
+on:
+  push:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - "content/languages/ja/daily-learning/**"
+      - "content/languages/ja/manifest.json"
+      - "data/japanese-daily-learning.js"
+      - "scripts/japanese/validate-japanese-daily-learning.mjs"
+      - "scripts/japanese/export-japanese-daily-learning.mjs"
+      - "daily-learning.js"
+      - "js/core/content-loader.js"
+      - "tests/japanese-daily-learning-source.test.mjs"
+      - "supabase/migrations/20270101100000_u40_japanese_daily_learning_catalogue.sql"
+      - ".github/workflows/u4.0-japanese-daily-learning-validation.yml"
+  pull_request:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - "content/languages/ja/daily-learning/**"
+      - "content/languages/ja/manifest.json"
+      - "data/japanese-daily-learning.js"
+      - "scripts/japanese/validate-japanese-daily-learning.mjs"
+      - "scripts/japanese/export-japanese-daily-learning.mjs"
+      - "daily-learning.js"
+      - "js/core/content-loader.js"
+      - "tests/japanese-daily-learning-source.test.mjs"
+      - "supabase/migrations/20270101100000_u40_japanese_daily_learning_catalogue.sql"
+      - ".github/workflows/u4.0-japanese-daily-learning-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u4.0-japanese-daily-learning-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Japanese Daily Learning source
+        run: node scripts/japanese/validate-japanese-daily-learning.mjs
+      - name: Verify generated Japanese Daily Learning asset
+        run: node scripts/japanese/export-japanese-daily-learning.mjs --check
+      - name: Run Japanese Daily Learning regressions
+        run: node --test tests/japanese-daily-learning-source.test.mjs
+      - name: Run Japanese Lessons source regressions
+        run: node --test tests/japanese-lessons-source.test.mjs

@@ -28,11 +28,24 @@ try{
   assert.ok(row.payload.explanation||row.payload.summary,"Lesson learning text is required");
   assert.ok(!("topicDisplay" in row.payload),"localized display objects must be projected to source-language text");
  }
+ const japaneseOut=path.join(temp,"ja.jsonl");
+ const japanese=spawnSync(process.execPath,["scripts/translation/export-lesson-sources.mjs","--language","ja","--all-ids","--out",japaneseOut],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"1"}});
+ assert.equal(japanese.status,0,"Japanese Lesson exporter must accept an empty pre-course catalogue and future Japanese assets: "+japanese.stderr);
+ const japaneseRows=fs.readFileSync(japaneseOut,"utf8").split(/\r?\n/).filter(Boolean).map(JSON.parse);
+ const japaneseManifest=JSON.parse(fs.readFileSync("content/languages/ja/manifest.json","utf8"));
+ assert.ok(japaneseRows.every(row=>row.contentType==="lesson"&&row.sourceLanguage==="ja"),"Japanese Lesson export must retain source-language metadata");
+ assert.equal(japaneseRows.length,japaneseManifest.packages.lessons.totalLessons,"Japanese source exporter must load the full manifest-registered curriculum.");
+ const greeting=japaneseRows.find(row=>row.sourceId==="ja.lesson.n5.greetings");
+ assert.ok(greeting,"Japanese N5 greeting lesson must be exported.");
+ assert.ok(greeting.payload.examples[0].reading,"Kana readings must survive source export.");
+ assert.ok(greeting.payload.practices[0].q&&Array.isArray(greeting.payload.practices[0].options),"Runtime practice fields must be adapted for Translation Bus export.");
+ assert.equal(greeting.sourceRevision,"1","Source revision must be pinned for stale-output protection.");
+
  const empty=path.join(temp,"empty.ids"),out=path.join(temp,"empty.jsonl");
  fs.writeFileSync(empty,"");
  const run=spawnSync(process.execPath,["scripts/translation/export-lesson-sources.mjs","--language","en","--ids-file",empty,"--out",out],{encoding:"utf8"});
  assert.notEqual(run.status,0,"unfiltered Lesson export must be blocked");
  const unguarded=spawnSync(process.execPath,["scripts/translation/export-lesson-sources.mjs","--language","en","--all-ids","--out",out],{encoding:"utf8",env:{...process.env,SWIFT_TRANSLATION_DIFF_MODE:"0"}});
  assert.notEqual(unguarded.status,0,"all-entry Lesson export must require internal diff mode");
- process.stdout.write("U3.11 Lesson exporter fixtures passed for en/zh/ms.\n");
+ process.stdout.write("U3.11 Lesson exporter fixtures passed for en/zh/ms/ja.\n");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

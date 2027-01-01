@@ -50,6 +50,21 @@
     });
   }
   const japaneseTranslationData=()=>window.SWIFT_DICTIONARY_JA_TRANSLATIONS||{};
+  function japaneseTargetProvenance(){
+    const source=japaneseTranslationData();
+    return {
+      sourceType:"machine-assisted",
+      sourceName:"SwiftDictionary U3.10 Japanese Dictionary support overlay",
+      license:"Original SwiftDictionary translation content",
+      licenseStatus:"verified",
+      authoringNote:source.provenance||"Machine-assisted Japanese translation draft; human linguistic review follows release."
+    };
+  }
+  function withJapaneseProvenance(existing){
+    const provenance=existing&&typeof existing==="object"&&!Array.isArray(existing)?{...existing}:{};
+    if(!provenance.ja)provenance.ja=japaneseTargetProvenance();
+    return provenance;
+  }
   function japanesePartLabel(part,languageCode){
     const raw=String(part||"").trim();
     if(!raw)return "";
@@ -90,6 +105,8 @@
       if(record.headword){
         entry.headwordJa=record.headword;
         entry.headwordTranslations={...(entry.headwordTranslations||{}),ja:record.headword};
+        entry.headwordTranslationStatus={...(entry.headwordTranslationStatus||{}),ja:"machine_assisted_draft"};
+        entry.translationProvenance=withJapaneseProvenance(entry.translationProvenance);
       }
       let entryTranslated=false;
       for(let index=0;index<sourceSenses.length;index++){
@@ -100,6 +117,7 @@
         sourceSense.translations={...(sourceSense.translations||{}),ja:translatedSense.definition};
         if(Array.isArray(translatedSense.examples))sourceSense.examplesJa=[...translatedSense.examples];
         sourceSense.translationStatus={...(sourceSense.translationStatus||{}),ja:"machine_assisted_draft"};
+        sourceSense.translationProvenance=withJapaneseProvenance(sourceSense.translationProvenance);
         sourceSense.translationProvenanceJa=translatedSense.provenance||japaneseTranslationData().provenance;
         translatedSenses++;entryTranslated=true;
       }

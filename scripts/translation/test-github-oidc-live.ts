@@ -3,6 +3,9 @@ import { handleRequest } from "../../supabase/functions/translation-runner-bridg
 const endpoint = Deno.env.get("ACTIONS_ID_TOKEN_REQUEST_URL");
 const requestToken = Deno.env.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN");
 const audience = "https://github.com/WhiteWingCat/swiftdictionary";
+const workerSource = await Deno.readTextFile(new URL("./local-worker.py", import.meta.url));
+const qaVersion = workerSource.match(/^QA_VERSION = "([^"]+)"/m)?.[1];
+if (!qaVersion) throw new Error("Could not read the local worker QA profile.");
 if (!endpoint || !requestToken) throw new Error("GitHub Actions did not provide an OIDC token request endpoint.");
 
 const tokenUrl = new URL(endpoint);
@@ -43,6 +46,7 @@ const request = new Request("https://bridge.test/translation-runner-bridge", {
   },
   body: JSON.stringify({
     action: "claim",
+    qa_version: qaVersion,
     worker_id: "123e4567-e89b-42d3-a456-426614174000",
     batch_size: 1,
   }),

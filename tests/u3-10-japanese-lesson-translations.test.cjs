@@ -1008,8 +1008,9 @@ test("English Lessons runtime loads and packages all 72 permanent source lessons
  assert.equal(new Set(ids).size,72,"all loaded English lesson IDs are unique");
  const loader=read("js/core/content-loader.js");
  for(const file of files)assert.ok(loader.includes('"'+file), "content loader includes "+file);
- assert.match(loader,/loadSequential\(assets\.lessons\.en\.slice\(0,1\)\)/,"base English lesson catalogue loads first");
- assert.match(loader,/loadSequential\(\[\.\.\.assets\.lessons\.en\.slice\(1\)/,"all English expansion tranches load before package merge");
+  assert.match(loader,/feature === "lessons" && \["en","zh","ms"\]\.includes\(code\)/,"all existing course Lesson catalogues use the bounded loader");
+  assert.match(loader,/await loadSequential\(sources\.slice\(0,1\)\)/,"base Lesson catalogue loads before expansion tranches");
+  assert.match(loader,/await loadConcurrent\(sources\.slice\(1\)\)/,"ordered Lesson expansion and target overlays load in bounded concurrent batches");
  assert.equal(permanent.filter(item=>item.difficulty==="beginner").length,24,"beginner catalogue has 24 lessons");
  assert.equal(permanent.filter(item=>item.difficulty==="intermediate").length,24,"intermediate catalogue has 24 lessons");
  assert.equal(permanent.filter(item=>item.difficulty==="advanced").length,24,"advanced catalogue has 24 lessons");

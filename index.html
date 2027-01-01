@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#172b49">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.6-dictionary-p9">
+  <meta name="swift-build-revision" content="u4.0-japanese-ja1">
   <title>SwiftDictionary — Everyday English</title>
   <style>:root{
       color-scheme: dark;
@@ -527,7 +527,7 @@ Lessons and Quiz use one text anchor and size. */
           <div class="difficulty-tabs" role="group" aria-label="Lesson difficulty"><button class="difficulty-tab active" data-difficulty="beginner">Beginner</button><button class="difficulty-tab" data-difficulty="intermediate">Intermediate</button><button class="difficulty-tab" data-difficulty="advanced">Advanced</button></div>
           <div id="lessonLibrary">
             <div id="lessonAllowance" class="lesson-allowance" aria-live="polite"><div><strong>Daily lesson allowance</strong><small id="lessonAllowanceNote">Sign in to view your daily lesson completions.</small></div><span id="lessonAllowanceCount" class="lesson-allowance-count">—</span></div>
-            <div class="lesson-library-toolbar"><p id="lessonDifficultySummary" class="lesson-muted"></p><div class="lesson-library-filters"><label class="lesson-filter">Topic <select id="lessonTopicFilter"><option value="all">All topics</option></select></label><span id="lessonProgressSummary" class="lesson-muted"></span></div></div>
+            <div class="lesson-library-toolbar"><p id="lessonDifficultySummary" class="lesson-muted"></p><div class="lesson-library-filters"><label id="lessonJlptFilterWrap" class="lesson-filter" hidden>JLPT level <select id="lessonJlptFilter"><option value="all">All levels</option></select></label><label class="lesson-filter">Topic <select id="lessonTopicFilter"><option value="all">All topics</option></select></label><span id="lessonProgressSummary" class="lesson-muted"></span></div></div>
             <div id="lessonCards" class="lesson-card-grid"></div>
           </div>
         </section>
@@ -851,16 +851,16 @@ Lessons and Quiz use one text anchor and size. */
 
   <script src="supabase-config.js"></script>
   <script src="age-gate.js?v=3.1.0-age3"></script>
-  <script src="js/core/language-registry.js?v=3.10.0-ja43"></script>
+  <script src="js/core/language-registry.js?v=4.0.0-ja-preview1"></script>
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.6.0-p2"></script>
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
-  <script src="js/core/content-packages.js?v=3.0.0"></script>
-  <script src="js/core/content-loader.js?v=3.7.0-p1"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p88"></script>
+  <script src="js/core/content-packages.js?v=3.0.1"></script>
+  <script src="js/core/content-loader.js?v=4.0.0-ja3"></script>
+  <script src="js/core/feature-loader.js?v=4.0.0-ja-preview2"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
-  <script src="js/core/ui-localization-loader.js?v=3.10.0-ja1"></script>
+  <script src="js/core/ui-localization-loader.js?v=4.0.0-ja1"></script>
   <script>
     // Load the isolated mock adapter only for explicit preview test sessions.
     // Normal signed-in Dictionary visits never download this test-only script.
@@ -868,10 +868,23 @@ Lessons and Quiz use one text anchor and size. */
       document.write('<script src="mock-testing.js?v=2.8.0-r4"><\/script>');
     }
   </script>
-  <script src="js/core/dictionary-translation-overlay.js?v=3.6.0-p2"></script>
+  <script src="js/core/dictionary-translation-overlay.js?v=4.0.0-ja1"></script>
   <script src="js/core/translation-catalogue-client.js?v=3.11.0-p1"></script>
   <script src="js/core/global-language-selectors.js?v=3.4.0-p3"></script>
   <script>
+    // The Japanese course selector is exposed only on an explicitly opted-in
+    // non-production Pages preview (or local development) session.
+    if (window.SWIFT_JAPANESE_LESSONS_PREVIEW === true) {
+      for (const id of ["courseSelect","preferenceLearning"]) {
+        const select = document.getElementById(id);
+        if (select && ![...select.options].some(option => option.value === "ja")) {
+          const option = document.createElement("option");
+          option.value = "ja";
+          option.textContent = "日本語 · Lessons preview";
+          select.append(option);
+        }
+      }
+    }
     // Dictionary and lesson catalogues are populated only when their language
     // package is requested. Keep stable lexical handles for legacy feature code.
     let englishWords = [];
@@ -891,7 +904,10 @@ Lessons and Quiz use one text anchor and size. */
       if (code === "ms" && Array.isArray(window.SWIFT_MALAY_DICTIONARY)) return window.SWIFT_MALAY_DICTIONARY;
       return isChineseCourse(code) ? chineseWords : isEnglishCourse(code) ? englishWords : [];
     };
-    let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
+    let course = activeLanguage(storedCoursePreferences.learning_language)
+      && (storedCoursePreferences.learning_language !== "ja"
+        || (window.SWIFT_JAPANESE_LESSONS_PREVIEW === true && location.hash === "#lessons"))
+      ? storedCoursePreferences.learning_language : "en";
     let translationLanguage = activeTranslationLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
@@ -1753,7 +1769,7 @@ Lessons and Quiz use one text anchor and size. */
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
       try { localStorage.setItem(preferenceStorageKey, JSON.stringify(value)); } catch {}
-      if (currentUser && supabaseClient) {
+      if (currentUser && supabaseClient && !(window.SWIFT_JAPANESE_LESSONS_PREVIEW === true && course === "ja")) {
         const preferenceUserId = currentUser.id;
         const preferenceClient = supabaseClient;
         preferenceWriteQueue = preferenceWriteQueue.then(async () => {
@@ -1776,6 +1792,11 @@ Lessons and Quiz use one text anchor and size. */
       window.showSwiftDictionaryToast?.(message,"info",2300);
     }
     document.getElementById("courseSelect").addEventListener("change", e => {
+      if(e.target.value==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&document.getElementById("lessonsPage")?.hidden){
+        e.target.value=course;
+        window.showSwiftDictionaryToast?.("Open Lessons before selecting the Japanese preview course.","info",3500);
+        return;
+      }
       document.getElementById("preferenceLearning").value=e.target.value;
       course=e.target.value;
       window.SWIFT_ACTIVE_COURSE = course;
@@ -1808,7 +1829,7 @@ Lessons and Quiz use one text anchor and size. */
       // could restore the previous course before the queued upsert completed.
       // Re-sync course-scoped saved words only after the new preference is
       // persisted, and ignore a response if the account/course changed again.
-      if(currentUser){
+      if(currentUser&&!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja")){
         const preferenceUserId=currentUser.id;
         const requestedCourse=course;
         preferenceWriteQueue.then(()=>{
@@ -1875,7 +1896,16 @@ Lessons and Quiz use one text anchor and size. */
           :"Translation updated. This lesson has been refreshed.";
       }
       if(typeof window.SwiftDictionaryFlashcards?.refreshTranslation==="function")window.SwiftDictionaryFlashcards.refreshTranslation();
-      void refreshActiveRouteContent().catch(error => console.warn("Could not refresh active language content:", error));
+      void refreshActiveRouteContent().catch(error => {
+        console.warn("Could not refresh active language content:", error);
+      }).finally(() => {
+        // The selected target-language assets may finish loading after the
+        // immediate refresh above. Always refresh static Lesson/Daily Learning
+        // overlays when the route refresh settles, including a partial failure
+        // in an unrelated feature loader.
+        window.SwiftDictionaryLessons?.refreshTranslation?.();
+        window.refreshDailyLearningTranslation?.();
+      });
     }
     document.getElementById("translationSelect").addEventListener("change", e => {
       refreshTranslationViews(e.target.value);
@@ -2195,10 +2225,24 @@ Lessons and Quiz use one text anchor and size. */
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         if (document.getElementById("dictionaryPage")?.hidden) return false;
         words = dictionaryEntriesFor(course);
-        try {
-          await window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary?.(words, languageCode, translationCode);
-        } catch (translationError) {
-          console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+        // Local U3.10 overlays are sufficient to render the selected support language.
+        // U3.11 published rows are optional enrichment and must never hold the Dictionary
+        // bootstrap/loading surface open while a remote RPC is slow or unavailable.
+        const applyPublishedDictionary = window.SWIFT_TRANSLATION_CATALOGUE_CLIENT?.applyDictionary;
+        if (typeof applyPublishedDictionary === "function") {
+          void Promise.resolve()
+            .then(() => window.SWIFT_TRANSLATION_CATALOGUE_CLIENT.applyDictionary(words, languageCode, translationCode))
+            .then(result => {
+              if (!(Number(result?.applied) > 0) ||
+                  request !== dictionaryLoadSequence ||
+                  languageCode !== course ||
+                  translationCode !== translationLanguage) return;
+              render();
+              if (activeWord && backdrop.classList.contains("open")) openWord(activeWord);
+            })
+            .catch(translationError => {
+              console.warn("[SwiftDictionary] Published Dictionary translations could not be refreshed; existing overlays remain available.", translationError);
+            });
         }
         if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
         makeAlphabet();
@@ -2222,10 +2266,9 @@ Lessons and Quiz use one text anchor and size. */
       if (activePage === "dictionary") {
         await loadDictionaryPackage(course, translationLanguage);
       } else if (activePage === "lessons" || activePage === "lessonDetail") {
-        await Promise.all([
-          window.SwiftDictionaryFeatureLoader.load("lessons"),
-          window.SwiftDictionaryFeatureLoader.load("dailyLearning")
-        ]);
+        const lessonLoads=[window.SwiftDictionaryFeatureLoader.load("lessons")];
+        if(!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja"))lessonLoads.push(window.SwiftDictionaryFeatureLoader.load("dailyLearning"));
+        await Promise.all(lessonLoads);
         window.SwiftDictionaryLessons?.refreshTranslation?.();
         window.refreshDailyLearningTranslation?.();
       } else if (activePage === "preferences") {
@@ -2731,8 +2774,13 @@ Lessons and Quiz use one text anchor and size. */
     };
 
     function showPage(page, updateHash = true, options = {}) {
+      const japaneseLessonsPreview=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja";
+      if(japaneseLessonsPreview&&["dictionary","quiz","flashcards"].includes(page)){
+        page="lessons";
+        window.showSwiftDictionaryToast?.("Japanese preview currently contains Lessons only.","info",3500);
+      }
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
-      if (page === "lessonDetail" && !currentUser) page = "lessons";
+      if (page === "lessonDetail" && !currentUser && !japaneseLessonsPreview) page = "lessons";
       if (!pageIds[page]) page = "dictionary";
       cancelPageLoading();
       const previousPage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || null;
@@ -2762,10 +2810,12 @@ Lessons and Quiz use one text anchor and size. */
         pendingPageLoads.push(requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
           await window.SwiftDictionaryLessons?.initialise?.();
         }));
-        pendingPageLoads.push(requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
-          await window.SwiftDictionaryDailyLearning?.initialise?.();
-          window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
-        }));
+        if(!(window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja")){
+          pendingPageLoads.push(requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
+            await window.SwiftDictionaryDailyLearning?.initialise?.();
+            window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
+          }));
+        }
       }
       if (page === "preferences") {
         pendingPageLoads.push(requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
@@ -3341,7 +3391,7 @@ Lessons and Quiz use one text anchor and size. */
         const personalTestAccess = personalTestQ.error ? false : personalTestQ.data === true;
         const prefs = prefsQ.data || {learning_language:course,translation_language:translationLanguage,timezone:browserTimezone()};
         const preferenceSelectionChanged = preferenceSelectionVersionAtStart !== coursePreferenceSelectionVersion;
-        const safeLearningLanguage=activeLanguage(prefs.learning_language)?prefs.learning_language:course;
+        const safeLearningLanguage=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja"?"ja":activeLanguage(prefs.learning_language)?prefs.learning_language:course;
         const safeTranslationLanguage=activeTranslationLanguage(prefs.translation_language)?prefs.translation_language:translationLanguage;
         const activeLearningLanguage=preferenceSelectionChanged?course:safeLearningLanguage;
         const effectivePrefs={...prefs,learning_language:safeLearningLanguage,translation_language:safeTranslationLanguage};
@@ -3675,6 +3725,10 @@ Lessons and Quiz use one text anchor and size. */
       const learning = document.getElementById("preferenceLearning").value;
       const translation = document.getElementById("preferenceTranslation").value;
       const timezone = document.getElementById("preferenceTimezone").value.trim();
+      if(learning==="ja"&&window.SWIFT_JAPANESE_LESSONS_PREVIEW===true){
+        status.textContent="Japanese Lessons preview is temporary. Open the Lessons page and choose Japanese from the top course selector; account preferences are not changed.";
+        return;
+      }
       try {
         if(!activeLanguage(learning)||!activeTranslationLanguage(translation))throw new Error("Choose an active learning course and a supported translation language.");
 
@@ -3877,6 +3931,7 @@ Lessons and Quiz use one text anchor and size. */
     function applyLearningCourseAvailability(){
       syncMalayTargetOptionAvailability();
       const chinese=isChineseCourse();
+      const japaneseLessonsPreview=window.SWIFT_JAPANESE_LESSONS_PREVIEW===true&&course==="ja";
       const lessonsSignedIn=!!currentUser;
       const lessonsPage=quizEl("lessonsPage");
       const lessonBanner=lessonsPage?.querySelector(".learning-banner");
@@ -3884,20 +3939,21 @@ Lessons and Quiz use one text anchor and size. */
       const lessonTitle=quizEl("lessonsHeading");
       const lessonDescription=lessonBanner?.querySelector(".page-intro");
       if(lessonEyebrow)lessonEyebrow.textContent=!chinese&&translationLanguage==="zh"?"学习":"LEARNING";
-      if(lessonTitle)lessonTitle.textContent=chinese?"Chinese Lessons":isMalayCourse()?"Malay Lessons":translationLanguage==="zh"?"课程":"Lessons";
-      if(lessonDescription)lessonDescription.textContent=chinese
-        ?"Learn Simplified Chinese with pinyin, clear explanations, examples and interactive practice."
+      if(lessonTitle)lessonTitle.textContent=japaneseLessonsPreview?"Japanese Lessons":chinese?"Chinese Lessons":isMalayCourse()?"Malay Lessons":translationLanguage==="zh"?"课程":"Lessons";
+      if(lessonDescription)lessonDescription.textContent=japaneseLessonsPreview
+        ?"日本語の文型と日常表現を、目安となるJLPT N5〜N1のレベル別に学びます。"
+        :chinese?"Learn Simplified Chinese with pinyin, clear explanations, examples and interactive practice."
         :isMalayCourse()?"Learn Malaysian Standard Malay through guided lessons, examples and interactive practice."
         :translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice.";
       if(quizEl("lessonBack"))quizEl("lessonBack").textContent=!chinese&&translationLanguage==="zh"?"← 返回课程列表":"← Back to lessons";
-      quizEl("lessonsSignedOut").hidden=lessonsSignedIn;
-      quizEl("lessonsPage").classList.toggle("learning-signed-out",!lessonsSignedIn);
-      quizEl("lessonDetailPage").classList.toggle("learning-signed-out",!lessonsSignedIn);
-      if(!lessonsSignedIn&&!quizEl("lessonDetailPage").hidden){quizEl("lessonDetailPage").hidden=true;quizEl("lessonsPage").hidden=false;}
-quizEl("lessonsChineseUnavailable").hidden=true;
-      quizEl("dailyLearningPage").hidden=!lessonsSignedIn;
-quizEl("lessonsPage").querySelector(".difficulty-tabs").hidden=!lessonsSignedIn;
-quizEl("lessonLibrary").hidden=!lessonsSignedIn;
+      quizEl("lessonsSignedOut").hidden=lessonsSignedIn||japaneseLessonsPreview;
+      quizEl("lessonsPage").classList.toggle("learning-signed-out",!lessonsSignedIn&&!japaneseLessonsPreview);
+      quizEl("lessonDetailPage").classList.toggle("learning-signed-out",!lessonsSignedIn&&!japaneseLessonsPreview);
+      if(!lessonsSignedIn&&!japaneseLessonsPreview&&!quizEl("lessonDetailPage").hidden){quizEl("lessonDetailPage").hidden=true;quizEl("lessonsPage").hidden=false;}
+      quizEl("lessonsChineseUnavailable").hidden=true;
+      quizEl("dailyLearningPage").hidden=!lessonsSignedIn||japaneseLessonsPreview;
+      quizEl("lessonsPage").querySelector(".difficulty-tabs").hidden=!lessonsSignedIn&&!japaneseLessonsPreview;
+      quizEl("lessonLibrary").hidden=!lessonsSignedIn&&!japaneseLessonsPreview;
       const quizLanguage=window.SWIFT_LANGUAGE_REGISTRY?.get(course);
       const quizSupported=!!quizLanguage?.capabilities?.quiz && quizLanguage.status==="active";
       const quizUnavailable=quizEl("quizChineseUnavailable");
