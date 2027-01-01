@@ -130,6 +130,7 @@ try {
   assert.equal(openState.activeLesson,true,"Japanese lesson should open in preview: "+JSON.stringify(openState));
   assert.equal(openState.detailHidden,false,"Lesson detail page should be visible: "+JSON.stringify(openState));
   assert.equal(openState.readerHidden,false,"Lesson reader should be visible: "+JSON.stringify(openState));
+  assert.equal(physicalClickFired,true,"Native pointer click must dispatch a click event; programmatic click is diagnostic only: "+JSON.stringify(openState));
   assert.match(await page.locator("#lessonReaderContent").innerText(),/[ぁ-んァ-ン一-龯]/,"Lesson reader should render Japanese text");
 
   const questionCount=await page.locator(".check-lesson-answer").count();
