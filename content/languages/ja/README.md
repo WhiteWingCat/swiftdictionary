@@ -439,3 +439,7 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 09)
 - Completed all 16 N3 detailed lesson translations across the three target languages. Added the first two N2 lessons, covering concessive contrast with ものの and partial negation with とは限らない.
 - Cumulative detailed coverage is 48/76 lessons per target (144 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and two N2 lessons. Remaining detail backlog: 28 lessons per target.
+
+### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 10)
+- Added five N2 detail translations covering unavoidable actions (ざるを得ない), adapting to conditions (に応じて), formal topic marking (に関して), accompanying effects (に伴って), and discoveries from trying an action (たところ).
+- Cumulative detailed coverage is 53/76 lessons per target (159 lesson-target records): all 15 N5, all 15 N4, all 16 N3 and seven N2 lessons. Remaining detail backlog: 23 lessons per target.
