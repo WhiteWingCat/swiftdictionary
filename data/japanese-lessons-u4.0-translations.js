@@ -1,5 +1,5 @@
 /* Generated from content/languages/ja/lessons/detail-translations.json. Do not edit by hand. */
-window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
+const japaneseLessonOutboundBatch = {
   "en": {
     "ja.lesson.n5.kore-sore": {
       "topic": "Demonstratives",
@@ -534,4 +534,10 @@ window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
       ]
     }
   }
+});
+const japaneseLessonOutboundBase = window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET || {};
+window.SWIFT_JAPANESE_LESSON_TRANSLATIONS_BY_TARGET = Object.freeze({
+  en:Object.freeze({...japaneseLessonOutboundBase.en,...japaneseLessonOutboundBatch.en}),
+  zh:Object.freeze({...japaneseLessonOutboundBase.zh,...japaneseLessonOutboundBatch.zh}),
+  ms:Object.freeze({...japaneseLessonOutboundBase.ms,...japaneseLessonOutboundBatch.ms})
 });
