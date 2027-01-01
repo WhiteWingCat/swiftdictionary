@@ -967,6 +967,7 @@ const dailyUi = (english, chinese) => translationLanguage === "ja" ? (window.Swi
         : null;
     }
     const candidates = revisionCandidates(snapshot.lessonResults, snapshot.dailyResults, snapshot.completedToday);
+    if (!candidates.length) return null;
     const best = candidates[0];
     const equallyRanked = best && best.accuracy === null
       ? candidates.filter(item=>item.priority===best.priority && item.accuracy===null)
