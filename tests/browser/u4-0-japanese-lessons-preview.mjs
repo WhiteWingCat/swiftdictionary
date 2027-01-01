@@ -7,6 +7,10 @@ const context = await browser.newContext({ viewport:{width:1440,height:1000} });
 const page = await context.newPage();
 const supabaseWrites = [];
 const pageErrors = [];
+async function dismissReleaseNotes(){
+  const done=page.locator("#swiftReleaseBackdrop .swift-release-done");
+  if(await done.count()&&await done.isVisible())await done.click();
+}
 
 page.on("pageerror", error => pageErrors.push(error.message));
 await page.route(/https:\/\/[^/]+\.supabase\.co\//, async route => {
@@ -22,6 +26,8 @@ try {
   assert.equal(response?.status(),200,"Preview page should load successfully");
   await page.locator("#lessonsPage").waitFor({state:"visible",timeout:60000});
   await page.waitForFunction(() => window.SWIFT_JAPANESE_LESSONS_PREVIEW === true, null, {timeout:15000});
+  await page.waitForTimeout(1500);
+  await dismissReleaseNotes();
   assert.equal(await page.locator('#courseSelect option[value="ja"]').count(),1,"Japanese course option should be exposed only in preview");
 
   await page.evaluate(() => {
@@ -45,6 +51,7 @@ try {
 
   const expectedCounts={beginner:{N5:15,N4:15,total:30},intermediate:{N3:16,total:16},advanced:{N2:20,N1:10,total:30}};
   for (const [difficulty,levels] of Object.entries(expectedCounts)) {
+    await dismissReleaseNotes();
     if(difficulty!=="beginner"){
       await page.locator(`button[data-difficulty="${difficulty}"]`).click();
       await page.waitForFunction(expected =>
