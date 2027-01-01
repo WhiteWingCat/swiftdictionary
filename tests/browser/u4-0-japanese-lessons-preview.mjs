@@ -84,6 +84,7 @@ try {
 
   const firstCard=page.locator("#lessonCards .lesson-card").first();
   assert.equal(await firstCard.isEnabled(),true,"A Japanese preview lesson should be openable without an account");
+  await firstCard.scrollIntoViewIfNeeded();
   const firstCardInfo=await firstCard.evaluate(el=>{
     const rect=el.getBoundingClientRect();
     const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
