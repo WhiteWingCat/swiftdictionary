@@ -455,3 +455,10 @@ Validate with `node scripts/japanese/validate-japanese-lessons.mjs` and run `nod
 ### Japanese Lessons outbound translation progress — 2027-01-01 (detail batch 13)
 - Completed all 20 N2 detailed lesson translations across English, Simplified Chinese and Malaysian Standard Malay. Began N1 with two lessons covering に至る and を余儀なくされる.
 - Cumulative detailed coverage is 68/76 lessons per target (204 lesson-target records): all 15 N5, all 15 N4, all 16 N3, all 20 N2 and two N1 lessons. Remaining detail backlog: eight lessons per target.
+
+### Japanese Lessons outbound translation package — COMPLETE (2027-01-01)
+- Completed detailed translations for all 76 Japanese Lessons in English, Simplified Chinese and Malaysian Standard Malay: 228 detailed lesson-target records. All 76 lesson cards also have translated titles and summaries in each target (228 card records).
+- Coverage includes every JLPT level: N5 15/15, N4 15/15, N3 16/16, N2 20/20 and N1 10/10.
+- The detail package translates topics, titles, summaries, explanations, learning points, example sentence translations, common mistakes, practice prompts and explanations. Original Japanese phrases/readings/romaji, practice answer options and answer indexes remain unchanged.
+- The Japanese Lessons runtime combines the original three detailed records with the new 73-lesson package, and loads all three target overlays for the Japanese course. The full card catalogue remains a fallback for card text.
+- The manifest now marks ja→en/zh/ms complete. Staging preview remains branch/query-gated and read-only. No production database writes, migrations, paid translation service activation, merge or release were performed.
