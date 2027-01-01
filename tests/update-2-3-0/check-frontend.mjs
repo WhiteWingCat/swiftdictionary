@@ -301,7 +301,7 @@ if (!dailyStartActivitySource.includes('p_topic_id:activityType === "daily_disco
   throw new Error("Global Daily Discovery sessions must use the approved null topic/difficulty catalogue metadata.");
 }
 if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage(page')
-    || !html.includes('if (page === "lessonDetail" && !currentUser) page = "lessons";')
+    || !html.includes('if (page === "lessonDetail" && !currentUser && !japaneseLessonsPreview) page = "lessons";')
     || !html.includes("function refreshTranslationViews(nextLanguage)")
     || !html.includes("window.SwiftDictionaryLessons?.refreshTranslation?.()")
     || !html.includes("window.refreshDailyLearningTranslation")) {
