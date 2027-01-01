@@ -68,3 +68,15 @@ test("Japanese Daily Revision uses the active Japanese application catalogue and
   assert.match(revision,/dailyApplicationPool\(\)\.find\(item=>item\.id===sourceId && item\.topicId===topicId\)/);
   assert.match(source,/if \(\(isChineseLearningCourse\(\) \|\| isMalayLearningCourse\(\) \|\| isJapaneseLearningCourse\(\)\)/);
 });
+
+test("Japanese Daily Learning database allowlist matches the 20/20/93 source catalogue without activating the course",()=>{
+ const sql=fs.readFileSync("supabase/migrations/20270101100000_u40_japanese_daily_learning_catalogue.sql","utf8");
+ assert.match(sql,/language_code = any\(array\['en'::text,'zh'::text,'ms'::text,'ja'::text\]\)/);
+ assert.match(sql,/p_language_code not in \('en','zh','ms','ja'\)/);
+ assert.match(sql,/v_expected_pool_size:=case when p_language_code='en' then 186 else 93 end/);
+ assert.match(sql,/daily_topic' and is_active\)<>20/);
+ assert.match(sql,/daily_application' and is_active\)<>20/);
+ assert.match(sql,/daily_discovery' and is_active[\s\S]{0,100}<>93/);
+ assert.match(sql,/where code='ja' and is_active/);
+ assert.doesNotMatch(sql,/update public\.languages[\s\S]{0,200}is_active=true/);
+});
