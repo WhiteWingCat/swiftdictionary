@@ -1,0 +1,59 @@
+name: U4.0 Japanese Lessons preview browser smoke
+on:
+  push:
+    branches:
+      - u4.0-japanese-expansion
+    paths:
+      - index.html
+      - lessons.js
+      - js/core/**
+      - data/japanese-lessons-u4.0.js
+      - content/languages/ja/lessons/**
+      - tests/browser/u4-0-japanese-lessons-preview.mjs
+      - .github/workflows/u4.0-japanese-lessons-preview-browser.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: u4-0-japanese-lessons-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-smoke:
+    name: Chrome signed-out Japanese Lessons preview
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned Playwright and Chrome
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chrome
+      - name: Start local preview server
+        shell: pwsh
+        run: |
+          $server = Start-Process -FilePath python -ArgumentList @("-m", "http.server", "4173", "--bind", "127.0.0.1") -PassThru -WindowStyle Hidden -WorkingDirectory $env:GITHUB_WORKSPACE
+          "SWIFT_PREVIEW_SERVER_PID=$($server.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $ready = $false
+          for ($attempt = 0; $attempt -lt 45; $attempt++) {
+            try {
+              $response = Invoke-WebRequest -Uri "http://127.0.0.1:4173/?swiftJapaneseLessonsPreview=1#lessons" -UseBasicParsing -TimeoutSec 2
+              if ($response.StatusCode -eq 200) { $ready = $true; break }
+            } catch { Start-Sleep -Seconds 1 }
+          }
+          if (-not $ready) { throw "Japanese Lessons preview server did not become ready." }
+      - name: Test Japanese Lessons preview in Chrome
+        shell: pwsh
+        env:
+          TARGET_URL: http://127.0.0.1:4173/?swiftJapaneseLessonsPreview=1#lessons
+        run: node tests/browser/u4-0-japanese-lessons-preview.mjs
+      - name: Stop local preview server
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:SWIFT_PREVIEW_SERVER_PID) { Stop-Process -Id ([int]$env:SWIFT_PREVIEW_SERVER_PID) -Force -ErrorAction SilentlyContinue }
